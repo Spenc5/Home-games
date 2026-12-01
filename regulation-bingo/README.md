@@ -6,7 +6,7 @@ A bingo game for practicing self-regulation strategies, made for one-on-one soci
 
 Open `index.html` in a web browser and share your screen. It's one file with nothing to install. You can click everything, or give the student remote control.
 
-1. **Who's playing?** Each student makes a buddy: type the buddy's name (like "Sparky") and pick an animal (cat, dog, bunny, bear, frog, fox, panda or owl). The game uses the buddy's name, so no student names are needed. Buddies and their accessories are saved in this browser on this computer.
+1. **Who's playing?** Each student makes a buddy: type the buddy's name (like "Sparky") and pick an animal (cat, dog, bunny, bear, frog, fox, panda or owl). The game uses the buddy's name, so no student names are needed. Buddies and their accessories are saved in this browser on this computer. Once a buddy is picked, it's the only one shown; tap **Switch buddy** to see the others.
 2. **Make a card.** Choose:
    - **Card:** Move & Stretch (animal yoga and movement), Calm & Think (breathing and thinking tools), or Mixed.
    - **Energy:** a mix, mostly calming 🌙, or mostly waking up ⚡.

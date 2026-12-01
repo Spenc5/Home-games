@@ -786,10 +786,13 @@ function renderTop(){
 }
 
 /* ---------- HOME ---------- */
-let stuEditing = null, stuBuddy = 'cat', confirmDel = false;
+let stuEditing = null, stuBuddy = 'cat', confirmDel = false, showAllBuddies = false;
 function renderHome(){
   const list = store.order.map(id => store.students[id]).filter(Boolean);
-  $('#studentList').innerHTML = list.map(s => `<button class="stu" data-stu="${s.id}" aria-pressed="${s.id===store.cur}">${buddySVG(s.buddy, s.wearing)}<span class="stu-name">${esc(s.name)}</span></button>`).join('')
+  const picked = cur() && !showAllBuddies;
+  $('#whoH').textContent = picked ? 'Your buddy' : 'Who’s playing? Pick your buddy';
+  if(picked){ const s = cur(); $('#studentList').innerHTML = `<button class="stu" aria-pressed="true" data-act="dressup" aria-label="${esc(s.name)}. Dress up">${buddySVG(s.buddy, s.wearing)}<span class="stu-name">${esc(s.name)}</span></button><button class="stu add" data-act="switchbuddy"><span>⇄</span>Switch buddy</button>`; }
+  else $('#studentList').innerHTML = list.map(s => `<button class="stu" data-stu="${s.id}" aria-pressed="${s.id===store.cur}">${buddySVG(s.buddy, s.wearing)}<span class="stu-name">${esc(s.name)}</span></button>`).join('')
     + `<button class="stu add" data-act="addstu"><span>＋</span>New buddy</button>`;
   const st = cur();
   $('#stuManage').innerHTML = !st ? `<span class="note">Make a buddy to start. Each student gets their own buddy, and its accessories are saved on this computer.</span>` :
@@ -832,6 +835,7 @@ $('#stuForm').addEventListener('submit', e => {
   const name = $('#stuName').value.trim(); if(!name){ $('#stuName').focus(); return; }
   if(stuEditing){ const s = store.students[stuEditing]; s.name = name; s.buddy = stuBuddy; }
   else { const id = 's'+Date.now().toString(36); store.students[id] = {id, name, buddy:stuBuddy, earned:[], wearing:{}, stars:[], game:null, bingos:0}; store.order.push(id); store.cur = id; }
+  showAllBuddies = false;
   save(); $('#stuForm').hidden = true; renderHome(); renderTop();
 });
 $('#stuCancel').onclick = () => { $('#stuForm').hidden = true; };
@@ -1301,7 +1305,7 @@ document.addEventListener('click', e => {
   if(act==='editstu'){ openStuForm(true); return; }
   if(act==='delstu'){ confirmDel = true; renderHome(); return; }
   if(act==='delno'){ confirmDel = false; renderHome(); return; }
-  if(act==='delyes'){ const id = store.cur; delete store.students[id]; store.order = store.order.filter(x=>x!==id); store.cur = store.order[0]||null; confirmDel=false; save(); renderHome(); renderTop(); return; }
+  if(act==='delyes'){ const id = store.cur; delete store.students[id]; store.order = store.order.filter(x=>x!==id); store.cur = null; showAllBuddies = true; confirmDel=false; save(); renderHome(); renderTop(); return; }
   if(act==='dressup'){ if(cur()) openCloset('dress'); return; }
   if(act==='start'){ if(!cur()){ openStuForm(false); return; } deal(); show('game'); return; }
   if(act==='resume'){ show('game'); return; }
@@ -1326,7 +1330,8 @@ document.addEventListener('click', e => {
   if(act==='closet-earn'){ openCloset('earn'); return; }
   if(b.id==='dome'){ roll(); return; }
   if(b.dataset.i!==undefined && b.classList.contains('cell')){ cellClick(+b.dataset.i); return; }
-  if(b.dataset.stu){ store.cur = b.dataset.stu; confirmDel=false; save(); renderHome(); return; }
+  if(b.dataset.stu){ store.cur = b.dataset.stu; confirmDel=false; showAllBuddies=false; save(); renderHome(); return; }
+  if(act==='switchbuddy'){ showAllBuddies = true; confirmDel=false; renderHome(); return; }
   if(b.dataset.buddy){ stuBuddy = b.dataset.buddy; renderBuddyPick(); return; }
   if(b.dataset.deck && b.closest('#deckOpts')){ store.setup.deck = b.dataset.deck; save(); renderHome(); return; }
   if(b.dataset.e){ store.setup.energy = b.dataset.e; save(); renderHome(); return; }
