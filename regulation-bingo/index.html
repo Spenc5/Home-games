@@ -919,7 +919,10 @@ function roll(){
     }
     if(k<frames) setTimeout(step, 70);
     else {
-      const r = 1+Math.floor(Math.random()*n), c = 1+Math.floor(Math.random()*n);
+      // like a bingo caller, never land on a square that's already covered
+      const open = g.cells.map((x,j)=>x.covered?-1:j).filter(j=>j>=0);
+      const pickI = open[Math.floor(Math.random()*open.length)];
+      const r = Math.floor(pickI/n)+1, c = pickI%n+1;
       dr.style.transform = dc.style.transform = '';
       drawDice(r,c); g.roll = {r,c}; save(); rolling = false; afterRoll();
     }

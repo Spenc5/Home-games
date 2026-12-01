@@ -15,7 +15,7 @@ Open `index.html` in a web browser and share your screen. It's one file with not
    Each card is dealt at random from about 40 strategies per deck, so it's different every time.
 3. **Pop the bubble.** The **gold die** is the row and the **blue die** is the column. Nothing lights up: the student reads the dice and taps that square.
    - Wrong square? They get "Not quite!" After 2 misses, the row and column numbers light up as a hint.
-   - If the square is already covered, the open squares in that row and column turn green and the student picks one. If both are full, pop again.
+   - The dice only land on open squares, so a covered square never comes up again.
    - Before popping, tapping a covered square shows what was done there.
 4. **Show it.** The card has a picture, simple steps, a **Read aloud** button, and for many strategies a breathing guide, hold timer or counter. When the student has shown the strategy, they tap **I did it!**, then tap their square to place the token.
    Covered squares fill in with the card's color, with a big token on a white circle.
