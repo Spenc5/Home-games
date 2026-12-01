@@ -337,6 +337,15 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);bo
           <button class="opt" data-s="4">4 × 4</button>
           <button class="opt" data-s="5">5 × 5 · free space</button>
         </div>
+        <div class="label">Extra free spaces</div>
+        <div class="opt-row" id="freeOpts">
+          <button class="opt" data-fr="0">None</button>
+          <button class="opt" data-fr="1">1</button>
+          <button class="opt" data-fr="2">2</button>
+          <button class="opt" data-fr="3">3</button>
+          <button class="opt" data-fr="4">4</button>
+        </div>
+        <p class="note" style="margin:-6px 0 0">Free spaces start covered, so bingo comes faster. Good for younger kids.</p>
         <div class="label">Token</div>
         <div class="opt-row" id="tokTabs">
           <button class="opt" data-tab="animals">Animals</button>
@@ -628,7 +637,7 @@ const SHAPES = {
    ============================================================ */
 const KEY = 'regulation-bingo-v1';
 let store = load();
-function blank(){return {students:{}, order:[], cur:null, sound:true, edits:{}, custom:[], setup:{deck:'move', energy:'mix', size:4, tab:'animals', token:{k:'emoji', v:'🐸'}, color:COLORS[4]}}}
+function blank(){return {students:{}, order:[], cur:null, sound:true, edits:{}, custom:[], setup:{deck:'move', energy:'mix', size:4, free:0, tab:'animals', token:{k:'emoji', v:'🐸'}, color:COLORS[4]}}}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.students){const b=blank(); return {...b,...s,setup:{...b.setup,...(s.setup||{})}}}}catch(e){} return blank()}
 function save(){try{localStorage.setItem(KEY, JSON.stringify(store))}catch(e){}}
 const cur = () => store.students[store.cur] || null;
@@ -791,6 +800,7 @@ function renderHome(){
   document.querySelectorAll('#deckOpts .deck-opt').forEach(b => b.setAttribute('aria-pressed', b.dataset.deck===su.deck));
   document.querySelectorAll('#energyOpts .opt').forEach(b => b.setAttribute('aria-pressed', b.dataset.e===su.energy));
   document.querySelectorAll('#sizeOpts .opt').forEach(b => b.setAttribute('aria-pressed', +b.dataset.s===su.size));
+  document.querySelectorAll('#freeOpts .opt').forEach(b => b.setAttribute('aria-pressed', +b.dataset.fr===(su.free||0)));
   document.querySelectorAll('#tokTabs .opt').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab===su.tab));
   const items = TOKENS[su.tab];
   $('#tokGrid').innerHTML = items.map(v => {
@@ -851,8 +861,21 @@ function deal(){
   const ids = shuffle(starred.concat(picked)).map(s=>s.id);
   const cells = ids.map(id => ({id, covered:false}));
   if(free) cells.splice(12, 0, {id:'free', covered:true, free:true});
+  addFreeSpaces(cells, n, su.free||0);
   st.game = {deck:su.deck, energy:su.energy, size:n, cells, lines:[], pending:0, token:{...su.token}, blackout:false, roll:null, pick:null};
   save();
+}
+// turn some squares into free spaces, placed so they never make a bingo by themselves
+function addFreeSpaces(cells, n, extra){
+  if(!extra) return;
+  const L = lines(n);
+  for(let tries=0; tries<300; tries++){
+    const spots = shuffle(cells.map((c,i)=>c.free?-1:i).filter(i=>i>=0)).slice(0, extra);
+    const covered = new Set(cells.map((c,i)=>c.free?i:-1).filter(i=>i>=0).concat(spots));
+    if(L.some(l => l.cells.every(i => covered.has(i)))) continue;
+    spots.forEach(i => { cells[i] = {id:'free', covered:true, free:true}; });
+    return;
+  }
 }
 function gameDone(g){ return g.cells.every(c=>c.covered) && !g.pending; }
 
@@ -1308,6 +1331,7 @@ document.addEventListener('click', e => {
   if(b.dataset.deck && b.closest('#deckOpts')){ store.setup.deck = b.dataset.deck; save(); renderHome(); return; }
   if(b.dataset.e){ store.setup.energy = b.dataset.e; save(); renderHome(); return; }
   if(b.dataset.s){ store.setup.size = +b.dataset.s; save(); renderHome(); return; }
+  if(b.dataset.fr!==undefined){ store.setup.free = +b.dataset.fr; save(); renderHome(); return; }
   if(b.dataset.tab){ store.setup.tab = b.dataset.tab; save(); renderHome(); return; }
   if(b.dataset.tok){ const su = store.setup; su.token = su.tab==='shapes' ? {k:'shape', v:b.dataset.tok, c:su.color} : {k:'emoji', v:b.dataset.tok}; save(); renderHome(); return; }
   if(b.dataset.color){ const su = store.setup; su.color = b.dataset.color; if(su.token.k==='shape') su.token.c = su.color; save(); renderHome(); return; }

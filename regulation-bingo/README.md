@@ -11,6 +11,7 @@ Open `index.html` in a web browser and share your screen. It's one file with not
    - **Card:** Move & Stretch (animal yoga and movement), Calm & Think (breathing and thinking tools), or Mixed.
    - **Energy:** a mix, mostly calming 🌙, or mostly waking up ⚡.
    - **Size:** 3 × 3 (quick), 4 × 4, or 5 × 5 (free space in the middle).
+   - **Extra free spaces:** none, 1, 2, 3 or 4. They start covered, so bingo comes faster for younger kids. They land in random spots, but never so they make a bingo on their own. (Not used on cards from Make my own card.)
    - **Token:** an animal, a shape in any color, or a nature or fun picture.
    Each card is dealt at random from about 40 strategies per deck, so it's different every time.
 3. **Pop the bubble.** The **gold die** is the row and the **blue die** is the column. Nothing lights up: the student reads the dice and taps that square.
