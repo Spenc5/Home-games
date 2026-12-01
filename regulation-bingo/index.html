@@ -215,6 +215,7 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);bo
 .tnum{font-family:var(--display);font-size:4rem;font-weight:800;line-height:1}
 .tsay{font-weight:800;font-size:1.25rem}
 .did{font-size:1.25rem}
+.replace{display:grid;gap:6px;padding-top:10px;border-top:2px dashed var(--line)}
 .covered-note{font-weight:800;color:var(--good)}
 
 /* closet */
@@ -304,12 +305,12 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);bo
   <main id="home" class="home" hidden>
     <div class="home-grid">
       <section class="panel" aria-labelledby="whoH">
-        <h2 id="whoH">Who’s playing?</h2>
+        <h2 id="whoH">Who’s playing? Pick your buddy</h2>
         <div class="students" id="studentList"></div>
         <form id="stuForm" class="panel" style="box-shadow:none;background:var(--surface-2);padding:14px" hidden>
-          <label class="label" for="stuName" id="stuFormTitle">New student</label>
-          <input id="stuName" maxlength="24" autocomplete="off" placeholder="First name">
-          <div class="label">Pick a buddy</div>
+          <label class="label" for="stuName" id="stuFormTitle">Name your buddy</label>
+          <input id="stuName" maxlength="24" autocomplete="off" placeholder="Buddy’s name, like Sparky">
+          <div class="label">Pick an animal</div>
           <div class="buddy-pick" id="buddyPick"></div>
           <div class="actions"><button class="btn primary" type="submit" id="stuSave">Save</button><button class="btn" type="button" id="stuCancel">Cancel</button></div>
         </form>
@@ -780,9 +781,9 @@ let stuEditing = null, stuBuddy = 'cat', confirmDel = false;
 function renderHome(){
   const list = store.order.map(id => store.students[id]).filter(Boolean);
   $('#studentList').innerHTML = list.map(s => `<button class="stu" data-stu="${s.id}" aria-pressed="${s.id===store.cur}">${buddySVG(s.buddy, s.wearing)}<span class="stu-name">${esc(s.name)}</span></button>`).join('')
-    + `<button class="stu add" data-act="addstu"><span>＋</span>Add student</button>`;
+    + `<button class="stu add" data-act="addstu"><span>＋</span>New buddy</button>`;
   const st = cur();
-  $('#stuManage').innerHTML = !st ? `<span class="note">Add a student to start. Their buddy and accessories are saved on this computer.</span>` :
+  $('#stuManage').innerHTML = !st ? `<span class="note">Make a buddy to start. Each student gets their own buddy, and its accessories are saved on this computer.</span>` :
     confirmDel ? `<div class="confirm">Remove ${esc(st.name)} and their accessories? <button class="btn small" data-act="delyes">Remove</button><button class="btn small" data-act="delno">Keep</button></div>` :
     `<button class="btn small" data-act="editstu">Edit ${esc(st.name)}</button><button class="btn small" data-act="dressup">Dress up</button><button class="btn small" data-act="delstu">Remove</button><span class="note">${(st.earned||[]).length} of ${ACCS.length} accessories · ${st.bingos||0} bingos</span>`;
   // setup options
@@ -808,7 +809,7 @@ function openStuForm(editing){
   stuEditing = editing ? store.cur : null;
   const st = editing ? cur() : null;
   stuBuddy = st ? st.buddy : 'cat';
-  $('#stuFormTitle').textContent = editing ? 'Edit student' : 'New student';
+  $('#stuFormTitle').textContent = editing ? 'Rename your buddy' : 'Name your buddy';
   $('#stuName').value = st ? st.name : '';
   renderBuddyPick();
   $('#stuForm').hidden = false; $('#stuName').focus();
@@ -855,6 +856,29 @@ function deal(){
 }
 function gameDone(g){ return g.cells.every(c=>c.covered) && !g.pending; }
 
+/* ---------- REPLACING A STRATEGY ---------- */
+function swapPool(i){
+  const g = cur().game, s = S(g.cells[i].id), on = new Set(g.cells.map(c=>c.id));
+  const all = STRATS.map(x=>S(x.id)).filter(x => x.steps.length && !on.has(x.id));
+  const same = all.filter(x => x.deck===s.deck);
+  return same.length ? same : all;
+}
+function swap(i){
+  const g = cur().game, pool = swapPool(i); if(!pool.length) return;
+  g.cells[i].id = pool[Math.floor(Math.random()*pool.length)].id; save();
+  SFX.rattle(); renderGame(); applyRollMarks(); openStrat(i);
+}
+function redoList(i){
+  const g = cur().game, ids = [...new Set(g.cells.filter(c=>c.covered && !c.free).map(c=>c.id))];
+  const sheet = $('#sheet'); sheet.className = 'sheet'; delete sheet.dataset.deck;
+  sheet.innerHTML = `<div class="sheet-in"><h2 id="rTitle" style="font-size:1.8rem">Pick one you’ve already done</h2>
+    <p class="note" style="margin:0">Do it again and it counts for <b>${esc(S(g.cells[i].id).name)}</b>.</p>
+    <div class="blist" style="max-height:none">${ids.map(id => { const x = S(id); return `<button class="bitem" data-redo="${id}" data-i="${i}"><span class="mini">${pic(x)}</span>${esc(x.name)}</button>`; }).join('')}</div>
+    <div class="actions"><button class="btn" data-act="unsub" data-i="${i}">Go back</button></div></div>`;
+  sheet.setAttribute('aria-labelledby','rTitle');
+  openOverlay(sheet.querySelector('.bitem'));
+}
+
 /* ---------- GAME ---------- */
 function setMsg(html){ $('#msg').innerHTML = html; }
 function renderGame(){
@@ -899,7 +923,7 @@ function markWins(){
 function renderBuddy(){
   const st = cur(), g = st.game;
   $('#buddyPanel').innerHTML = `${buddySVG(st.buddy, st.wearing, 'buddy')}
-    <b>${esc(st.name)}’s ${BUDDIES[st.buddy].name}</b>
+    <b>${esc(st.name)} the ${BUDDIES[st.buddy].name}</b>
     <span class="meta">${(st.earned||[]).length} of ${ACCS.length} accessories · ${st.bingos||0} bingos</span>
     ${g && g.pending ? `<button class="btn go prize" data-act="closet-earn">🎁 Pick ${g.pending>1?g.pending+' prizes':'a prize'}!</button>` : `<button class="btn" data-act="dressup">Dress up</button>`}`;
 }
@@ -990,10 +1014,12 @@ function applyRollMarks(){
 
 /* strategy card */
 let timerRun = 0;
-function openStrat(i){
+function openStrat(i, subId){
   const g = cur().game, cell = g.cells[i];
   if(cell.free) return;
-  const s = S(cell.id);
+  const s = S(subId || cell.id);
+  const doneIds = [...new Set(g.cells.filter(c=>c.covered && !c.free).map(c=>c.id))];
+  const swapOk = swapPool(i).length > 0;
   const sheet = $('#sheet'); sheet.className = 'sheet'; sheet.dataset.deck = s.deck;
   const t = s.t;
   const tLabel = !t ? '' : t[0]==='breath' ? `▶ Breathe together (${t[1]})` : t[0]==='hold' ? `▶ Hold timer (${t[1]} seconds)` : `▶ Count together (${t[1]})`;
@@ -1006,7 +1032,11 @@ function openStrat(i){
       ${cell.covered ? `<span class="covered-note">✓ Already done on this card</span>` : `<button class="btn go did" data-act="did" data-i="${i}">✓ I did it!</button>`}
       <button class="btn" data-act="read">🔊 Read aloud</button>
       <button class="btn" data-act="close">${cell.covered?'Close':'Not now'}</button>
-    </div></div>`;
+    </div>
+    ${subId ? `<p class="note" style="margin:0">Doing this instead of <b>${esc(S(cell.id).name)}</b>. <button class="btn small" data-act="unsub" data-i="${i}">Go back</button></p>` : ''}
+    ${!cell.covered && !subId && (swapOk || doneIds.length) ? `<div class="replace"><span class="label">Don’t want to try this one?</span>
+      <div class="actions">${swapOk?`<button class="btn small" data-act="swap" data-i="${i}">🔀 Swap it</button>`:''}${doneIds.length?`<button class="btn small" data-act="redo" data-i="${i}">🔁 Do one I’ve already done</button>`:''}</div></div>` : ''}
+    </div>`;
   sheet.setAttribute('aria-labelledby','sTitle');
   sheet._strat = s;
   openOverlay(sheet.querySelector('.did') || sheet.querySelector('[data-act="close"]'));
@@ -1062,7 +1092,7 @@ function checkBingo(){
   const what = black ? 'a BLACKOUT' : fresh.length>1 ? `${fresh.length} bingos at once` : 'a bingo';
   sheet.innerHTML = `<div class="sheet-in" style="justify-items:center;text-align:center">
     <h2 class="bingo-word" id="bTitle">${black?'BLACKOUT!':'BINGO!'}</h2>
-    <p style="margin:0;font-size:1.25rem;font-weight:800">${esc(st.name)} got ${what}!<br>Pick ${g.pending>1?g.pending+' new accessories':'a new accessory'} for your ${BUDDIES[st.buddy].name}.</p>
+    <p style="margin:0;font-size:1.25rem;font-weight:800">${esc(st.name)} got ${what}!<br>Pick ${g.pending>1?g.pending+' new accessories':'a new accessory'} for ${esc(st.name)}.</p>
     ${buddySVG(st.buddy, st.wearing, 'buddy')}
     <button class="btn go big" data-act="closet-earn">🎁 Open the closet</button></div>`;
   sheet.setAttribute('aria-labelledby','bTitle');
@@ -1099,7 +1129,7 @@ function renderCloset(){
     return `<div class="slot"><h3>${label}</h3><div class="acc-row">${items}</div></div>`;
   }).join('');
   const head = earn ? `🎁 Pick ${g.pending>1?g.pending+' prizes':'a prize'}!` : `${esc(st.name)}’s closet`;
-  const sub = earn ? `Tap something new for your ${BUDDIES[st.buddy].name} to wear. It stays yours forever.` : `Tap something you’ve earned to put it on or take it off. Earn more by getting a bingo!`;
+  const sub = earn ? `Tap something new for ${esc(st.name)} to wear. It stays yours forever.` : `Tap something you’ve earned to put it on or take it off. Earn more by getting a bingo!`;
   sheet.innerHTML = `<div class="sheet-in">
     <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">${buddySVG(st.buddy, st.wearing, 'buddy')}
       <div style="display:grid;gap:6px;flex:1;min-width:200px"><h2 id="cTitle" style="font-size:2rem">${head}</h2><p class="note" style="margin:0;font-size:1rem">${sub}</p></div></div>
@@ -1134,14 +1164,14 @@ function pickAcc(id){
 let stratTab = 'move', editing = null;
 function renderStrats(){
   const st = cur();
-  $('#stratNote').textContent = st ? `Tap ☆ to star a strategy for ${st.name}. Starred strategies always go on their card. Tap Edit to change the words for everyone.` : 'Choose a student on the home screen to star their favorites. Tap Edit to change the words.';
+  $('#stratNote').textContent = st ? `Tap ☆ to star a strategy for ${st.name}. Starred strategies always go on their card. Tap Edit to change the words for everyone.` : 'Choose a buddy on the home screen to star their favorites. Tap Edit to change the words.';
   document.querySelectorAll('#stratTabs .opt').forEach(b => b.setAttribute('aria-pressed', b.dataset.st===stratTab));
   const listSrc = stratTab==='mine' ? store.custom : STRATS.filter(s=>s.deck===stratTab);
   if(stratTab==='mine' && !listSrc.length){ $('#slist').innerHTML = `<p class="note">Nothing yet. Strategies students write on “Make my own card” show up here.</p>`; return; }
   $('#slist').innerHTML = listSrc.map(b => {
     const s = S(b.id), on = st && (st.stars||[]).includes(s.id);
     return `<div class="srow"><div class="mini">${pic(s)}</div>
-      <div style="min-width:0"><b>${esc(s.name)}</b> <span class="sub">${TAG[s.tag][0]} ${TAG[s.tag][1]}${store.edits[s.id]?' · edited':''}${b.by!==undefined?` · by ${esc((store.students[b.by]||{}).name||'a student')}`:''}</span><div class="sub">${s.steps.length ? esc(s.steps[0]) : b.by!==undefined ? 'No steps (the card says “Show how you do it!”)' : '<b style="color:var(--wake)">Needs steps. Tap Edit to add them. It won’t go on cards until then.</b>'}</div></div>
+      <div style="min-width:0"><b>${esc(s.name)}</b> <span class="sub">${TAG[s.tag][0]} ${TAG[s.tag][1]}${store.edits[s.id]?' · edited':''}${b.by!==undefined?` · by ${esc((store.students[b.by]||{}).name||'a buddy')}`:''}</span><div class="sub">${s.steps.length ? esc(s.steps[0]) : b.by!==undefined ? 'No steps (the card says “Show how you do it!”)' : '<b style="color:var(--wake)">Needs steps. Tap Edit to add them. It won’t go on cards until then.</b>'}</div></div>
       <div class="actions" style="gap:4px"><button class="star" data-star="${s.id}" aria-pressed="${!!on}" ${st?'':'disabled'} aria-label="Star ${esc(s.name)}">${on?'★':'☆'}</button><button class="btn small" data-edit="${s.id}">Edit</button>${b.by!==undefined?`<button class="btn small" data-delcustom="${s.id}">Delete</button>`:''}</div>
       ${editing===s.id ? `<form class="edit-form" data-form="${s.id}">
         <label class="label" for="eName">Name</label><input id="eName" value="${esc(s.name)}">
@@ -1168,7 +1198,7 @@ function resizeMyCard(n){
 function renderBuild(){
   const st = cur(), mc = myCard(), n = mc.size;
   if(n===5 && mc.ids[12]!=='free') resizeMyCard(5);
-  $('#bHead').textContent = `${st.name}, make your own card!`;
+  $('#bHead').textContent = `Make ${st.name}’s own card!`;
   $('#bTitle').textContent = `${st.name}’s Own Card`;
   document.querySelectorAll('#bSize .opt').forEach(b => b.setAttribute('aria-pressed', +b.dataset.bs===n));
   document.querySelectorAll('#bTabs .opt').forEach(b => b.setAttribute('aria-pressed', b.dataset.bt===bTab));
@@ -1266,6 +1296,10 @@ document.addEventListener('click', e => {
   if(act==='read'){ const s = $('#sheet')._strat; say(s.name + '. ' + s.steps.join(' ')); return; }
   if(act==='timer'){ runTimer(); return; }
   if(act==='did'){ did(b.dataset.i); return; }
+  if(act==='swap'){ swap(+b.dataset.i); return; }
+  if(act==='redo'){ redoList(+b.dataset.i); return; }
+  if(act==='unsub'){ openStrat(+b.dataset.i); return; }
+  if(b.dataset.redo){ SFX.chime(); openStrat(+b.dataset.i, b.dataset.redo); return; }
   if(act==='closet-earn'){ openCloset('earn'); return; }
   if(b.id==='dome'){ roll(); return; }
   if(b.dataset.i!==undefined && b.classList.contains('cell')){ cellClick(+b.dataset.i); return; }

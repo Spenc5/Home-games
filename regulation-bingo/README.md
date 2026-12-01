@@ -6,7 +6,7 @@ A bingo game for practicing self-regulation strategies, made for one-on-one soci
 
 Open `index.html` in a web browser and share your screen. It's one file with nothing to install. You can click everything, or give the student remote control.
 
-1. **Who's playing?** Add a student and pick their buddy (cat, dog, bunny, bear, frog, fox, panda or owl). Students, buddies and accessories are saved in this browser on this computer.
+1. **Who's playing?** Each student makes a buddy: type the buddy's name (like "Sparky") and pick an animal (cat, dog, bunny, bear, frog, fox, panda or owl). The game uses the buddy's name, so no student names are needed. Buddies and their accessories are saved in this browser on this computer.
 2. **Make a card.** Choose:
    - **Card:** Move & Stretch (animal yoga and movement), Calm & Think (breathing and thinking tools), or Mixed.
    - **Energy:** a mix, mostly calming 🌙, or mostly waking up ⚡.
@@ -18,6 +18,9 @@ Open `index.html` in a web browser and share your screen. It's one file with not
    - The dice only land on open squares, so a covered square never comes up again.
    - Before popping, tapping a covered square shows what was done there.
 4. **Show it.** The card has a picture, simple steps, a **Read aloud** button, and for many strategies a breathing guide, hold timer or counter. When the student has shown the strategy, they tap **I did it!**, then tap their square to place the token.
+   Don't want to try it? Under **Don't want to try this one?** the student can:
+   - **🔀 Swap it** for a different strategy (from the same deck, never one already on the card), or
+   - **🔁 Do one I've already done**: pick a strategy they've covered, do it again, and it counts for this square.
    Covered squares fill in with the card's color, with a big token on a white circle.
 5. **Bingo!** Any row, column, diagonal or the four corners wins (four corners doesn't count on 3 × 3). The student picks **1 new accessory** per bingo and **3** for a blackout. Accessories stay with the student, and they can change what their buddy wears any time with **Dress up**.
 
