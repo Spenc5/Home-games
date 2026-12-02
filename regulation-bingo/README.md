@@ -18,7 +18,7 @@ Open `index.html` in a web browser and share your screen. It's one file with not
    - Wrong square? They get "Not quite!" After 2 misses, the row and column numbers light up as a hint.
    - The dice only land on open squares, so a covered square never comes up again.
    - Before popping, tapping a covered square shows what was done there.
-4. **Show it.** The card has a picture, simple steps, a **Read aloud** button, and for many strategies a breathing guide, hold timer or counter. When the student has shown the strategy, they tap **I did it!**, then tap their square to place the token.
+4. **Show it.** The card has a picture, simple steps, a **Read aloud** button, and for many strategies a breathing guide, hold timer or counter. When the student has shown the strategy, they tap **I did it!**, give it a **👍 thumbs up** or **👎 thumbs down**, then tap their square to place the token. To change a rating, tap the covered square.
    Don't want to try it? Under **Don't want to try this one?** the student can:
    - **🔀 Swap it** for a different strategy (from the same deck, never one already on the card), or
    - **🔁 Do one I've already done**: pick a strategy they've covered, do it again, and it counts for this square.
@@ -26,6 +26,17 @@ Open `index.html` in a web browser and share your screen. It's one file with not
 5. **Bingo!** Any row, column, diagonal or the four corners wins (four corners doesn't count on 3 × 3). The student picks **1 new accessory** per bingo and **3** for a blackout. Accessories stay with the student, and they can change what their buddy wears any time with **Dress up**.
 
 There are 26 accessories: hats, glasses, things for the neck, capes and wings, things to hold, and backgrounds.
+
+## What I did (summary) and saved cards
+
+When the whole card is covered, or when you tap **Finish card** at the top, the card is saved and a **What I did** summary opens:
+
+- A paragraph with the date, the type of card, how many strategies the student demonstrated, and the strategies they gave a **thumbs up** (grouped into calm-down and wake-up). Thumbs-down strategies are not named.
+- A bullet list of the thumbs-up strategies.
+- **📋 Copy** copies the paragraph and bullets, ready to paste into session notes.
+- Every strategy done on the card is listed with 👍 and 👎, so ratings can be changed; the paragraph updates right away.
+
+The summary says "the student," not a name. **📋 Saved cards** on the home screen lists each buddy's saved cards by date. Open one to see its summary or change ratings, or delete it.
 
 ## Make my own card
 

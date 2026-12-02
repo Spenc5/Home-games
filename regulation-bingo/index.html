@@ -215,6 +215,14 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);bo
 .tnum{font-family:var(--display);font-size:4rem;font-weight:800;line-height:1}
 .tsay{font-weight:800;font-size:1.25rem}
 .did{font-size:1.25rem}
+.rate-row{display:flex;gap:10px;flex-wrap:wrap}
+.rate{display:inline-flex;align-items:center;gap:8px;font-size:1.8rem;padding:8px 18px;border-radius:999px;border:3px solid var(--line);background:var(--surface-2);min-height:56px}
+.rate span{font-size:1rem;font-weight:800}
+.srow .rate{font-size:1.3rem;padding:4px 12px;min-height:44px}
+.srow .rate span{display:none}
+.rate.up[aria-pressed="true"]{border-color:var(--good);background:var(--good);color:#fff}
+.rate.down[aria-pressed="true"]{border-color:var(--wake);background:var(--wake);color:#fff}
+.summary{display:grid;gap:10px;padding:16px 18px;border-radius:16px;background:var(--surface-2);font-size:1.05rem;line-height:1.55;max-width:72ch}
 .replace{display:grid;gap:6px;padding-top:10px;border-top:2px dashed var(--line)}
 .covered-note{font-weight:800;color:var(--good)}
 
@@ -779,7 +787,7 @@ function renderTop(){
   let h = '';
   if(screen!=='home') h += `<button class="btn" data-act="home">← Home</button>`;
   if(st && screen!=='home') h += `<span class="chip-student">${buddySVG(st.buddy, st.wearing)}${esc(st.name)}</span>`;
-  if(screen==='game') h += `<button class="btn" data-act="newcard">New card</button>`;
+  if(screen==='game') h += (cur() && cur().game && !cur().game.finished ? `<button class="btn" data-act="finish">Finish card</button>` : '') + `<button class="btn" data-act="newcard">New card</button>`;
   if(screen==='home') h += `<button class="btn" data-act="strats">Strategies</button>`;
   h += `<button class="btn" data-act="sound" aria-pressed="${store.sound}">${store.sound?'🔊 Sound on':'🔈 Sound off'}</button>`;
   $('#topTools').innerHTML = h;
@@ -797,7 +805,7 @@ function renderHome(){
   const st = cur();
   $('#stuManage').innerHTML = !st ? `<span class="note">Make a buddy to start. Each student gets their own buddy, and its accessories are saved on this computer.</span>` :
     confirmDel ? `<div class="confirm">Remove ${esc(st.name)} and their accessories? <button class="btn small" data-act="delyes">Remove</button><button class="btn small" data-act="delno">Keep</button></div>` :
-    `<button class="btn small" data-act="editstu">Edit ${esc(st.name)}</button><button class="btn small" data-act="dressup">Dress up</button><button class="btn small" data-act="delstu">Remove</button><span class="note">${(st.earned||[]).length} of ${ACCS.length} accessories · ${st.bingos||0} bingos</span>`;
+    `<button class="btn small" data-act="editstu">Edit ${esc(st.name)}</button><button class="btn small" data-act="dressup">Dress up</button><button class="btn small" data-act="saved">📋 Saved cards${(st.history||[]).length?` (${st.history.length})`:''}</button><button class="btn small" data-act="delstu">Remove</button><span class="note">${(st.earned||[]).length} of ${ACCS.length} accessories · ${st.bingos||0} bingos</span>`;
   // setup options
   const su = store.setup;
   document.querySelectorAll('#deckOpts .deck-opt').forEach(b => b.setAttribute('aria-pressed', b.dataset.deck===su.deck));
@@ -881,7 +889,7 @@ function addFreeSpaces(cells, n, extra){
     return;
   }
 }
-function gameDone(g){ return g.cells.every(c=>c.covered) && !g.pending; }
+function gameDone(g){ return (g.finished || g.cells.every(c=>c.covered)) && !g.pending; }
 
 /* ---------- REPLACING A STRATEGY ---------- */
 function swapPool(i){
@@ -930,7 +938,7 @@ function renderGame(){
   grid.innerHTML = h;
   markWins(); renderBuddy(); applyRollMarks();
   if(g.pending) setMsg(`🎉 Bingo! Time to pick a prize. <button class="btn small go prize" data-act="closet-earn">Open the closet</button>`);
-  else if(g.cells.every(c=>c.covered)) setMsg(`🌟 Blackout! The whole card is covered. <button class="btn small go" data-act="newcard-yes">New card</button>`);
+  else if(g.finished) setMsg(`🌟 ${g.cells.every(c=>c.covered)?'Blackout! The whole card is covered.':'Card finished and saved.'} <button class="btn small primary" data-act="showsum">📋 See what I did</button><button class="btn small go" data-act="newcard-yes">New card</button>`);
   else rollMessage();
   drawDice(g.roll ? g.roll.r : 1, g.roll ? g.roll.c : 1);
 }
@@ -964,7 +972,7 @@ function roll(){
   const st = cur(), g = st.game; if(rolling || !g) return;
   if(g.pending){ openCloset('earn'); return; }
   if(g.place!=null){ SFX.miss(); rollMessage(); return; }
-  if(g.cells.every(c=>c.covered)) return;
+  if(g.finished || g.cells.every(c=>c.covered)) return;
   rolling = true; g.pick = null; g.roll = null; g.full = false; g.hint = false; g.tries = 0; clearRollMarks();
   const dome = $('#dome'); dome.classList.remove('squish'); void dome.offsetWidth; dome.classList.add('squish');
   SFX.pop(); setTimeout(SFX.rattle, 120);
@@ -1044,7 +1052,7 @@ let timerRun = 0;
 function openStrat(i, subId){
   const g = cur().game, cell = g.cells[i];
   if(cell.free) return;
-  const s = S(subId || cell.id);
+  const s = S(subId || (cell.covered && cell.doneId) || cell.id);
   const doneIds = [...new Set(g.cells.filter(c=>c.covered && !c.free).map(c=>c.id))];
   const swapOk = swapPool(i).length > 0;
   const sheet = $('#sheet'); sheet.className = 'sheet'; sheet.dataset.deck = s.deck;
@@ -1056,10 +1064,12 @@ function openStrat(i, subId){
     <ol class="steps">${(s.steps.length ? s.steps : ['Show how you do it!']).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
     ${t ? `<div class="timer" id="timer"><button class="btn" data-act="timer">${tLabel}</button></div>` : ''}
     <div class="actions">
-      ${cell.covered ? `<span class="covered-note">✓ Already done on this card</span>` : `<button class="btn go did" data-act="did" data-i="${i}">✓ I did it!</button>`}
+      ${cell.covered ? `<span class="covered-note">✓ Done on this card</span>` : `<button class="btn go did" data-act="did" data-i="${i}" data-sub="${subId||''}">✓ I did it!</button>`}
       <button class="btn" data-act="read">🔊 Read aloud</button>
       <button class="btn" data-act="close">${cell.covered?'Close':'Not now'}</button>
     </div>
+    ${cell.covered ? `<div class="replace"><span class="label">How did you like it?</span>${rateButtons('rerate', i, cell.rating)}</div>` : ''}
+    ${cell.covered && cell.doneId && cell.doneId!==cell.id ? `<p class="note" style="margin:0">Done instead of <b>${esc(S(cell.id).name)}</b>.</p>` : ''}
     ${subId ? `<p class="note" style="margin:0">Doing this instead of <b>${esc(S(cell.id).name)}</b>. <button class="btn small" data-act="unsub" data-i="${i}">Go back</button></p>` : ''}
     ${!cell.covered && !subId && (swapOk || doneIds.length) ? `<div class="replace"><span class="label">Don’t want to try this one?</span>
       <div class="actions">${swapOk?`<button class="btn small" data-act="swap" data-i="${i}">🔀 Swap it</button>`:''}${doneIds.length?`<button class="btn small" data-act="redo" data-i="${i}">🔁 Do one I’ve already done</button>`:''}</div></div>` : ''}
@@ -1091,6 +1101,118 @@ async function runTimer(){
   if(!alive()) return;
   SFX.chime(); box.innerHTML = `<div class="tsay">Great job! 🎉</div><button class="btn small" data-act="timer">Do it again</button>`;
 }
+/* ---------- THUMBS UP / DOWN ---------- */
+function rateButtons(kind, i, cur, extra=''){
+  return `<div class="rate-row">
+    <button class="rate up" data-${kind}="up" data-i="${i}" ${extra} aria-pressed="${cur==='up'}" aria-label="Thumbs up">👍<span>Thumbs up</span></button>
+    <button class="rate down" data-${kind}="down" data-i="${i}" ${extra} aria-pressed="${cur==='down'}" aria-label="Thumbs down">👎<span>Thumbs down</span></button></div>`;
+}
+function askRating(i, sub){
+  const g = cur().game, s = S(sub || g.cells[i].id);
+  const sheet = $('#sheet'); sheet.className = 'sheet'; sheet.dataset.deck = s.deck;
+  sheet.innerHTML = `<div class="sheet-in" style="justify-items:center;text-align:center">
+    <div class="bigpic" style="width:120px">${pic(s)}</div>
+    <h2 id="rateTitle" style="font-size:2rem">Did you like ${esc(s.name)}?</h2>
+    ${rateButtons('rate', i, null, `data-sub="${sub||''}"`)}
+    <p class="note" style="margin:0">You can change this later by tapping the square.</p></div>`;
+  sheet.setAttribute('aria-labelledby','rateTitle');
+  openOverlay(sheet.querySelector('.rate'));
+}
+function rate(i, val, sub){
+  const g = cur().game, cell = g.cells[i];
+  cell.rating = val; cell.doneId = sub || cell.id;
+  SFX[val==='up'?'chime':'tick']();
+  did(i);
+}
+function rerate(i, val){
+  const g = cur().game, cell = g.cells[i];
+  cell.rating = val; save(); syncSaved(g);
+  openStrat(i);
+}
+
+/* ---------- SUMMARY + SAVED CARDS ---------- */
+const fmtDate = t => new Date(t).toLocaleDateString('en-US', {weekday:'long', month:'long', day:'numeric', year:'numeric'});
+function listText(a){ const sep = a.some(x=>x.includes(',')) ? '; ' : ', '; return a.length<=1 ? (a[0]||'') : a.length===2 ? a.join(' and ') : a.slice(0,-1).join(sep) + sep + 'and ' + a[a.length-1]; }
+function cardRecord(g){
+  const st = cur();
+  return {deck:g.deck, size:g.size, title: g.deck==='custom' ? `${st.name}’s Own Card` : DECKNAME[g.deck],
+    squares: g.cells.filter(c=>!c.free).length, complete: g.cells.every(c=>c.covered),
+    done: g.cells.map((c,i)=>({c,i})).filter(x=>x.c.covered && !x.c.free).map(x=>({i:x.i, id:x.c.doneId||x.c.id, rating:x.c.rating||null}))};
+}
+function saveCard(g){
+  const st = cur(); st.history = st.history || [];
+  const rec = cardRecord(g);
+  let h = g.savedId && st.history.find(x=>x.id===g.savedId);
+  if(h) Object.assign(h, rec); else { h = {id:'h'+Date.now().toString(36), date:Date.now(), ...rec}; st.history.unshift(h); g.savedId = h.id; }
+  save(); return h;
+}
+function syncSaved(g){ if(g && g.savedId) saveCard(g); }
+function summaryText(h){
+  const done = h.done.map(d => ({...d, s:S(d.id)}));
+  const ups = done.filter(d => d.rating==='up');
+  const n = done.length, kind = h.deck==='custom' ? 'their own' : `a ${h.title}`;
+  let p = `On ${fmtDate(h.date)}, the student played Regulation Bingo on ${kind} card and demonstrated ${n} regulation ${n===1?'strategy':'strategies'}${h.complete?', covering the whole card':''}.`;
+  if(ups.length){
+    p += ` The student gave a thumbs up to ${ups.length===1?'this strategy':`these ${ups.length} strategies`}: ${listText(ups.map(d=>d.s.name))}.`;
+    const calm = ups.filter(d=>d.s.tag==='calm').map(d=>d.s.name), up = ups.filter(d=>d.s.tag==='up').map(d=>d.s.name), both = ups.filter(d=>d.s.tag==='both').map(d=>d.s.name);
+    if(calm.length) p += ` Calm-down ${calm.length===1?'strategy':'strategies'} they liked: ${listText(calm)}.`;
+    if(up.length) p += ` Wake-up ${up.length===1?'strategy':'strategies'} they liked: ${listText(up)}.`;
+    if(both.length) p += ` ${both.length===1?'A strategy':'Strategies'} that can calm down or wake up: ${listText(both)}.`;
+  }
+  const bullets = ups.map(d => `${d.s.name} (${TAG[d.s.tag][1].toLowerCase()})`);
+  return {p, bullets};
+}
+let summaryRec = null, summaryFrom = null;
+function openSummary(h, from){
+  summaryRec = h; summaryFrom = from || null;
+  const sheet = $('#sheet'); sheet.className = 'sheet wide'; delete sheet.dataset.deck;
+  const st = cur(), {p, bullets} = summaryText(h);
+  const rows = h.done.map((d,k) => { const x = S(d.id); return `<div class="srow"><div class="mini">${pic(x)}</div><div style="min-width:0"><b>${esc(x.name)}</b> <span class="sub">${TAG[x.tag][0]} ${TAG[x.tag][1]}</span></div>${rateButtons('hrate', k, d.rating)}</div>`; }).join('');
+  sheet.innerHTML = `<div class="sheet-in">
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${buddySVG(st.buddy, st.wearing, 'buddy')}
+      <div style="display:grid;gap:4px;flex:1;min-width:200px"><h2 id="sumTitle" style="font-size:2rem">What I did</h2><span class="note">${esc(h.title)} · ${fmtDate(h.date)}</span></div></div>
+    <div class="summary" id="sumText">
+      <p style="margin:0">${esc(p)}</p>
+      ${bullets.length ? `<b>Strategies the student liked:</b><ul style="margin:0;padding-left:1.3em">${bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+    </div>
+    <div class="actions"><button class="btn primary" data-act="copysum">📋 Copy</button><span class="note" id="copyNote" aria-live="polite"></span></div>
+    <div class="label">Thumbs up or down? Tap to change.</div>
+    <div class="slist">${rows || '<p class="note">No strategies were done on this card.</p>'}</div>
+    <div class="actions">${summaryFrom==='saved' ? `<button class="btn" data-act="savedlist">← Saved cards</button>` : ''}<button class="btn go" data-act="sumdone">Done</button></div></div>`;
+  sheet.setAttribute('aria-labelledby','sumTitle');
+  sheet.querySelector('svg.buddy').style.cssText = 'width:84px;height:92px';
+  if($('#overlay').hidden) openOverlay(sheet.querySelector('[data-act="copysum"]'));
+}
+function hrate(k, val){
+  const h = summaryRec; h.done[k].rating = val;
+  const g = cur().game; if(g && g.savedId===h.id){ const c = g.cells[h.done[k].i]; if(c) c.rating = val; }
+  save(); const y = $('#sheet').scrollTop; openSummary(h, summaryFrom); $('#sheet').scrollTop = y;
+}
+function copySummary(){
+  const {p, bullets} = summaryText(summaryRec);
+  const text = p + (bullets.length ? '\n\nStrategies the student liked:\n' + bullets.map(b=>'• '+b).join('\n') : '');
+  const done = () => { $('#copyNote').textContent = 'Copied!'; };
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents($('#sumText')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); $('#copyNote').textContent = 'Selected. Press Ctrl+C (or ⌘+C) to copy.'; };
+  try{ navigator.clipboard.writeText(text).then(done, fallback); }catch(e){ fallback(); }
+}
+let delSaved = null;
+function openSavedList(){
+  const st = cur(), list = st.history || [];
+  const sheet = $('#sheet'); sheet.className = 'sheet wide'; delete sheet.dataset.deck;
+  sheet.innerHTML = `<div class="sheet-in"><h2 id="svTitle" style="font-size:2rem">${esc(st.name)}’s saved cards</h2>
+    ${list.length ? `<div class="slist">${list.map(h => { const ups = h.done.filter(d=>d.rating==='up').length; return `<div class="srow" style="grid-template-columns:minmax(0,1fr) auto">
+      <div><b>${esc(h.title)}</b> <span class="sub">${h.size} × ${h.size}${h.complete?' · whole card':''}</span><div class="sub">${fmtDate(h.date)} · ${h.done.length} done · ${ups} 👍</div></div>
+      <div class="actions" style="gap:6px">${delSaved===h.id ? `<span class="sub">Delete?</span><button class="btn small" data-delsaved="${h.id}" data-yes="1">Delete</button><button class="btn small" data-act="savedlist">Keep</button>` : `<button class="btn small primary" data-opensaved="${h.id}">Open</button><button class="btn small" data-delsaved="${h.id}">Delete</button>`}</div></div>`; }).join('')}</div>`
+      : `<p class="note" style="margin:0">No saved cards yet. A card is saved when the whole card is covered, or when you tap <b>Finish card</b>.</p>`}
+    <div class="actions"><button class="btn primary" data-act="close">Close</button></div></div>`;
+  sheet.setAttribute('aria-labelledby','svTitle');
+  if($('#overlay').hidden) openOverlay(sheet.querySelector('button'));
+}
+function finishCard(){
+  const g = cur().game; g.finished = true; g.place = null; g.roll = null; g.pick = null;
+  const h = saveCard(g); renderGame(); openSummary(h, 'game');
+}
+
 function did(i){
   const st = cur(), g = st.game; i = +i;
   closeOverlay();
@@ -1100,6 +1222,7 @@ function did(i){
 function placeToken(i){
   const g = cur().game;
   g.cells[i].covered = true; g.place = null; save();
+  if(g.cells.every(c=>c.covered)){ g.finished = true; saveCard(g); renderTop(); }
   renderGame();
   const el = document.querySelectorAll('#grid .cell')[i];
   const tk = el.querySelector('.token'); tk && tk.classList.add('drop');
@@ -1176,7 +1299,7 @@ function pickAcc(id){
     sheet.className = 'sheet';
     sheet.innerHTML = `<div class="sheet-in" style="justify-items:center;text-align:center">
       <h2 style="font-size:2.2rem" id="dTitle">Looking great!</h2>${buddySVG(st.buddy, st.wearing, 'buddy')}
-      <div class="actions" style="justify-content:center">${open?`<button class="btn go big" data-act="close">Keep playing</button>`:''}<button class="btn ${open?'':'go big'}" data-act="newcard-yes">New card</button></div></div>`;
+      <div class="actions" style="justify-content:center">${open?`<button class="btn go big" data-act="close">Keep playing</button>`:`<button class="btn go big" data-act="showsum">📋 See what I did</button>`}<button class="btn ${open?'':'go big'}" data-act="newcard-yes">New card</button></div></div>`;
     sheet.setAttribute('aria-labelledby','dTitle');
     sheet.querySelector('svg.buddy').style.cssText = 'width:170px;height:187px';
     sheet.querySelector('.btn').focus();
@@ -1322,7 +1445,19 @@ document.addEventListener('click', e => {
   if(act==='close'){ closeOverlay(); if(screen==='game') renderGame(); return; }
   if(act==='read'){ const s = $('#sheet')._strat; say(s.name + '. ' + s.steps.join(' ')); return; }
   if(act==='timer'){ runTimer(); return; }
-  if(act==='did'){ did(b.dataset.i); return; }
+  if(act==='did'){ askRating(+b.dataset.i, b.dataset.sub||null); return; }
+  if(b.dataset.rate){ rate(+b.dataset.i, b.dataset.rate, b.dataset.sub||null); return; }
+  if(b.dataset.rerate){ rerate(+b.dataset.i, b.dataset.rerate); return; }
+  if(b.dataset.hrate){ hrate(+b.dataset.i, b.dataset.hrate); return; }
+  if(act==='finish'){ setMsg(`Finish this card and save what you did? <button class="btn small go" data-act="finish-yes">Finish &amp; save</button><button class="btn small" data-act="newcard-no">Keep playing</button>`); return; }
+  if(act==='finish-yes'){ finishCard(); renderTop(); return; }
+  if(act==='showsum'){ const g = cur().game; const h = (cur().history||[]).find(x=>x.id===g.savedId) || saveCard(g); openSummary(h, 'game'); return; }
+  if(act==='copysum'){ copySummary(); return; }
+  if(act==='sumdone'){ closeOverlay(); if(screen==='game') renderGame(); if(screen==='home') renderHome(); return; }
+  if(act==='saved'){ delSaved = null; openSavedList(); return; }
+  if(act==='savedlist'){ delSaved = null; openSavedList(); return; }
+  if(b.dataset.opensaved){ const h = cur().history.find(x=>x.id===b.dataset.opensaved); if(h) openSummary(h, 'saved'); return; }
+  if(b.dataset.delsaved){ const id = b.dataset.delsaved; if(b.dataset.yes){ const st = cur(); st.history = st.history.filter(x=>x.id!==id); if(st.game && st.game.savedId===id) delete st.game.savedId; delSaved = null; save(); renderHome(); } else delSaved = id; openSavedList(); return; }
   if(act==='swap'){ swap(+b.dataset.i); return; }
   if(act==='redo'){ redoList(+b.dataset.i); return; }
   if(act==='unsub'){ openStrat(+b.dataset.i); return; }
