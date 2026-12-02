@@ -23,7 +23,7 @@ Open `index.html` in a web browser and share your screen. It's one file with not
    - **🔀 Swap it** for a different strategy (from the same deck, never one already on the card), or
    - **🔁 Do one I've already done**: pick a strategy they've covered, do it again, and it counts for this square.
    Covered squares fill in with the card's color, with a big token on a white circle.
-5. **Bingo!** Any row, column, diagonal or the four corners wins (four corners doesn't count on 3 × 3). The student picks **1 new accessory** per bingo and **3** for a blackout. Accessories stay with the student, and they can change what their buddy wears any time with **Dress up**.
+5. **Bingo!** Any row, column, diagonal or the four corners wins (four corners doesn't count on 3 × 3). The student picks **1 new accessory** for each bingo line. Covering the whole card (blackout) gets a celebration but no extra accessories. Accessories stay with the student, and they can change what their buddy wears any time with **Dress up**.
 
 There are 26 accessories: hats, glasses, things for the neck, capes and wings, things to hold, and backgrounds.
 

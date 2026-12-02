@@ -1233,7 +1233,7 @@ function checkBingo(){
   const st = cur(), g = st.game;
   const fresh = lines(g.size).filter(l => !g.lines.includes(l.k) && l.cells.every(i => g.cells[i].covered));
   let prizes = fresh.length, black = false;
-  if(!g.blackout && g.cells.every(c=>c.covered)){ g.blackout = true; black = true; prizes += 3; }
+  if(!g.blackout && g.cells.every(c=>c.covered)){ g.blackout = true; black = true; } // no extra prizes for a blackout, only for each line
   if(!prizes) return;
   fresh.forEach(l => g.lines.push(l.k));
   g.pending += prizes; st.bingos = (st.bingos||0) + fresh.length; save();
@@ -1241,11 +1241,11 @@ function checkBingo(){
   const sheet = $('#sheet'); sheet.className = 'sheet'; delete sheet.dataset.deck;
   const what = black ? 'a BLACKOUT' : fresh.length>1 ? `${fresh.length} bingos at once` : 'a bingo';
   sheet.innerHTML = `<div class="sheet-in" style="justify-items:center;text-align:center">
-    <h2 class="bingo-word" id="bTitle">${black?'BLACKOUT!':'BINGO!'}</h2>
+    <h2 class="bingo-word" id="bingoTitle">${black?'BLACKOUT!':'BINGO!'}</h2>
     <p style="margin:0;font-size:1.25rem;font-weight:800">${esc(st.name)} got ${what}!<br>Pick ${g.pending>1?g.pending+' new accessories':'a new accessory'} for ${esc(st.name)}.</p>
     ${buddySVG(st.buddy, st.wearing, 'buddy')}
     <button class="btn go big" data-act="closet-earn">🎁 Open the closet</button></div>`;
-  sheet.setAttribute('aria-labelledby','bTitle');
+  sheet.setAttribute('aria-labelledby','bingoTitle');
   sheet.querySelector('svg.buddy').style.cssText = 'width:160px;height:176px';
   openOverlay(sheet.querySelector('[data-act="closet-earn"]'));
 }
