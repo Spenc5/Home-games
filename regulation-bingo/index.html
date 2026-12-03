@@ -101,6 +101,7 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);bo
 .swatches button[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink)}
 .actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
 .note{color:var(--muted);font-size:.92rem}
+.save-state{font-size:.8rem;font-weight:700;color:var(--muted, inherit);opacity:.8;margin-left:auto;margin-right:10px;white-space:nowrap}.save-state[data-k=err],.save-state[data-k=full]{color:#c2410c;opacity:1}
 .confirm{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--surface-2);font-weight:700}
 
 /* token rendering */
@@ -306,7 +307,7 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);bo
 <div class="wrap">
   <header class="top">
     <div class="brand"><span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span><h1>Regulation Bingo</h1></div>
-    <div class="tools" id="topTools"></div>
+    <span class="save-state" id="saveState" role="status" hidden></span><div class="tools" id="topTools"></div>
   </header>
 
   <!-- HOME -->
@@ -647,7 +648,50 @@ const KEY = 'regulation-bingo-v1';
 let store = load();
 function blank(){return {students:{}, order:[], cur:null, sound:true, edits:{}, custom:[], setup:{deck:'move', energy:'mix', size:4, free:0, tab:'animals', token:{k:'emoji', v:'🐸'}, color:COLORS[4]}}}
 function load(){try{const s=JSON.parse(localStorage.getItem(KEY)); if(s&&s.students){const b=blank(); return {...b,...s,setup:{...b.setup,...(s.setup||{})}}}}catch(e){} return blank()}
-function save(){try{localStorage.setItem(KEY, JSON.stringify(store))}catch(e){}}
+function save(){try{localStorage.setItem(KEY, JSON.stringify(store))}catch(e){} cloudQueue()}
+/* Cloud save: keeps every buddy, card in progress and saved card in the
+   teacher's own private space on their claude.ai account, so a session
+   picks up where it left off on any computer. Falls back to this browser. */
+let cloud = null, cloudBusy = false, cloudDirty = false, cloudTimer = null, cloudLast = '';
+function cloudQueue(){ if(!cloud) return; cloudDirty = true; clearTimeout(cloudTimer); cloudTimer = setTimeout(cloudFlush, 600); }
+async function cloudFlush(){
+  if(!cloud || cloudBusy || !cloudDirty) return;
+  const body = JSON.stringify(store);
+  cloudDirty = false; if(body===cloudLast){ return; }
+  cloudBusy = true; setSaved('saving');
+  try{ await cloud.set({v:1, json:body}); cloudLast = body; setSaved('ok'); }
+  catch(e){ cloudDirty = true; setSaved(e && e.code==='quota_exceeded' ? 'full' : 'err');
+    if(e && (e.code==='revoked'||e.code==='invalid_argument'||e.code==='not_granted')) cloud = null; }
+  cloudBusy = false;
+  if(cloudDirty && cloud) cloudTimer = setTimeout(cloudFlush, 2500);
+}
+function setSaved(k){ const el = document.getElementById('saveState'); if(!el) return;
+  el.hidden = false; el.dataset.k = k;
+  el.textContent = {loading:'Loading…', saving:'Saving…', ok:'✓ Saved', err:'Not saved yet, will retry', full:'Save space is full', local:'Saved on this computer only'}[k] || ''; }
+async function cloudInit(){
+  if(!window.claude || !claude.use) { setSaved('local'); return; }
+  try{
+    const [db, user] = await Promise.all([claude.use('db'), claude.use('user')]);
+    const uid = user ? await user.id() : null;
+    if(!db || !uid){ setSaved('local'); return; }
+    const ref = db.doc('data/users/'+uid+'/state');
+    setSaved('loading');
+    const snap = await Promise.race([ref.get(), new Promise((_,rej)=>setTimeout(()=>rej({code:'timeout'}),10000))]);
+    cloud = ref;
+    const d = snap.exists && snap.data();
+    let remote = null; try{ remote = d && d.json ? JSON.parse(d.json) : null; }catch(e){}
+    if(remote && remote.students){
+      const b = blank(); store = {...b, ...remote, setup:{...b.setup, ...(remote.setup||{})}}; store.custom = store.custom||[];
+      cloudLast = d.json;
+      try{ localStorage.setItem(KEY, d.json) }catch(e){}
+      if(store.cur && !store.students[store.cur]) store.cur = store.order[0] || null;
+      if(store.order.length) $('#stuForm').hidden = true;
+      show(screen==='game' && cur() && cur().game ? 'game' : screen==='home' || !cur() ? 'home' : screen);
+      setSaved('ok');
+    } else if(store.order.length){ cloudDirty = true; cloudFlush(); }
+    else setSaved('ok');
+  }catch(e){ cloud = null; setSaved(e && e.code==='timeout' ? 'err' : 'local'); }
+}
 const cur = () => store.students[store.cur] || null;
 store.custom = store.custom || [];
 const S = id => { const b = STRATS.find(s=>s.id===id) || store.custom.find(s=>s.id===id); if(!b) return {id, deck:'calm', tag:'calm', e:'❓', name:'(deleted)', steps:[]}; const e = store.edits[id]; return e ? {...b, ...e} : b; };
@@ -1432,7 +1476,10 @@ document.addEventListener('click', e => {
   if(act==='delno'){ confirmDel = false; renderHome(); return; }
   if(act==='delyes'){ const id = store.cur; delete store.students[id]; store.order = store.order.filter(x=>x!==id); store.cur = null; showAllBuddies = true; confirmDel=false; save(); renderHome(); renderTop(); return; }
   if(act==='dressup'){ if(cur()) openCloset('dress'); return; }
-  if(act==='start'){ if(!cur()){ openStuForm(false); return; } deal(); show('game'); return; }
+  if(act==='start'){ if(!cur()){ openStuForm(false); return; } const g0 = cur().game;
+    if(g0 && !gameDone(g0) && g0.cells.some(c=>c.covered && !c.free)){ $('#startActions').innerHTML = `<div class="confirm">You have a card in progress. Start over with a new one? <button class="btn small" data-act="start-yes">New card</button><button class="btn small go" data-act="resume">Keep playing</button></div>`; return; }
+    deal(); show('game'); return; }
+  if(act==='start-yes'){ deal(); show('game'); return; }
   if(act==='resume'){ show('game'); return; }
   if(act==='build'){ if(!cur()){ openStuForm(false); return; } bSel = null; show('build'); return; }
   if(act==='writeown'){ openWriteOwn(); return; }
@@ -1517,4 +1564,5 @@ $('#overlay').addEventListener('click', e => { if(e.target.id==='overlay' && $('
 if(store.cur && !store.students[store.cur]) store.cur = store.order[0] || null;
 show('home');
 if(!store.order.length) openStuForm(false);
+cloudInit();
 </script>
