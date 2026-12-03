@@ -797,9 +797,11 @@ function renderTop(){
 let stuEditing = null, stuBuddy = 'cat', confirmDel = false, showAllBuddies = false;
 function renderHome(){
   const list = store.order.map(id => store.students[id]).filter(Boolean);
-  const picked = cur() && !showAllBuddies;
-  $('#whoH').textContent = picked ? 'Your buddy' : 'Who’s playing? Pick your buddy';
-  if(picked){ const s = cur(); $('#studentList').innerHTML = `<button class="stu" aria-pressed="true" data-act="dressup" aria-label="${esc(s.name)}. Dress up">${buddySVG(s.buddy, s.wearing)}<span class="stu-name">${esc(s.name)}</span></button><button class="stu add" data-act="switchbuddy"><span>⇄</span>Switch buddy</button>`; }
+  const picked = cur() && !showAllBuddies, formOpen = !$('#stuForm').hidden;
+  // while making or renaming a buddy, hide the other buddies
+  $('#studentList').hidden = formOpen; $('#stuManage').hidden = formOpen;
+  $('#whoH').textContent = formOpen ? (stuEditing ? 'Edit buddy' : 'New buddy') : picked ? 'Your buddy' : 'Who’s playing? Pick your buddy';
+  if(picked){ const s = cur(); $('#studentList').innerHTML = `<button class="stu" aria-pressed="true" data-act="dressup" aria-label="${esc(s.name)}. Dress up">${buddySVG(s.buddy, s.wearing)}<span class="stu-name">${esc(s.name)}</span></button><button class="stu add" data-act="switchbuddy"><span>⇄</span>Switch buddy</button><button class="stu add" data-act="addstu"><span>＋</span>New buddy</button>`; }
   else $('#studentList').innerHTML = list.map(s => `<button class="stu" data-stu="${s.id}" aria-pressed="${s.id===store.cur}">${buddySVG(s.buddy, s.wearing)}<span class="stu-name">${esc(s.name)}</span></button>`).join('')
     + `<button class="stu add" data-act="addstu"><span>＋</span>New buddy</button>`;
   const st = cur();
@@ -833,7 +835,7 @@ function openStuForm(editing){
   $('#stuFormTitle').textContent = editing ? 'Rename your buddy' : 'Name your buddy';
   $('#stuName').value = st ? st.name : '';
   renderBuddyPick();
-  $('#stuForm').hidden = false; $('#stuName').focus();
+  $('#stuForm').hidden = false; confirmDel = false; renderHome(); $('#stuName').focus();
 }
 function renderBuddyPick(){
   $('#buddyPick').innerHTML = Object.keys(BUDDIES).map(k => `<button type="button" data-buddy="${k}" aria-pressed="${k===stuBuddy}">${buddySVG(k)}${BUDDIES[k].name}</button>`).join('');
@@ -846,7 +848,7 @@ $('#stuForm').addEventListener('submit', e => {
   showAllBuddies = false;
   save(); $('#stuForm').hidden = true; renderHome(); renderTop();
 });
-$('#stuCancel').onclick = () => { $('#stuForm').hidden = true; };
+$('#stuCancel').onclick = () => { $('#stuForm').hidden = true; stuEditing = null; renderHome(); };
 
 /* ---------- DEALING A CARD ---------- */
 function pickFrom(list, k, energy){
