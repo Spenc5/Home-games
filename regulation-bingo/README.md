@@ -31,7 +31,7 @@ There are 26 accessories: hats, glasses, things for the neck, capes and wings, t
 
 When the whole card is covered, or when you tap **Finish card** at the top, the card is saved and a **What I did** summary opens:
 
-- A paragraph with the date, the type of card, how many strategies the student demonstrated, and the strategies they gave a **thumbs up** (grouped into calm-down and wake-up). Thumbs-down strategies are not named.
+- A paragraph with the date, the type of card, how many strategies the student demonstrated, and the strategies they gave a **thumbs up**. Thumbs-down strategies are not named.
 - A bullet list of the thumbs-up strategies.
 - **📋 Copy** copies the paragraph and bullets, ready to paste into session notes.
 - Every strategy done on the card is listed with 👍 and 👎, so ratings can be changed; the paragraph updates right away.

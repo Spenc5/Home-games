@@ -1214,12 +1214,8 @@ function summaryText(h){
     : `As of ${fmtDate(h.date)}, the student has demonstrated ${n} regulation ${strat} on ${kind} card that is still in progress (${h.squares - n} ${h.squares-n===1?'square':'squares'} left).`;
   if(ups.length){
     p += ` The student gave a thumbs up to ${ups.length===1?'this strategy':`these ${ups.length} strategies`}: ${listText(ups.map(d=>d.s.name))}.`;
-    const calm = ups.filter(d=>d.s.tag==='calm').map(d=>d.s.name), up = ups.filter(d=>d.s.tag==='up').map(d=>d.s.name), both = ups.filter(d=>d.s.tag==='both').map(d=>d.s.name);
-    if(calm.length) p += ` Calm-down ${calm.length===1?'strategy':'strategies'} they liked: ${listText(calm)}.`;
-    if(up.length) p += ` Wake-up ${up.length===1?'strategy':'strategies'} they liked: ${listText(up)}.`;
-    if(both.length) p += ` ${both.length===1?'A strategy':'Strategies'} that can calm down or wake up: ${listText(both)}.`;
   }
-  const bullets = ups.map(d => `${d.s.name} (${TAG[d.s.tag][1].toLowerCase()})`);
+  const bullets = ups.map(d => d.s.name);
   return {p, bullets};
 }
 let summaryRec = null, summaryFrom = null;
