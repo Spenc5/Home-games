@@ -443,80 +443,89 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);bo
 /* ============================================================
    STRATEGIES
    deck: move | calm      tag: up (wake up) | calm (calm down) | both
-   t: optional timer — ['breath', n] guided breaths, ['hold', seconds], ['count', n]
+   (guided timers are in TIMERS below, matched to each strategy's steps)
    Change names and steps here, or in the game under Strategies.
    ============================================================ */
 const STRATS = [
   // ---- Move & Stretch: Forest animals ----
-  {id:'porcupine', deck:'move', tag:'up',   e:'🦔', name:'Porcupine', t:['breath',3], steps:['Sit down with your hands on the floor behind you.','Push your belly up to the sky, like a table turned upside down.','Hold for 3 breaths, then sit down slowly.']},
-  {id:'bear',      deck:'move', tag:'both', e:'🐻', name:'Bear', t:['breath',3], steps:['Get on your hands and knees.','Make your back flat like a table.','Rock slowly forward and back and give a soft bear growl.']},
-  {id:'owl',       deck:'move', tag:'up',   e:'🦉', name:'Owl', t:['hold',10], steps:['Squat down low with your feet apart.','Put your hands on your knees.','Turn your head slowly left and right. Say “Hoo, hoo!”']},
-  {id:'rabbit',    deck:'move', tag:'calm', e:'🐰', name:'Rabbit', t:['breath',3], steps:['Kneel and tuck your head down to the floor.','Hold your hands together behind you and lift your arms up.','Take 3 slow breaths.']},
-  {id:'frog',      deck:'move', tag:'up',   e:'🐸', name:'Frog', t:['count',5], steps:['Squat down wide with your knees out.','Put your hands on the floor between your feet.','Jump up high and land softly. Ribbit! Do 5 frog jumps.']},
-  {id:'snake',     deck:'move', tag:'calm', e:'🐍', name:'Snake', t:['breath',3], steps:['Lie on your tummy with your hands under your shoulders.','Press up slowly and lift your chest.','Breathe in, then let it out with a long, slow hissss.']},
-  {id:'chipmunk',  deck:'move', tag:'calm', e:'🐿️', name:'Chipmunk', t:['breath',3], steps:['Sit criss-cross with a tall back.','Fill your cheeks with air like a chipmunk full of nuts.','Let the air out slowly. Do it 3 times.']},
-  {id:'woodpecker',deck:'move', tag:'calm', e:'🐦', name:'Woodpecker in a Tree', t:['breath',5], steps:['Stand tall on one foot.','Put your other foot on your ankle or leg (not on your knee).','Bring your hands together over your head. Hold for 5 breaths, then switch feet.']},
-  {id:'skunk',     deck:'move', tag:'up',   e:'🦨', name:'Skunk', t:['count',6], steps:['Get on your hands and knees.','Lift one leg up behind you with your knee bent, like a skunk tail.','Hold for 3, then switch legs. Do 3 on each side.']},
-  {id:'raccoon',   deck:'move', tag:'calm', e:'🦝', name:'Raccoon', t:['hold',10], steps:['Sit criss-cross with a tall back.','Make circles with your fingers and hold them around your eyes like a raccoon mask.','Look slowly around the room. What do you see?']},
+  {id:'porcupine', deck:'move', tag:'up',   e:'🦔', name:'Porcupine', steps:['Sit down with your hands on the floor behind you.','Push your belly up to the sky, like a table turned upside down.','Hold for 3 breaths, then sit down slowly.']},
+  {id:'bear',      deck:'move', tag:'both', e:'🐻', name:'Bear', steps:['Get on your hands and knees.','Make your back flat like a table.','Rock slowly forward and back and give a soft bear growl.']},
+  {id:'owl',       deck:'move', tag:'up',   e:'🦉', name:'Owl', steps:['Squat down low with your feet apart.','Put your hands on your knees.','Turn your head slowly left and right. Say “Hoo, hoo!”']},
+  {id:'rabbit',    deck:'move', tag:'calm', e:'🐰', name:'Rabbit', steps:['Kneel and tuck your head down to the floor.','Hold your hands together behind you and lift your arms up.','Take 3 slow breaths.']},
+  {id:'frog',      deck:'move', tag:'up',   e:'🐸', name:'Frog', steps:['Squat down wide with your knees out.','Put your hands on the floor between your feet.','Jump up high and land softly. Ribbit! Do 5 frog jumps.']},
+  {id:'snake',     deck:'move', tag:'calm', e:'🐍', name:'Snake', steps:['Lie on your tummy with your hands under your shoulders.','Press up slowly and lift your chest.','Breathe in, then let it out with a long, slow hissss.']},
+  {id:'chipmunk',  deck:'move', tag:'calm', e:'🐿️', name:'Chipmunk', steps:['Sit criss-cross with a tall back.','Fill your cheeks with air like a chipmunk full of nuts.','Let the air out slowly. Do it 3 times.']},
+  {id:'woodpecker',deck:'move', tag:'calm', e:'🐦', name:'Woodpecker in a Tree', steps:['Stand tall on one foot.','Put your other foot on your ankle or leg (not on your knee).','Bring your hands together over your head. Hold for 5 breaths, then switch feet.']},
+  {id:'skunk',     deck:'move', tag:'up',   e:'🦨', name:'Skunk', steps:['Get on your hands and knees.','Lift one leg up behind you with your knee bent, like a skunk tail.','Hold for 3, then switch legs. Do 3 on each side.']},
+  {id:'raccoon',   deck:'move', tag:'calm', e:'🦝', name:'Raccoon', steps:['Sit criss-cross with a tall back.','Make circles with your fingers and hold them around your eyes like a raccoon mask.','Look slowly around the room. What do you see?']},
   // ---- Move & Stretch: more animals ----
-  {id:'flamingo',  deck:'move', tag:'calm', e:'🦩', name:'Flamingo', t:['hold',10], steps:['Stand tall and lift one knee up high.','Stretch your arms out like wings.','Balance for 5, then switch legs.']},
-  {id:'catcow',    deck:'move', tag:'calm', e:'🐱', name:'Cat and Cow', t:['breath',5], steps:['Get on your hands and knees.','Cat: round your back up high and look at your belly.','Cow: let your belly drop and look up. Moo! Go back and forth with 5 breaths.']},
-  {id:'puppy',     deck:'move', tag:'both', e:'🐶', name:'Puppy Dog', t:['breath',3], steps:['Put your hands and feet on the floor with your hips up high, like an upside-down V.','Look back at your feet.','Wag your tail (wiggle your hips)! Hold for 3 breaths.']},
-  {id:'butterfly', deck:'move', tag:'calm', e:'🦋', name:'Butterfly', t:['count',10], steps:['Sit and put the bottoms of your feet together.','Hold your feet with your hands.','Gently flap your knees like butterfly wings. Flap 10 times.']},
-  {id:'turtle',    deck:'move', tag:'calm', e:'🐢', name:'Turtle Shell', t:['breath',5], steps:['Kneel and sit back on your heels.','Fold forward and rest your forehead on the floor.','Rest your arms by your sides. You are safe in your shell. Take 5 slow breaths.']},
-  {id:'lion',      deck:'move', tag:'up',   e:'🦁', name:'Lion’s Breath', t:['count',3], steps:['Kneel and put your hands on your knees.','Take a big breath in through your nose.','Open your mouth wide, stick out your tongue and let it out: HAAAA! Do it 3 times.']},
-  {id:'crab',      deck:'move', tag:'up',   e:'🦀', name:'Crab Walk', t:['count',10], steps:['Sit with your hands on the floor behind you and feet in front.','Lift your bottom up off the floor.','Walk sideways like a crab. Take 10 steps!']},
-  {id:'kangaroo',  deck:'move', tag:'up',   e:'🦘', name:'Kangaroo Hops', t:['count',10], steps:['Bend your knees and hold your hands in front like paws.','Hop, hop, hop! Land softly on your toes.','Do 10 hops.']},
-  {id:'starfish',  deck:'move', tag:'up',   e:'⭐', name:'Starfish', t:['hold',8], steps:['Stand with your feet wide apart.','Stretch your arms up and out wide, like a big star.','Reach far with your fingers and toes. Hold for 8.']},
-  {id:'penguin',   deck:'move', tag:'up',   e:'🐧', name:'Penguin Waddle', t:['count',10], steps:['Stand tall with your arms straight down and hands out like flippers.','Keep your knees close together.','Waddle 10 steps.']},
-  {id:'gorilla',   deck:'move', tag:'calm', e:'🦍', name:'Gorilla', t:['breath',3], steps:['Stand with your feet apart and fold forward.','Let your arms and head hang loose. You can slide your hands under your toes.','Sway gently side to side for 3 slow breaths.']},
-  {id:'camel',     deck:'move', tag:'up',   e:'🐪', name:'Camel', t:['breath',3], steps:['Kneel up tall.','Put your hands on your lower back.','Gently lean back and lift your chest to the sky. Hold for 3 breaths.']},
-  {id:'giraffe',   deck:'move', tag:'up',   e:'🦒', name:'Giraffe', t:['hold',5], steps:['Stand up tall.','Reach your arms high over your head.','Go up on your tiptoes and stretch as tall as a giraffe. Hold for 5.']},
-  {id:'eagle',     deck:'move', tag:'both', e:'🦅', name:'Flying Eagle', t:['hold',10], steps:['Stand on one foot.','Lean forward and stretch your other leg out behind you.','Spread your arms like wings and fly! Hold for 5, then switch.']},
-  {id:'alligator', deck:'move', tag:'up',   e:'🐊', name:'Alligator Plank', t:['hold',10], steps:['Lie on your tummy, then push up onto your hands and toes.','Keep your body straight and strong like an alligator.','Hold for 10.']},
-  {id:'horse',     deck:'move', tag:'up',   e:'🐴', name:'Galloping Horse', t:['count',10], steps:['Stand tall and hold pretend reins.','Lift your knees high, one at a time.','Gallop in place for 10 knee lifts.']},
-  {id:'monkey',    deck:'move', tag:'up',   e:'🐒', name:'Monkey Shake', t:['count',10], steps:['Shake your hands.','Now shake your arms, then one leg, then the other leg.','Shake your whole body while we count to 10, then freeze!']},
-  {id:'elephant',  deck:'move', tag:'up',   e:'🐘', name:'Elephant Swing', t:['count',10], steps:['Stand with your feet apart.','Hold your hands together and let your arms hang down like a trunk.','Swing your trunk side to side 10 times.']},
+  {id:'flamingo',  deck:'move', tag:'calm', e:'🦩', name:'Flamingo', steps:['Stand tall and lift one knee up high.','Stretch your arms out like wings.','Balance for 5, then switch legs.']},
+  {id:'catcow',    deck:'move', tag:'calm', e:'🐱', name:'Cat and Cow', steps:['Get on your hands and knees.','Cat: round your back up high and look at your belly.','Cow: let your belly drop and look up. Moo! Go back and forth with 5 breaths.']},
+  {id:'puppy',     deck:'move', tag:'both', e:'🐶', name:'Puppy Dog', steps:['Put your hands and feet on the floor with your hips up high, like an upside-down V.','Look back at your feet.','Wag your tail (wiggle your hips)! Hold for 3 breaths.']},
+  {id:'butterfly', deck:'move', tag:'calm', e:'🦋', name:'Butterfly', steps:['Sit and put the bottoms of your feet together.','Hold your feet with your hands.','Gently flap your knees like butterfly wings. Flap 10 times.']},
+  {id:'turtle',    deck:'move', tag:'calm', e:'🐢', name:'Turtle Shell', steps:['Kneel and sit back on your heels.','Fold forward and rest your forehead on the floor.','Rest your arms by your sides. You are safe in your shell. Take 5 slow breaths.']},
+  {id:'lion',      deck:'move', tag:'up',   e:'🦁', name:'Lion’s Breath', steps:['Kneel and put your hands on your knees.','Take a big breath in through your nose.','Open your mouth wide, stick out your tongue and let it out: HAAAA! Do it 3 times.']},
+  {id:'crab',      deck:'move', tag:'up',   e:'🦀', name:'Crab Walk', steps:['Sit with your hands on the floor behind you and feet in front.','Lift your bottom up off the floor.','Walk sideways like a crab. Take 10 steps!']},
+  {id:'kangaroo',  deck:'move', tag:'up',   e:'🦘', name:'Kangaroo Hops', steps:['Bend your knees and hold your hands in front like paws.','Hop, hop, hop! Land softly on your toes.','Do 10 hops.']},
+  {id:'starfish',  deck:'move', tag:'up',   e:'⭐', name:'Starfish', steps:['Stand with your feet wide apart.','Stretch your arms up and out wide, like a big star.','Reach far with your fingers and toes. Hold for 8.']},
+  {id:'penguin',   deck:'move', tag:'up',   e:'🐧', name:'Penguin Waddle', steps:['Stand tall with your arms straight down and hands out like flippers.','Keep your knees close together.','Waddle 10 steps.']},
+  {id:'gorilla',   deck:'move', tag:'calm', e:'🦍', name:'Gorilla', steps:['Stand with your feet apart and fold forward.','Let your arms and head hang loose. You can slide your hands under your toes.','Sway gently side to side for 3 slow breaths.']},
+  {id:'camel',     deck:'move', tag:'up',   e:'🐪', name:'Camel', steps:['Kneel up tall.','Put your hands on your lower back.','Gently lean back and lift your chest to the sky. Hold for 3 breaths.']},
+  {id:'giraffe',   deck:'move', tag:'up',   e:'🦒', name:'Giraffe', steps:['Stand up tall.','Reach your arms high over your head.','Go up on your tiptoes and stretch as tall as a giraffe. Hold for 5.']},
+  {id:'eagle',     deck:'move', tag:'both', e:'🦅', name:'Flying Eagle', steps:['Stand on one foot.','Lean forward and stretch your other leg out behind you.','Spread your arms like wings and fly! Hold for 5, then switch.']},
+  {id:'alligator', deck:'move', tag:'up',   e:'🐊', name:'Alligator Plank', steps:['Lie on your tummy, then push up onto your hands and toes.','Keep your body straight and strong like an alligator.','Hold for 10.']},
+  {id:'horse',     deck:'move', tag:'up',   e:'🐴', name:'Galloping Horse', steps:['Stand tall and hold pretend reins.','Lift your knees high, one at a time.','Gallop in place for 10 knee lifts.']},
+  {id:'monkey',    deck:'move', tag:'up',   e:'🐒', name:'Monkey Shake', steps:['Shake your hands.','Now shake your arms, then one leg, then the other leg.','Shake your whole body while we count to 10, then freeze!']},
+  {id:'elephant',  deck:'move', tag:'up',   e:'🐘', name:'Elephant Swing', steps:['Stand with your feet apart.','Hold your hands together and let your arms hang down like a trunk.','Swing your trunk side to side 10 times.']},
   // ---- Move & Stretch: movement ----
-  {id:'wallpush',  deck:'move', tag:'calm', e:'🧱', name:'Wall Push-ups', t:['count',10], steps:['Stand an arm’s length from a wall.','Put your hands flat on the wall.','Bend your elbows to lean in, then push back out. Do 10.']},
-  {id:'chairpush', deck:'move', tag:'calm', e:'🪑', name:'Chair Push-ups', t:['count',5], steps:['Sit in a chair and put your hands on the seat beside you.','Push down to lift your bottom a little.','Hold for 3. Do it 5 times.']},
-  {id:'bighug',    deck:'move', tag:'calm', e:'🤗', name:'Big Squeeze Hug', t:['hold',5], steps:['Wrap your arms around yourself.','Squeeze tight for 5.','Let go and shake out your arms.']},
-  {id:'palmpush',  deck:'move', tag:'calm', e:'🙏', name:'Palm Push', t:['count',3], steps:['Put your palms together in front of your chest.','Push your hands together hard for 5.','Relax. Do it 3 times.']},
-  {id:'jacks',     deck:'move', tag:'up',   e:'🤸', name:'Jumping Jacks', t:['count',10], steps:['Jump your feet out and clap your hands up high.','Jump your feet back in and bring your hands down.','Do 10!']},
-  {id:'crosscrawl',deck:'move', tag:'up',   e:'✖️', name:'Cross Crawl', t:['count',10], steps:['Stand tall.','Touch your right hand to your left knee.','Then your left hand to your right knee. Do 10 slowly.']},
-  {id:'armcircles',deck:'move', tag:'both', e:'🔄', name:'Arm Circles', t:['count',10], steps:['Stretch your arms out to the sides.','Make 10 small circles forward.','Then 10 circles backward.']},
-  {id:'shoulders', deck:'move', tag:'calm', e:'💪', name:'Shoulder Rolls', t:['count',5], steps:['Lift your shoulders up to your ears.','Roll them back and down.','Do 5 slow rolls.']},
-  {id:'march',     deck:'move', tag:'up',   e:'🥁', name:'March in Place', t:['count',20], steps:['Stand tall and swing your arms.','March in place, lifting your knees.','March 20 steps, then stand still.']},
-  {id:'sky',       deck:'move', tag:'calm', e:'☁️', name:'Reach for the Sky', t:['breath',5], steps:['Breathe in and reach your arms up high.','Breathe out and float your arms back down.','Do it 5 times.']},
-  {id:'seed',      deck:'move', tag:'up',   e:'🌱', name:'Seed to Tree', t:['count',3], steps:['Curl up small like a seed.','Slowly grow taller and taller.','Reach your branches high and wave in the wind. Do it 3 times.']},
-  {id:'dance',     deck:'move', tag:'up',   e:'💃', name:'Dance Party', t:['hold',20], steps:['Dance any way you like!','Keep dancing for 20 seconds.','Then freeze like a statue.']},
+  {id:'wallpush',  deck:'move', tag:'calm', e:'🧱', name:'Wall Push-ups', steps:['Stand an arm’s length from a wall.','Put your hands flat on the wall.','Bend your elbows to lean in, then push back out. Do 10.']},
+  {id:'chairpush', deck:'move', tag:'calm', e:'🪑', name:'Chair Push-ups', steps:['Sit in a chair and put your hands on the seat beside you.','Push down to lift your bottom a little.','Hold for 3. Do it 5 times.']},
+  {id:'bighug',    deck:'move', tag:'calm', e:'🤗', name:'Big Squeeze Hug', steps:['Wrap your arms around yourself.','Squeeze tight for 5.','Let go and shake out your arms.']},
+  {id:'palmpush',  deck:'move', tag:'calm', e:'🙏', name:'Palm Push', steps:['Put your palms together in front of your chest.','Push your hands together hard for 5.','Relax. Do it 3 times.']},
+  {id:'jacks',     deck:'move', tag:'up',   e:'🤸', name:'Jumping Jacks', steps:['Jump your feet out and clap your hands up high.','Jump your feet back in and bring your hands down.','Do 10!']},
+  {id:'crosscrawl',deck:'move', tag:'up',   e:'✖️', name:'Cross Crawl', steps:['Stand tall.','Touch your right hand to your left knee.','Then your left hand to your right knee. Do 10 slowly.']},
+  {id:'armcircles',deck:'move', tag:'both', e:'🔄', name:'Arm Circles', steps:['Stretch your arms out to the sides.','Make 10 small circles forward.','Then 10 circles backward.']},
+  {id:'shoulders', deck:'move', tag:'calm', e:'💪', name:'Shoulder Rolls', steps:['Lift your shoulders up to your ears.','Roll them back and down.','Do 5 slow rolls.']},
+  {id:'march',     deck:'move', tag:'up',   e:'🥁', name:'March in Place', steps:['Stand tall and swing your arms.','March in place, lifting your knees.','March 20 steps, then stand still.']},
+  {id:'sky',       deck:'move', tag:'calm', e:'☁️', name:'Reach for the Sky', steps:['Breathe in and reach your arms up high.','Breathe out and float your arms back down.','Do it 5 times.']},
+  {id:'seed',      deck:'move', tag:'up',   e:'🌱', name:'Seed to Tree', steps:['Curl up small like a seed.','Slowly grow taller and taller.','Reach your branches high and wave in the wind. Do it 3 times.']},
+  {id:'dance',     deck:'move', tag:'up',   e:'💃', name:'Dance Party', steps:['Dance any way you like!','Keep dancing for 20 seconds.','Then freeze like a statue.']},
 
   // ---- Calm & Think ----
-  {id:'flower',    deck:'calm', tag:'calm', e:'🌸', name:'Smell the Flower, Blow the Candle', t:['breath',3], steps:['Pretend to hold a flower. Smell it with a slow breath in through your nose.','Pretend to hold a candle. Blow it out slowly.','Do it 3 times.']},
-  {id:'square',    deck:'calm', tag:'calm', e:'🟦', name:'Square Breathing', t:['breath',3], steps:['Trace a square in the air with your finger.','Breathe in up one side, hold across the top, breathe out down the other side, hold across the bottom.','Go around 3 times.']},
-  {id:'fivefinger',deck:'calm', tag:'calm', e:'✋', name:'Five-Finger Breathing', t:['breath',5], steps:['Hold up one hand.','Trace up a finger as you breathe in, and down as you breathe out.','Trace all 5 fingers.']},
-  {id:'balloon',   deck:'calm', tag:'calm', e:'🎈', name:'Balloon Belly', t:['breath',5], steps:['Put your hands on your belly.','Breathe in and fill your belly up like a balloon.','Breathe out slowly and let the balloon get small. Do it 5 times.']},
-  {id:'bee',       deck:'calm', tag:'calm', e:'🐝', name:'Bumble Bee Hum', t:['breath',3], steps:['Close your eyes or look down.','Breathe in, then hum like a bee as you breathe out: bzzzzz.','Feel the buzz in your face. Do it 3 times.']},
-  {id:'cocoa',     deck:'calm', tag:'calm', e:'☕', name:'Hot Cocoa', t:['breath',3], steps:['Hold a pretend cup of hot cocoa.','Smell it with a slow breath in.','Blow gently to cool it down. Do it 3 times.']},
-  {id:'dragon',    deck:'calm', tag:'up',   e:'🐉', name:'Dragon Breath', t:['count',3], steps:['Take a big breath in.','Let it out with a big WHOOSH, like a dragon breathing fire!','Do it 3 times.']},
-  {id:'bunnysniff',deck:'calm', tag:'up',   e:'🐇', name:'Bunny Sniffs', t:['count',3], steps:['Take 3 quick sniffs in through your nose, like a bunny.','Let out one long breath through your mouth.','Do it 3 times.']},
-  {id:'starbreath',deck:'calm', tag:'calm', e:'⭐', name:'Star Breathing', t:['breath',5], steps:['Trace a star in the air with your finger.','Breathe in going up each point, breathe out going down.','Trace the whole star.']},
-  {id:'feather',   deck:'calm', tag:'calm', e:'🪶', name:'Feather Breath', t:['breath',5], steps:['Pretend to hold a feather in front of you.','Blow so gently that the feather barely moves.','Do it 5 times.']},
-  {id:'ocean',     deck:'calm', tag:'calm', e:'🌊', name:'Ocean Waves', t:['breath',5], steps:['Breathe in as a wave rolls up the beach.','Breathe out with a whoosh as the wave goes back out.','Ride 5 waves.']},
+  {id:'flower',    deck:'calm', tag:'calm', e:'🌸', name:'Smell the Flower, Blow the Candle', steps:['Pretend to hold a flower. Smell it with a slow breath in through your nose.','Pretend to hold a candle. Blow it out slowly.','Do it 3 times.']},
+  {id:'square',    deck:'calm', tag:'calm', e:'🟦', name:'Square Breathing', steps:['Trace a square in the air with your finger.','Breathe in up one side, hold across the top, breathe out down the other side, hold across the bottom.','Go around 3 times.']},
+  {id:'fivefinger',deck:'calm', tag:'calm', e:'✋', name:'Five-Finger Breathing', steps:['Hold up one hand.','Trace up a finger as you breathe in, and down as you breathe out.','Trace all 5 fingers.']},
+  {id:'balloon',   deck:'calm', tag:'calm', e:'🎈', name:'Balloon Belly', steps:['Put your hands on your belly.','Breathe in and fill your belly up like a balloon.','Breathe out slowly and let the balloon get small. Do it 5 times.']},
+  {id:'bee',       deck:'calm', tag:'calm', e:'🐝', name:'Bumble Bee Hum', steps:['Close your eyes or look down.','Breathe in, then hum like a bee as you breathe out: bzzzzz.','Feel the buzz in your face. Do it 3 times.']},
+  {id:'cocoa',     deck:'calm', tag:'calm', e:'☕', name:'Hot Cocoa', steps:['Hold a pretend cup of hot cocoa.','Smell it with a slow breath in.','Blow gently to cool it down. Do it 3 times.']},
+  {id:'dragon',    deck:'calm', tag:'up',   e:'🐉', name:'Dragon Breath', steps:['Take a big breath in.','Let it out with a big WHOOSH, like a dragon breathing fire!','Do it 3 times.']},
+  {id:'bunnysniff',deck:'calm', tag:'up',   e:'🐇', name:'Bunny Sniffs', steps:['Take 3 quick sniffs in through your nose, like a bunny.','Let out one long breath through your mouth.','Do it 3 times.']},
+  {id:'starbreath',deck:'calm', tag:'calm', e:'⭐', name:'Star Breathing', steps:['Trace a star in the air with your finger.','Breathe in going up each point, breathe out going down.','Trace the whole star.']},
+  {id:'feather',   deck:'calm', tag:'calm', e:'🪶', name:'Feather Breath', steps:['Pretend to hold a feather in front of you.','Blow so gently that the feather barely moves.','Do it 5 times.']},
+  {id:'ocean',     deck:'calm', tag:'calm', e:'🌊', name:'Ocean Waves', steps:['Breathe in as a wave rolls up the beach.','Breathe out with a whoosh as the wave goes back out.','Ride 5 waves.']},
   {id:'senses',    deck:'calm', tag:'calm', e:'👀', name:'5-4-3-2-1', steps:['Name 5 things you can see.','Name 4 things you can touch and 3 things you can hear.','Name 2 things you can smell and 1 thing you can taste.']},
-  {id:'listen',    deck:'calm', tag:'calm', e:'👂', name:'Listen for 3 Sounds', t:['hold',10], steps:['Be very still and quiet.','Listen carefully for 10 seconds.','Name 3 sounds you heard.']},
-  {id:'roots',     deck:'calm', tag:'calm', e:'👣', name:'Roots in the Ground', t:['count',3], steps:['Sit or stand with your feet flat.','Press your feet hard into the floor, like tree roots.','Hold for 5 and notice your feet. Do it 3 times.']},
+  {id:'listen',    deck:'calm', tag:'calm', e:'👂', name:'Listen for 3 Sounds', steps:['Be very still and quiet.','Listen carefully for 10 seconds.','Name 3 sounds you heard.']},
+  {id:'roots',     deck:'calm', tag:'calm', e:'👣', name:'Roots in the Ground', steps:['Sit or stand with your feet flat.','Press your feet hard into the floor, like tree roots.','Hold for 5 and notice your feet. Do it 3 times.']},
   {id:'water',     deck:'calm', tag:'calm', e:'💧', name:'Sip of Water', steps:['Get a drink of water.','Take slow sips.','Notice how cool it feels going down.']},
-  {id:'lemon',     deck:'calm', tag:'calm', e:'🍋', name:'Lemon Squeeze', t:['count',3], steps:['Pretend to hold a lemon in each hand.','Squeeze as hard as you can for 5.','Drop the lemons and let your hands go soft. Do it 3 times.']},
-  {id:'spaghetti', deck:'calm', tag:'calm', e:'🍝', name:'Spaghetti Body', t:['hold',5], steps:['Make your whole body stiff like dry spaghetti.','Hold for 5.','Now get floppy like cooked spaghetti. Wiggle and relax.']},
+  {id:'lemon',     deck:'calm', tag:'calm', e:'🍋', name:'Lemon Squeeze', steps:['Pretend to hold a lemon in each hand.','Squeeze as hard as you can for 5.','Drop the lemons and let your hands go soft. Do it 3 times.']},
+  {id:'spaghetti', deck:'calm', tag:'calm', e:'🍝', name:'Spaghetti Body', steps:['Make your whole body stiff like dry spaghetti.','Hold for 5.','Now get floppy like cooked spaghetti. Wiggle and relax.']},
   {id:'bodycheck', deck:'calm', tag:'calm', e:'🔍', name:'Body Check', steps:['Close your eyes or look down.','Notice your feet, legs, tummy, hands, shoulders and face.','Where does your body feel tight? Where does it feel calm?']},
   {id:'sizeprob',  deck:'calm', tag:'calm', e:'📏', name:'Size of the Problem', steps:['Think of a problem, real or pretend.','Is it a tiny, medium or big problem?','Does your reaction match the size of the problem? Show a reaction that fits.']},
   {id:'nametame',  deck:'calm', tag:'calm', e:'🏷️', name:'Name It to Tame It', steps:['Notice the feeling in your body.','Name it out loud: “I feel ___.”','Naming a feeling helps it get smaller. Take one slow breath.']},
   {id:'rainbow',   deck:'calm', tag:'calm', e:'🌈', name:'End of the Rainbow', steps:['Think about the work you have to do.','Picture the end of the rainbow: the work is done!','How will you feel when it’s done? What will you get to do after?']},
   {id:'ahead',     deck:'calm', tag:'calm', e:'🔭', name:'What’s Ahead', todo:true, steps:[]},
+  {id:'yet',       deck:'calm', tag:'both', e:'🌱', name:'The Power of Yet', steps:['Think of something that feels hard for you.','Say “I can’t do it…” and then add the word “yet!”','Say it all together: “I can’t do it YET, but I’m learning.”']},
+  {id:'flip',      deck:'calm', tag:'calm', e:'🔄', name:'Flip the Thought', steps:['Think of an unhelpful thought, like “I’m bad at this.”','Flip it into a helpful thought, like “This is hard, but I can keep trying.”','Say your flipped thought out loud.']},
+  {id:'coach',     deck:'calm', tag:'both', e:'📣', name:'Be Your Own Coach', steps:['Think of something you are working on.','What would a coach say to cheer you on?','Say it to yourself in a strong coach voice, like “You’ve got this!”']},
+  {id:'friendtalk',deck:'calm', tag:'calm', e:'🫶', name:'Talk to Yourself Like a Friend', steps:['Think of a time you felt upset or stuck.','What would you say to a friend who felt that way?','Now say those same kind words to yourself.']},
+  {id:'mistakes',  deck:'calm', tag:'calm', e:'🧠', name:'Mistakes Help Me Learn', steps:['Think of a mistake you made.','What did it teach you?','Say: “Mistakes help my brain grow.”']},
+  {id:'detective', deck:'calm', tag:'calm', e:'🔍', name:'Thought Detective', steps:['Think of a worried thought.','Ask: Is it really true? What clues do I have?','Think of another way to see it.']},
+  {id:'brightside',deck:'calm', tag:'both', e:'🌤️', name:'Look for the Bright Side', steps:['Think of something that didn’t go your way.','Look for one good thing about it, even a tiny one.','Say: “At least…” and finish the sentence.']},
+  {id:'iam',       deck:'calm', tag:'up',   e:'💪', name:'I Am Statements', steps:['Pick a strong word about you, like brave, kind or a good friend.','Stand tall and say: “I am ___!”','Say 3 different “I am” statements.']},
+  {id:'zoomout',   deck:'calm', tag:'calm', e:'🔭', name:'Zoom Out', steps:['Think of something that is bothering you.','Zoom out: Will this still matter tomorrow? Next week?','Say a helpful thought, like “This feels big now, but I can handle it.”']},
   {id:'kind',      deck:'calm', tag:'calm', e:'💬', name:'Kind Words to Myself', steps:['Put your hand on your heart.','Say something kind to yourself, like “I can do hard things.”','Say it 3 times.']},
-  {id:'calmplace', deck:'calm', tag:'calm', e:'🏝️', name:'My Calm Place', t:['breath',3], steps:['Close your eyes or look down.','Picture a place where you feel calm and safe.','What do you see, hear and smell there?']},
-  {id:'count10',   deck:'calm', tag:'calm', e:'🔢', name:'Slow Count to 10', t:['count',10], steps:['Breathe slowly.','Count from 1 to 10, nice and slow.','Notice how your body feels at 10.']},
+  {id:'calmplace', deck:'calm', tag:'calm', e:'🏝️', name:'My Calm Place', steps:['Close your eyes or look down.','Picture a place where you feel calm and safe.','What do you see, hear and smell there?']},
+  {id:'count10',   deck:'calm', tag:'calm', e:'🔢', name:'Slow Count to 10', steps:['Breathe slowly.','Count from 1 to 10, nice and slow.','Notice how your body feels at 10.']},
   {id:'askbreak',  deck:'calm', tag:'calm', e:'🙋', name:'Ask for a Break', steps:['Practice what to say: “Can I take a break, please?”','Say it in a calm, friendly voice.','Where could you go for a break?']},
   {id:'plan',      deck:'calm', tag:'calm', e:'📝', name:'Make a Plan', steps:['Think of something that is hard for you.','What is one thing you could do to help?','Say your plan: “First I will…, then I will….”']},
   {id:'memory',    deck:'calm', tag:'calm', e:'😊', name:'Happy Memory', steps:['Think of a time you felt really happy.','Where were you? Who was with you?','Tell about it!']},
@@ -524,15 +533,92 @@ const STRATS = [
   {id:'draw',      deck:'calm', tag:'calm', e:'✏️', name:'Draw Your Feeling', steps:['Get a paper and crayon, or draw in the air.','Draw a shape or color that shows how you feel.','Tell about your drawing.']},
   {id:'thermo',    deck:'calm', tag:'calm', e:'🌡️', name:'Feelings Thermometer', steps:['Show with your hand how big your feeling is: low, middle or high.','Name the feeling.','What could help it go down one step?']},
   {id:'help',      deck:'calm', tag:'calm', e:'🤝', name:'Ask for Help', steps:['Practice what to say: “Can you help me, please?”','Who are people you can ask for help?','Name 2 helpers.']},
-  {id:'teddy',     deck:'calm', tag:'calm', e:'🧸', name:'Teddy Breathing', t:['breath',5], steps:['Lie down or sit back with a stuffed animal on your belly.','Breathe in slowly and give your teddy a ride up.','Breathe out and bring it down. Give 5 rides.']},
+  {id:'teddy',     deck:'calm', tag:'calm', e:'🧸', name:'Teddy Breathing', steps:['Lie down or sit back with a stuffed animal on your belly.','Breathe in slowly and give your teddy a ride up.','Breathe out and bring it down. Give 5 rides.']},
   {id:'hum',       deck:'calm', tag:'calm', e:'🎵', name:'Hum a Song', steps:['Pick a favorite song.','Hum it softly and slowly.','Notice how your body feels.']},
   {id:'joke',      deck:'calm', tag:'up',   e:'😂', name:'Tell a Joke', steps:['Think of a funny joke.','Tell it!','A good laugh wakes up your brain.']},
   {id:'abc',       deck:'calm', tag:'up',   e:'🔤', name:'Animal ABCs', steps:['Name an animal for each letter: A, B, C, D…','How far can you get?','Try for 10 letters!']},
-  {id:'jar',       deck:'calm', tag:'calm', e:'✨', name:'Calm-Down Jar', t:['breath',5], steps:['Pretend to shake a jar full of glitter.','Watch the glitter slowly float down.','Breathe slowly until all the glitter settles.']},
+  {id:'jar',       deck:'calm', tag:'calm', e:'✨', name:'Calm-Down Jar', steps:['Pretend to shake a jar full of glitter.','Watch the glitter slowly float down.','Breathe slowly until all the glitter settles.']},
   {id:'weather',   deck:'calm', tag:'calm', e:'🌦️', name:'Feelings Weather', steps:['If your feelings were weather, what would they be?','Sunny, cloudy, rainy, stormy or windy?','What could help your weather change?']},
-  {id:'superhero', deck:'calm', tag:'up',   e:'🦸', name:'Superhero Pose', t:['hold',5], steps:['Stand tall with your feet apart.','Put your hands on your hips and lift your chin.','Say “I am strong!” Hold for 5.']},
+  {id:'superhero', deck:'calm', tag:'up',   e:'🦸', name:'Superhero Pose', steps:['Stand tall with your feet apart.','Put your hands on your hips and lift your chin.','Say “I am strong!” Hold for 5.']},
   {id:'colorhunt', deck:'calm', tag:'up',   e:'🎨', name:'Color Hunt', steps:['Pick a color.','Find 5 things in the room that are that color.','Point to each one.']},
 ];
+
+/* Guided timers. Each one follows the strategy's own steps: what it says,
+   how long each part lasts, and how many times. Phases:
+   in/out/bhold = breathing ball grows / shrinks / stays; down = seconds counting down;
+   up = counting up (one number every 1.5 s); say = a short pause with words. */
+const BR = (n, inSay='Breathe in…', outSay='Breathe out…', end, label) => ({label: label || `▶ Breathe together (${n})`, rounds:n, end,
+  phases:[{k:'in', s:4, say:inSay}, {k:'out', s:4.2, say:outSay}]});
+const HOLD = (sec, say='Hold it…', end) => ({label:`▶ Timer (${sec} seconds)`, rounds:1, end, phases:[{k:'down', s:sec, say}]});
+const COUNT = (n, say='Count with me!', end) => ({label:`▶ Count together (${n})`, rounds:1, end, phases:[{k:'up', n, say}]});
+const BOTH_SIDES = (sec, say1, sw, say2, end) => ({label:`▶ Timer (${sec} seconds each side)`, rounds:1, end,
+  phases:[{k:'down', s:sec, say:say1}, {k:'say', s:2.5, say:sw}, {k:'down', s:sec, say:say2}]});
+const TIMERS = {
+  porcupine: BR(3, 'Belly up… breathe in…', 'Breathe out…', 'Sit down slowly.'),
+  rabbit:    BR(3, 'Slow breath in…', 'Slow breath out…'),
+  frog:      COUNT(5, 'Frog jumps! Ribbit!'),
+  snake:     BR(1, 'Breathe in…', 'Let it out slowly: hissss…', undefined, '▶ Breathe together'),
+  chipmunk:  BR(3, 'Fill your cheeks with air…', 'Let the air out slowly…'),
+  woodpecker:{label:'▶ Breathe together (5 each foot)', rounds:1, end:'Great balancing!', phases:[
+    ...Array.from({length:5}, (_,k)=>[{k:'in', s:4, say:`Breathe in… (${k+1} of 5)`},{k:'out', s:4.2, say:'Breathe out…'}]).flat(),
+    {k:'say', s:3, say:'Switch feet!'},
+    ...Array.from({length:5}, (_,k)=>[{k:'in', s:4, say:`Breathe in… (${k+1} of 5)`},{k:'out', s:4.2, say:'Breathe out…'}]).flat()]},
+  skunk:     {label:'▶ Timer (3 each side, 3 times)', rounds:3, phases:[
+    {k:'down', s:3, say:'Lift one leg like a skunk tail…'}, {k:'say', s:2, say:'Switch legs!'},
+    {k:'down', s:3, say:'Lift the other leg…'}, {k:'say', s:2, say:'Rest'}]},
+  flamingo:  BOTH_SIDES(5, 'Balance on one leg…', 'Switch legs!', 'Balance on the other leg…'),
+  catcow:    BR(5, 'Cow: belly drops, look up… Moo!', 'Cat: round your back, look at your belly…'),
+  puppy:     BR(3, 'Hips up high… breathe in…', 'Wag your tail… breathe out…'),
+  butterfly: COUNT(10, 'Flap your wings!'),
+  turtle:    BR(5, 'Slow breath in…', 'Slow breath out… safe in your shell'),
+  lion:      BR(3, 'Big breath in through your nose…', 'Tongue out: HAAAA!'),
+  crab:      COUNT(10, 'Crab steps!'),
+  kangaroo:  COUNT(10, 'Hop, hop, hop!'),
+  starfish:  HOLD(8, 'Stretch wide like a star…'),
+  penguin:   COUNT(10, 'Waddle steps!'),
+  gorilla:   BR(3, 'Sway… breathe in…', 'Sway… breathe out…'),
+  camel:     BR(3, 'Chest to the sky… breathe in…', 'Breathe out…'),
+  giraffe:   HOLD(5, 'Tiptoes! Stretch tall…'),
+  eagle:     BOTH_SIDES(5, 'Fly on one foot…', 'Switch!', 'Fly on the other foot…'),
+  alligator: HOLD(10, 'Strong like an alligator…'),
+  horse:     COUNT(10, 'Gallop! Knees up!'),
+  monkey:    COUNT(10, 'Shake, shake, shake!', 'Freeze! 🧊'),
+  elephant:  COUNT(10, 'Swing your trunk!'),
+  wallpush:  COUNT(10, 'Wall push-ups!'),
+  chairpush: {label:'▶ Timer (hold 3, 5 times)', rounds:5, phases:[{k:'down', s:3, say:'Push up and hold…'}, {k:'say', s:2, say:'Sit down and rest'}]},
+  bighug:    HOLD(5, 'Squeeze tight…', 'Let go and shake out your arms.'),
+  palmpush:  {label:'▶ Timer (push 5, 3 times)', rounds:3, phases:[{k:'down', s:5, say:'Push your hands together hard…'}, {k:'say', s:2.5, say:'Relax'}]},
+  jacks:     COUNT(10, 'Jumping jacks!'),
+  crosscrawl:COUNT(10, 'Hand to the other knee!'),
+  armcircles:{label:'▶ Count together (10 each way)', rounds:1, phases:[{k:'up', n:10, say:'Small circles forward!'}, {k:'say', s:2, say:'Switch!'}, {k:'up', n:10, say:'Circles backward!'}]},
+  shoulders: COUNT(5, 'Up, back and down…'),
+  march:     COUNT(20, 'March, march!', 'Stand still.'),
+  sky:       BR(5, 'Breathe in, reach up high…', 'Breathe out, float your arms down…'),
+  seed:      {label:'▶ Grow together (3 times)', rounds:3, phases:[{k:'say', s:2.5, say:'Curl up small like a seed…'}, {k:'say', s:4, say:'Grow taller and taller…'}, {k:'say', s:3, say:'Wave your branches in the wind!'}]},
+  dance:     HOLD(20, 'Dance! 💃', 'Freeze like a statue!'),
+  flower:    BR(3, 'Smell the flower…', 'Blow out the candle…'),
+  square:    {label:'▶ Breathe together (3 times around)', rounds:3, phases:[
+    {k:'in', s:4, say:'Up the side: breathe in…'}, {k:'bhold', s:4, say:'Across the top: hold…'},
+    {k:'out', s:4, say:'Down the side: breathe out…'}, {k:'bhold', s:4, say:'Across the bottom: hold…'}]},
+  fivefinger:{label:'▶ Breathe together (5 fingers)', rounds:5, phases:[{k:'in', s:4, say:'Trace up the finger, breathe in…'}, {k:'out', s:4.2, say:'Trace down, breathe out…'}]},
+  balloon:   BR(5, 'Fill your belly balloon…', 'Let the balloon get small…'),
+  bee:       BR(3, 'Breathe in…', 'Hum like a bee: bzzzzz…'),
+  cocoa:     BR(3, 'Smell the cocoa…', 'Blow gently to cool it…'),
+  dragon:    {label:'▶ Breathe together (3)', rounds:3, phases:[{k:'in', s:4, say:'Big breath in…'}, {k:'out', s:2, say:'WHOOSH! 🔥'}]},
+  bunnysniff:{label:'▶ Breathe together (3)', rounds:3, phases:[{k:'in', s:2.5, say:'Sniff, sniff, sniff…'}, {k:'out', s:4.5, say:'One long breath out…'}]},
+  starbreath:{label:'▶ Breathe together (5 points)', rounds:5, phases:[{k:'in', s:4, say:'Up the point, breathe in…'}, {k:'out', s:4.2, say:'Down, breathe out…'}]},
+  feather:   BR(5, 'Breathe in…', 'Blow gently on the feather…'),
+  ocean:     BR(5, 'The wave rolls in… breathe in…', 'Whoosh… the wave goes out…'),
+  listen:    HOLD(10, 'Be still and listen… 👂', 'Name 3 sounds you heard!'),
+  roots:     {label:'▶ Timer (press 5, 3 times)', rounds:3, phases:[{k:'down', s:5, say:'Press your feet into the floor…'}, {k:'say', s:2.5, say:'Relax and notice your feet'}]},
+  lemon:     {label:'▶ Timer (squeeze 5, 3 times)', rounds:3, phases:[{k:'down', s:5, say:'Squeeze the lemons hard…'}, {k:'say', s:2.5, say:'Drop them! Soft hands'}]},
+  spaghetti: HOLD(5, 'Stiff like dry spaghetti…', 'Now get floppy! Wiggle and relax.'),
+  count10:   COUNT(10, 'Count slowly with me…', 'Notice how your body feels.'),
+  teddy:     BR(5, 'Breathe in, teddy goes up…', 'Breathe out, teddy goes down…'),
+  jar:       BR(5, 'Breathe in slowly…', 'Breathe out… watch the glitter fall', 'All the glitter settled.'),
+  superhero: HOLD(5, 'Hands on hips, chin up… “I am strong!”'),
+};
+const timerFor = s => TIMERS[s.id] || null;
 
 /* Pose drawings for the Move & Stretch deck (100×100 box).
    n neck, p hips, h head, c spine bend, a arms [elbow, hand] front first, l legs [knee, foot] front first. */
@@ -1102,8 +1188,7 @@ function openStrat(i, subId){
   const doneIds = [...new Set(g.cells.filter(c=>c.covered && !c.free).map(c=>c.id))];
   const swapOk = swapPool(i).length > 0;
   const sheet = $('#sheet'); sheet.className = 'sheet'; sheet.dataset.deck = s.deck;
-  const t = s.t;
-  const tLabel = !t ? '' : t[0]==='breath' ? `▶ Breathe together (${t[1]})` : t[0]==='hold' ? `▶ Hold timer (${t[1]} seconds)` : `▶ Count together (${t[1]})`;
+  const t = timerFor(s), tLabel = t ? t.label : '';
   sheet.innerHTML = `<div class="sheet-in">
     <div class="strat-top"><div class="bigpic">${pic(s)}</div>
       <div style="display:grid;gap:8px"><span class="tagpill ${s.tag}">${TAG[s.tag][0]} ${TAG[s.tag][1]}</span><h2 class="strat-name" id="sTitle">${esc(s.name)}</h2></div></div>
@@ -1128,24 +1213,34 @@ function openOverlay(focusEl){ $('#overlay').hidden = false; document.body.style
 function closeOverlay(){ $('#overlay').hidden = true; document.body.style.overflow=''; timerRun++; try{speechSynthesis.cancel()}catch(e){} }
 const wait = ms => new Promise(r => setTimeout(r, ms));
 async function runTimer(){
-  const s = $('#sheet')._strat, t = s.t, box = $('#timer'), run = ++timerRun;
+  const s = $('#sheet')._strat, t = timerFor(s), box = $('#timer'), run = ++timerRun;
+  if(!t) return;
   const alive = () => run===timerRun && !$('#overlay').hidden;
-  if(t[0]==='breath'){
-    box.innerHTML = `<div class="ball" id="ball"></div><div class="tsay" id="tsay">Get ready…</div>`;
-    const ball = $('#ball'), tsay = $('#tsay'); await wait(800);
-    for(let b=1;b<=t[1];b++){
-      if(!alive()) return; ball.classList.add('in'); tsay.textContent = `Breathe in… (${b} of ${t[1]})`; tone(392,.5,'sine',.08); await wait(4000);
-      if(!alive()) return; ball.classList.remove('in'); tsay.textContent = `Breathe out…`; tone(294,.5,'sine',.08); await wait(4200);
+  const hasBall = t.phases.some(p => p.k==='in');
+  box.innerHTML = `${hasBall?'<div class="ball" id="ball"></div>':''}<div class="tnum" id="tnum" hidden></div><div class="tsay" id="tsay">Get ready…</div><div class="note" id="tround"></div>`;
+  const ball = $('#ball'), tnum = $('#tnum'), tsay = $('#tsay'), tround = $('#tround');
+  await wait(800);
+  for(let r=1; r<=t.rounds; r++){
+    tround.textContent = t.rounds>1 ? `${r} of ${t.rounds}` : '';
+    for(const ph of t.phases){
+      if(!alive()) return;
+      tsay.textContent = ph.say;
+      if(ph.k==='in' || ph.k==='out' || ph.k==='bhold'){
+        tnum.hidden = true;
+        if(ball){ ball.style.transitionDuration = ph.s+'s'; if(ph.k==='in') ball.classList.add('in'); if(ph.k==='out') ball.classList.remove('in'); }
+        if(ph.k!=='bhold') tone(ph.k==='in'?392:294, .5, 'sine', .08);
+        await wait(ph.s*1000);
+      } else if(ph.k==='down'){
+        tnum.hidden = false;
+        for(let k=ph.s; k>0; k--){ if(!alive()) return; tnum.textContent = k; SFX.tick(); await wait(1000); }
+      } else if(ph.k==='up'){
+        tnum.hidden = false;
+        for(let k=1; k<=ph.n; k++){ if(!alive()) return; tnum.textContent = k; SFX.tick(); await wait(1500); }
+      } else { tnum.hidden = true; await wait(ph.s*1000); }
     }
-  } else if(t[0]==='hold'){
-    box.innerHTML = `<div class="tnum" id="tnum">${t[1]}</div><div class="tsay">Hold it…</div>`;
-    for(let k=t[1];k>0;k--){ if(!alive()) return; $('#tnum').textContent = k; SFX.tick(); await wait(1000); }
-  } else {
-    box.innerHTML = `<div class="tnum" id="tnum">0</div><div class="tsay">Count with me!</div>`;
-    for(let k=1;k<=t[1];k++){ if(!alive()) return; $('#tnum').textContent = k; SFX.tick(); await wait(1500); }
   }
   if(!alive()) return;
-  SFX.chime(); box.innerHTML = `<div class="tsay">Great job! 🎉</div><button class="btn small" data-act="timer">Do it again</button>`;
+  SFX.chime(); box.innerHTML = `<div class="tsay">${t.end ? esc(t.end)+' ' : ''}Great job! 🎉</div><button class="btn small" data-act="timer">Do it again</button>`;
 }
 /* ---------- THUMBS UP / DOWN ---------- */
 function rateButtons(kind, i, cur, extra=''){

@@ -56,7 +56,9 @@ The card is saved for that student, so they can come back and play it again. Str
 Every strategy is tagged ⚡ **Wake up**, 🌙 **Calm down**, or both.
 
 - **Move & Stretch** includes the Forest Animals yoga poses (Porcupine, Bear, Owl, Rabbit, Frog, Snake, Chipmunk, Woodpecker in a Tree, Skunk, Raccoon), more animal poses (Flamingo, Cat and Cow, Puppy Dog, Butterfly, Turtle Shell, Lion's Breath, Crab Walk and more), and movement such as wall push-ups, jumping jacks and cross crawls.
-- **Calm & Think** includes breathing (Smell the Flower, Balloon Belly, Square Breathing, Bumble Bee Hum and more), grounding (5-4-3-2-1, Listen for 3 Sounds), and thinking tools: Size of the Problem, Name It to Tame It, End of the Rainbow (thinking about how you'll feel, or what you'll get to do, when the work is done), What's Ahead (steps still to come), Make a Plan, Kind Words to Myself and more.
+- **Calm & Think** includes breathing (Smell the Flower, Balloon Belly, Square Breathing, Bumble Bee Hum and more), grounding (5-4-3-2-1, Listen for 3 Sounds), and thinking tools: Size of the Problem, Name It to Tame It, End of the Rainbow (thinking about how you'll feel, or what you'll get to do, when the work is done), What's Ahead (steps still to come), Make a Plan, Kind Words to Myself and more. It also has positive self-talk and reframing strategies: The Power of Yet, Flip the Thought, Be Your Own Coach, Talk to Yourself Like a Friend, Mistakes Help Me Learn, Thought Detective, Look for the Bright Side, I Am Statements and Zoom Out.
+
+**Guided timers:** many strategies have a ▶ button that breathes, counts or times along with the student. Each one follows that strategy's own steps. For example, Square Breathing goes breathe in, hold, breathe out, hold, 3 times around; Listen for 3 Sounds counts down 10 quiet seconds and then says "Name 3 sounds you heard!"; poses that switch sides tell the student when to switch. The timers are in `TIMERS` in `index.html`.
 
 **Strategies** on the home screen lets you:
 - **Star** a strategy for a student, so it's always on their card (good for IEP goals or favorites).
