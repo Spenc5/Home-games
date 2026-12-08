@@ -1208,10 +1208,11 @@ function openLiveSummary(scope){
 function summaryText(h){
   const done = h.done.map(d => ({...d, s:S(d.id)}));
   const ups = done.filter(d => d.rating==='up');
-  const n = done.length, kind = h.deck==='custom' ? 'their own' : `a ${h.title}`, strat = n===1?'strategy':'strategies';
-  let p = !h.live ? `On ${fmtDate(h.date)}, the student played Regulation Bingo on ${kind} card and demonstrated ${n} regulation ${strat}${h.complete?', covering the whole card':''}.`
-    : h.scope==='today' ? `On ${fmtDate(h.date)}, the student played Regulation Bingo on ${kind} card and demonstrated ${n} regulation ${strat} this session. The card is not finished yet and will be continued next session.`
-    : `As of ${fmtDate(h.date)}, the student has demonstrated ${n} regulation ${strat} on ${kind} card that is still in progress (${h.squares - n} ${h.squares-n===1?'square':'squares'} left).`;
+  const n = done.length, strat = n===1?'strategy':'strategies';
+  const act = 'participated in an activity exploring various regulation strategies';
+  let p = !h.live ? `On ${fmtDate(h.date)}, the student ${act} and demonstrated ${n} regulation ${strat}.`
+    : h.scope==='today' ? `On ${fmtDate(h.date)}, the student ${act} and demonstrated ${n} regulation ${strat}. The activity will be continued next session.`
+    : `As of ${fmtDate(h.date)}, the student has ${act} and has demonstrated ${n} regulation ${strat} so far. The activity will be continued next session.`;
   if(ups.length){
     p += ` The student gave a thumbs up to ${ups.length===1?'this strategy':`these ${ups.length} strategies`}: ${listText(ups.map(d=>d.s.name))}.`;
   }

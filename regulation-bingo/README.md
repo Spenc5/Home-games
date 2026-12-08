@@ -31,12 +31,12 @@ There are 26 accessories: hats, glasses, things for the neck, capes and wings, t
 
 When the whole card is covered, or when you tap **Finish card** at the top, the card is saved and a **What I did** summary opens:
 
-- A paragraph with the date, the type of card, how many strategies the student demonstrated, and the strategies they gave a **thumbs up**. Thumbs-down strategies are not named.
+- A paragraph with the date, a note that the student participated in an activity exploring various regulation strategies (it does not mention bingo), how many strategies the student demonstrated, and the strategies they gave a **thumbs up**. Thumbs-down strategies are not named.
 - A bullet list of the thumbs-up strategies.
 - **📋 Copy** copies the paragraph and bullets, ready to paste into session notes.
 - Every strategy done on the card is listed with 👍 and 👎, so ratings can be changed; the paragraph updates right away.
 
-**Write-up for an unfinished card:** if you run out of time, tap **📋 Write-up** at the top of the game (or **📋 Write-up so far** on the home screen) to get the same kind of write-up without finishing the card. **Today** covers only the squares done in this session and notes that the card will be continued; **Whole card so far** covers every square done on the card and how many are left. Copy it into your notes, then pick the card up next time with **Keep playing**.
+**Write-up for an unfinished card:** if you run out of time, tap **📋 Write-up** at the top of the game (or **📋 Write-up so far** on the home screen) to get the same kind of write-up without finishing the card. **Today** covers only the squares done in this session; **Whole card so far** covers every square done on the card. Both note that the activity will be continued next session. Copy it into your notes, then pick the card up next time with **Keep playing**.
 
 The summary says "the student," not a name. **📋 Saved cards** on the home screen lists each buddy's saved cards by date. Open one to see its summary or change ratings, or delete it.
 
