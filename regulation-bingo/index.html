@@ -831,7 +831,7 @@ function renderTop(){
   let h = '';
   if(screen!=='home') h += `<button class="btn" data-act="home">← Home</button>`;
   if(st && screen!=='home') h += `<span class="chip-student">${buddySVG(st.buddy, st.wearing)}${esc(st.name)}</span>`;
-  if(screen==='game') h += (cur() && cur().game && !cur().game.finished ? `<button class="btn" data-act="finish">Finish card</button>` : '') + `<button class="btn" data-act="newcard">New card</button>`;
+  if(screen==='game') h += (cur() && cur().game && !cur().game.finished ? `<button class="btn" data-act="livesum">📋 Write-up</button><button class="btn" data-act="finish">Finish card</button>` : '') + `<button class="btn" data-act="newcard">New card</button>`;
   if(screen==='home') h += `<button class="btn" data-act="strats">Strategies</button>`;
   h += `<button class="btn" data-act="sound" aria-pressed="${store.sound}">${store.sound?'🔊 Sound on':'🔈 Sound off'}</button>`;
   $('#topTools').innerHTML = h;
@@ -868,7 +868,7 @@ function renderHome(){
   $('#swatches').hidden = su.tab!=='shapes';
   $('#swatches').innerHTML = COLORS.map(c => `<button data-color="${c}" style="background:${c}" aria-label="Color" aria-pressed="${c===su.color}"></button>`).join('');
   const g = st && st.game;
-  $('#startActions').innerHTML = (g && !gameDone(g) ? `<button class="btn go big" data-act="resume">Keep playing ${esc(DECKNAME[g.deck])} card</button>` : '')
+  $('#startActions').innerHTML = (g && !gameDone(g) ? `<button class="btn go big" data-act="resume">Keep playing ${esc(DECKNAME[g.deck])} card</button><button class="btn" data-act="livesum">📋 Write-up so far</button>` : '')
     + `<button class="btn ${g && !gameDone(g) ? '' : 'go big'}" data-act="start">${g && !gameDone(g) ? 'Make a new card' : 'Make my card!'}</button>`
     + `<button class="btn" data-act="build">✏️ Make my own card</button>`;
 }
@@ -1193,11 +1193,25 @@ function saveCard(g){
   save(); return h;
 }
 function syncSaved(g){ if(g && g.savedId) saveCard(g); }
+/* A write-up for a card that is still in progress: today's squares, or the whole card so far. */
+const sameDay = (a,b) => new Date(a).toDateString()===new Date(b).toDateString();
+function liveRecord(g, scope){
+  const rec = cardRecord(g), now = Date.now();
+  if(scope==='today') rec.done = rec.done.filter(d => g.cells[d.i].at && sameDay(g.cells[d.i].at, now));
+  return {...rec, id:null, date:now, live:true, scope};
+}
+function openLiveSummary(scope){
+  const g = cur() && cur().game; if(!g) return;
+  if(!scope) scope = g.cells.some(c => c.at && sameDay(c.at, Date.now())) ? 'today' : 'all';
+  openSummary(liveRecord(g, scope), 'live');
+}
 function summaryText(h){
   const done = h.done.map(d => ({...d, s:S(d.id)}));
   const ups = done.filter(d => d.rating==='up');
-  const n = done.length, kind = h.deck==='custom' ? 'their own' : `a ${h.title}`;
-  let p = `On ${fmtDate(h.date)}, the student played Regulation Bingo on ${kind} card and demonstrated ${n} regulation ${n===1?'strategy':'strategies'}${h.complete?', covering the whole card':''}.`;
+  const n = done.length, kind = h.deck==='custom' ? 'their own' : `a ${h.title}`, strat = n===1?'strategy':'strategies';
+  let p = !h.live ? `On ${fmtDate(h.date)}, the student played Regulation Bingo on ${kind} card and demonstrated ${n} regulation ${strat}${h.complete?', covering the whole card':''}.`
+    : h.scope==='today' ? `On ${fmtDate(h.date)}, the student played Regulation Bingo on ${kind} card and demonstrated ${n} regulation ${strat} this session. The card is not finished yet and will be continued next session.`
+    : `As of ${fmtDate(h.date)}, the student has demonstrated ${n} regulation ${strat} on ${kind} card that is still in progress (${h.squares - n} ${h.squares-n===1?'square':'squares'} left).`;
   if(ups.length){
     p += ` The student gave a thumbs up to ${ups.length===1?'this strategy':`these ${ups.length} strategies`}: ${listText(ups.map(d=>d.s.name))}.`;
     const calm = ups.filter(d=>d.s.tag==='calm').map(d=>d.s.name), up = ups.filter(d=>d.s.tag==='up').map(d=>d.s.name), both = ups.filter(d=>d.s.tag==='both').map(d=>d.s.name);
@@ -1216,14 +1230,15 @@ function openSummary(h, from){
   const rows = h.done.map((d,k) => { const x = S(d.id); return `<div class="srow"><div class="mini">${pic(x)}</div><div style="min-width:0"><b>${esc(x.name)}</b> <span class="sub">${TAG[x.tag][0]} ${TAG[x.tag][1]}</span></div>${rateButtons('hrate', k, d.rating)}</div>`; }).join('');
   sheet.innerHTML = `<div class="sheet-in">
     <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${buddySVG(st.buddy, st.wearing, 'buddy')}
-      <div style="display:grid;gap:4px;flex:1;min-width:200px"><h2 id="sumTitle" style="font-size:2rem">What I did</h2><span class="note">${esc(h.title)} · ${fmtDate(h.date)}</span></div></div>
+      <div style="display:grid;gap:4px;flex:1;min-width:200px"><h2 id="sumTitle" style="font-size:2rem">${h.live ? (h.scope==='today' ? 'What I did today' : 'What I did so far') : 'What I did'}</h2><span class="note">${esc(h.title)} · ${fmtDate(h.date)}${h.live ? ' · card in progress' : ''}</span></div></div>
+    ${h.live ? `<div class="opt-row" role="group" aria-label="Which squares"><button class="opt" data-act="sumscope" data-scope="today" aria-pressed="${h.scope==='today'}">Today</button><button class="opt" data-act="sumscope" data-scope="all" aria-pressed="${h.scope==='all'}">Whole card so far</button></div>` : ''}
     <div class="summary" id="sumText">
       <p style="margin:0">${esc(p)}</p>
       ${bullets.length ? `<b>Strategies the student liked:</b><ul style="margin:0;padding-left:1.3em">${bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>` : ''}
     </div>
     <div class="actions"><button class="btn primary" data-act="copysum">📋 Copy</button><span class="note" id="copyNote" aria-live="polite"></span></div>
     <div class="label">Thumbs up or down? Tap to change.</div>
-    <div class="slist">${rows || '<p class="note">No strategies were done on this card.</p>'}</div>
+    <div class="slist">${rows || `<p class="note">${h.live && h.scope==='today' ? 'No squares covered yet today.' : 'No strategies were done on this card.'}</p>`}</div>
     <div class="actions">${summaryFrom==='saved' ? `<button class="btn" data-act="savedlist">← Saved cards</button>` : ''}<button class="btn go" data-act="sumdone">Done</button></div></div>`;
   sheet.setAttribute('aria-labelledby','sumTitle');
   sheet.querySelector('svg.buddy').style.cssText = 'width:84px;height:92px';
@@ -1231,7 +1246,7 @@ function openSummary(h, from){
 }
 function hrate(k, val){
   const h = summaryRec; h.done[k].rating = val;
-  const g = cur().game; if(g && g.savedId===h.id){ const c = g.cells[h.done[k].i]; if(c) c.rating = val; }
+  const g = cur().game; if(g && (h.live || g.savedId===h.id)){ const c = g.cells[h.done[k].i]; if(c) c.rating = val; if(h.live) syncSaved(g); }
   save(); const y = $('#sheet').scrollTop; openSummary(h, summaryFrom); $('#sheet').scrollTop = y;
 }
 function copySummary(){
@@ -1267,7 +1282,7 @@ function did(i){
 }
 function placeToken(i){
   const g = cur().game;
-  g.cells[i].covered = true; g.place = null; save();
+  g.cells[i].covered = true; g.cells[i].at = Date.now(); g.place = null; save();
   if(g.cells.every(c=>c.covered)){ g.finished = true; saveCard(g); renderTop(); }
   renderGame();
   const el = document.querySelectorAll('#grid .cell')[i];
@@ -1502,6 +1517,8 @@ document.addEventListener('click', e => {
   if(act==='finish-yes'){ finishCard(); renderTop(); return; }
   if(act==='showsum'){ const g = cur().game; const h = (cur().history||[]).find(x=>x.id===g.savedId) || saveCard(g); openSummary(h, 'game'); return; }
   if(act==='copysum'){ copySummary(); return; }
+  if(act==='sumscope'){ openLiveSummary(b.dataset.scope); return; }
+  if(act==='livesum'){ openLiveSummary(); return; }
   if(act==='sumdone'){ closeOverlay(); if(screen==='game') renderGame(); if(screen==='home') renderHome(); return; }
   if(act==='saved'){ delSaved = null; openSavedList(); return; }
   if(act==='savedlist'){ delSaved = null; openSavedList(); return; }
