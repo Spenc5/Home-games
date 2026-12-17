@@ -1340,7 +1340,42 @@ function cardRecord(g){
   const st = cur();
   return {deck:g.deck, size:g.size, title: g.deck==='custom' ? `${st.name}’s Own Card` : DECKNAME[g.deck],
     squares: g.cells.filter(c=>!c.free).length, complete: g.cells.every(c=>c.covered),
-    done: g.cells.map((c,i)=>({c,i})).filter(x=>x.c.covered && !x.c.free).map(x=>({i:x.i, id:x.c.doneId||x.c.id, rating:x.c.rating||null}))};
+    done: g.cells.map((c,i)=>({c,i})).filter(x=>x.c.covered && !x.c.free).map(x=>({i:x.i, id:x.c.doneId||x.c.id, rating:x.c.rating||null})),
+    ...(g.deck==='custom' ? {chosen: g.cells.filter(c=>!c.free).map(c=>c.id)} : {})};
+}
+/* Write-up for a card the student made: what they chose, and what they wrote themselves */
+function madeText(ids, date){
+  const list = ids.filter(id => id && id!=='free').map(S), n = list.length, strat = n===1?'strategy':'strategies';
+  const cnt = d => list.filter(s=>s.deck===d).length;
+  const parts = [['move','movement'],['cog','cognitive'],['calm','calming']].map(([d,w])=>[cnt(d),w]).filter(x=>x[0]);
+  const own = list.filter(s => store.custom.some(c=>c.id===s.id));
+  let p = `On ${fmtDate(date)}, the student participated in an activity exploring various regulation strategies and selected ${n} ${strat} to practice: ${listText(list.map(s=>s.name))}.`;
+  if(parts.length===1 && n>1) p += ` All of them were ${parts[0][1]} strategies.`;
+  else if(parts.length>1) p += ` This included ${listText(parts.map(([c,w])=>`${c} ${w}`))} ${strat}.`;
+  if(own.length) p += ` The student also created ${own.length===1?'a strategy':own.length+' strategies'} of their own: ${listText(own.map(s=>s.name))}.`;
+  const bullets = own.map(s => s.name + (s.steps.length ? ': ' + s.steps.map(x=>/[.!?]$/.test(x)?x:x+'.').join(' ') : ''));
+  return {p, bullets};
+}
+function openMadeSummary(){
+  const st = cur(), mc = myCard(), {p, bullets} = madeText(mc.ids, Date.now());
+  const sheet = $('#sheet'); sheet.className = 'sheet wide'; delete sheet.dataset.deck;
+  sheet.innerHTML = `<div class="sheet-in">
+    <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${buddySVG(st.buddy, st.wearing, 'buddy')}
+      <div style="display:grid;gap:4px;flex:1;min-width:200px"><h2 id="sumTitle" style="font-size:2rem">The card I made</h2><span class="note">${fmtDate(Date.now())}</span></div></div>
+    <div class="summary" id="sumText">
+      <p style="margin:0">${esc(p)}</p>
+      ${bullets.length ? `<b>Strategies the student created:</b><ul style="margin:0;padding-left:1.3em">${bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+    </div>
+    <div class="actions"><button class="btn primary" data-act="copymade">📋 Copy</button><span class="note" id="copyNote" aria-live="polite"></span><button class="btn go" data-act="close" style="margin-left:auto">Done</button></div></div>`;
+  sheet.setAttribute('aria-labelledby','sumTitle');
+  sheet.querySelector('svg.buddy').style.cssText = 'width:84px;height:92px';
+  sheet._made = p + (bullets.length ? '\n\nStrategies the student created:\n' + bullets.map(b=>'• '+b).join('\n') : '');
+  openOverlay(sheet.querySelector('[data-act="copymade"]'));
+}
+function copyText(text){
+  const done = () => { $('#copyNote').textContent = 'Copied!'; };
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents($('#sumText')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); $('#copyNote').textContent = 'Selected. Press Ctrl+C (or ⌘+C) to copy.'; };
+  try{ navigator.clipboard.writeText(text).then(done, fallback); }catch(e){ fallback(); }
 }
 function saveCard(g){
   const st = cur(); st.history = st.history || [];
@@ -1370,6 +1405,10 @@ function summaryText(h){
   let p = !h.live ? `On ${fmtDate(h.date)}, the student ${act} and demonstrated ${n} regulation ${strat}.`
     : h.scope==='today' ? `On ${fmtDate(h.date)}, the student ${act} and demonstrated ${n} regulation ${strat}. The activity will be continued next session.`
     : `As of ${fmtDate(h.date)}, the student has ${act} and has demonstrated ${n} regulation ${strat} so far. The activity will be continued next session.`;
+  if(h.deck==='custom' && h.chosen){
+    const own = h.chosen.filter(id => store.custom.some(c=>c.id===id)).map(id=>S(id).name);
+    p += ` The student chose the ${h.chosen.length} strategies for this activity themselves${own.length ? `, including ${own.length===1?'one':own.length} they created: ${listText(own)}` : ''}.`;
+  }
   if(ups.length){
     p += ` The student gave a thumbs up to ${ups.length===1?'this strategy':`these ${ups.length} strategies`}: ${listText(ups.map(d=>d.s.name))}.`;
   }
@@ -1594,6 +1633,7 @@ function renderBuild(){
   $('#bActions').innerHTML = `<button class="btn go big" data-act="playown" ${empty?'disabled':''}>▶ Play my card!</button>
     ${empty?`<button class="btn" data-act="fillrest">🎲 Fill the rest for me</button>`:''}
     ${mc.ids.filter(x=>x && x!=='free').length>1?`<button class="btn" data-act="shuffleown">🔀 Shuffle my card</button>`:''}
+    ${mc.ids.some(x=>x && x!=='free')?`<button class="btn" data-act="madesum">📋 Write-up</button>`:''}
     <button class="btn" data-act="clearown">Clear</button>`;
   if(!$('#bMsg').dataset.keep) $('#bMsg').innerHTML = empty ? `<span>Tap a strategy to put it on your card. Tap a square on your card to take it off. Can’t find one? Tap <b>My own</b> to write your own.</span>` : `<span>Your card is full! Press <b>Play my card</b>.</span>`;
   delete $('#bMsg').dataset.keep;
@@ -1674,6 +1714,8 @@ document.addEventListener('click', e => {
   if(act==='finish-yes'){ finishCard(); renderTop(); return; }
   if(act==='showsum'){ const g = cur().game; const h = (cur().history||[]).find(x=>x.id===g.savedId) || saveCard(g); openSummary(h, 'game'); return; }
   if(act==='copysum'){ copySummary(); return; }
+  if(act==='copymade'){ copyText($('#sheet')._made); return; }
+  if(act==='madesum'){ openMadeSummary(); return; }
   if(act==='sumscope'){ openLiveSummary(b.dataset.scope); return; }
   if(act==='livesum'){ openLiveSummary(); return; }
   if(act==='sumdone'){ closeOverlay(); if(screen==='game') renderGame(); if(screen==='home') renderHome(); return; }

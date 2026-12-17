@@ -46,7 +46,7 @@ On the home screen, **✏️ Make my own card** lets the student build a card th
 - Pick a size (3 × 3, 4 × 4, or 5 × 5 with a free space).
 - Tap strategies from **Movement**, **Cognitive** or **Calming** to put them on the card. Tap a square on the card to take it off, or to choose which square the next one goes in.
 - Under **My own**, tap **Write my own** to add a new strategy: a name, a picture (pick one, or type any emoji with the computer's emoji keyboard), its category, and optional steps. With no steps, its card says "Show how you do it!"
-- **Fill the rest for me** fills any empty squares at random. **Shuffle my card** mixes up where the strategies sit on the card. **Play my card** starts the game with the squares where the student put them.
+- **Fill the rest for me** fills any empty squares at random. **Shuffle my card** mixes up where the strategies sit on the card. **📋 Write-up** gives a paragraph for your notes about the card the student made: the date, every strategy they picked, how many were movement, cognitive and calming, and any strategies they wrote themselves (with their steps), ready to copy. Write-ups made while playing a student-made card also say the student chose the strategies themselves. **Play my card** starts the game with the squares where the student put them.
 
 The card is saved for that student, so they can come back and play it again. Strategies students write are listed under **Strategies → Made by students**, where you can edit or delete them.
 
