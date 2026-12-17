@@ -1345,31 +1345,36 @@ function cardRecord(g){
 }
 /* Write-up for a card the student made: what they chose, and what they wrote themselves */
 function madeText(ids, date){
-  const list = ids.filter(id => id && id!=='free').map(S), n = list.length, strat = n===1?'strategy':'strategies';
-  const cnt = d => list.filter(s=>s.deck===d).length;
-  const parts = [['move','movement'],['cog','cognitive'],['calm','calming']].map(([d,w])=>[cnt(d),w]).filter(x=>x[0]);
-  const own = list.filter(s => store.custom.some(c=>c.id===s.id));
-  let p = `On ${fmtDate(date)}, the student participated in an activity exploring various regulation strategies and selected ${n} ${strat} to practice: ${listText(list.map(s=>s.name))}.`;
-  if(parts.length===1 && n>1) p += ` All of them were ${parts[0][1]} strategies.`;
-  else if(parts.length>1) p += ` This included ${listText(parts.map(([c,w])=>`${c} ${w}`))} ${strat}.`;
-  if(own.length) p += ` The student also created ${own.length===1?'a strategy':own.length+' strategies'} of their own: ${listText(own.map(s=>s.name))}.`;
-  const bullets = own.map(s => s.name + (s.steps.length ? ': ' + s.steps.map(x=>/[.!?]$/.test(x)?x:x+'.').join(' ') : ''));
-  return {p, bullets};
+  const all = ids.filter(id => id && id!=='free').map(S);
+  const isOwn = s => store.custom.some(c=>c.id===s.id);
+  const picked = all.filter(s=>!isOwn(s)), own = all.filter(isOwn);
+  const ns = n => `${n} ${n===1?'strategy':'strategies'}`;
+  let p = `On ${fmtDate(date)}, the student participated in an activity exploring various regulation strategies and planned their own set of ${ns(all.length)} to practice.`;
+  if(picked.length && own.length) p += ` They selected ${ns(picked.length)} from the activity and created ${own.length} of their own.`;
+  else if(picked.length) p += ` They selected all ${picked.length} from the activity.`;
+  else if(own.length) p += ` They created all ${own.length} themselves.`;
+  const parts = [['move','movement'],['cog','cognitive'],['calm','calming']].map(([d,w])=>[picked.filter(s=>s.deck===d).length,w]).filter(x=>x[0]);
+  if(parts.length===1 && picked.length>1) p += ` All of the selected strategies were ${parts[0][1]}.`;
+  else if(parts.length>1) p += ` The selected strategies included ${listText(parts.map(([c,w])=>`${c} ${w}`))}.`;
+  const groups = [];
+  if(picked.length) groups.push({h:'Strategies the student selected', items: picked.map(s=>`${s.name} (${catName(s.deck).toLowerCase()})`)});
+  if(own.length) groups.push({h:'Strategies the student created', items: own.map(s => s.name + (s.steps.length ? ': ' + s.steps.map(x=>/[.!?]$/.test(x)?x:x+'.').join(' ') : ''))});
+  return {p, groups};
 }
 function openMadeSummary(){
-  const st = cur(), mc = myCard(), {p, bullets} = madeText(mc.ids, Date.now());
+  const st = cur(), mc = myCard(), {p, groups} = madeText(mc.ids, Date.now());
   const sheet = $('#sheet'); sheet.className = 'sheet wide'; delete sheet.dataset.deck;
   sheet.innerHTML = `<div class="sheet-in">
     <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${buddySVG(st.buddy, st.wearing, 'buddy')}
       <div style="display:grid;gap:4px;flex:1;min-width:200px"><h2 id="sumTitle" style="font-size:2rem">The card I made</h2><span class="note">${fmtDate(Date.now())}</span></div></div>
     <div class="summary" id="sumText">
       <p style="margin:0">${esc(p)}</p>
-      ${bullets.length ? `<b>Strategies the student created:</b><ul style="margin:0;padding-left:1.3em">${bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+      ${groups.map(g=>`<b>${g.h} (${g.items.length}):</b><ul style="margin:0;padding-left:1.3em">${g.items.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`).join('')}
     </div>
     <div class="actions"><button class="btn primary" data-act="copymade">📋 Copy</button><span class="note" id="copyNote" aria-live="polite"></span><button class="btn go" data-act="close" style="margin-left:auto">Done</button></div></div>`;
   sheet.setAttribute('aria-labelledby','sumTitle');
   sheet.querySelector('svg.buddy').style.cssText = 'width:84px;height:92px';
-  sheet._made = p + (bullets.length ? '\n\nStrategies the student created:\n' + bullets.map(b=>'• '+b).join('\n') : '');
+  sheet._made = p + groups.map(g=>`\n\n${g.h} (${g.items.length}):\n` + g.items.map(b=>'• '+b).join('\n')).join('');
   openOverlay(sheet.querySelector('[data-act="copymade"]'));
 }
 function copyText(text){
@@ -1407,7 +1412,8 @@ function summaryText(h){
     : `As of ${fmtDate(h.date)}, the student has ${act} and has demonstrated ${n} regulation ${strat} so far. The activity will be continued next session.`;
   if(h.deck==='custom' && h.chosen){
     const own = h.chosen.filter(id => store.custom.some(c=>c.id===id)).map(id=>S(id).name);
-    p += ` The student chose the ${h.chosen.length} strategies for this activity themselves${own.length ? `, including ${own.length===1?'one':own.length} they created: ${listText(own)}` : ''}.`;
+    const sel = h.chosen.length - own.length;
+    p += ` The student planned this activity themselves: they selected ${sel} ${sel===1?'strategy':'strategies'}${own.length ? ` and created ${own.length} of their own (${listText(own)})` : ''}.`;
   }
   if(ups.length){
     p += ` The student gave a thumbs up to ${ups.length===1?'this strategy':`these ${ups.length} strategies`}: ${listText(ups.map(d=>d.s.name))}.`;
