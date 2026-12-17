@@ -1410,22 +1410,33 @@ function summaryText(h){
   let p = !h.live ? `On ${fmtDate(h.date)}, the student ${act} and demonstrated ${n} regulation ${strat}.`
     : h.scope==='today' ? `On ${fmtDate(h.date)}, the student ${act} and demonstrated ${n} regulation ${strat}. The activity will be continued next session.`
     : `As of ${fmtDate(h.date)}, the student has ${act} and has demonstrated ${n} regulation ${strat} so far. The activity will be continued next session.`;
-  if(h.deck==='custom' && h.chosen){
-    const own = h.chosen.filter(id => store.custom.some(c=>c.id===id)).map(id=>S(id).name);
-    const sel = h.chosen.length - own.length;
+  const chosen = chosenFor(h);
+  let groups = [];
+  if(chosen){
+    const own = chosen.filter(id => store.custom.some(c=>c.id===id)).map(id=>S(id).name);
+    const sel = chosen.length - own.length;
+    groups = madeText(chosen, h.date).groups;
     p += ` The student planned this activity themselves: they selected ${sel} ${sel===1?'strategy':'strategies'}${own.length ? ` and created ${own.length} of their own (${listText(own)})` : ''}.`;
   }
   if(ups.length){
     p += ` The student gave a thumbs up to ${ups.length===1?'this strategy':`these ${ups.length} strategies`}: ${listText(ups.map(d=>d.s.name))}.`;
   }
   const bullets = ups.map(d => d.s.name);
-  return {p, bullets};
+  return {p, bullets, groups};
+}
+/* the strategies on a student-made card (older saved cards did not store them) */
+function chosenFor(h){
+  if(h.deck!=='custom') return null;
+  if(h.chosen) return h.chosen;
+  const st = cur(), g = st && st.game;
+  if(g && g.deck==='custom' && (h.live || g.savedId===h.id)) return g.cells.filter(c=>!c.free).map(c=>c.id);
+  return null;
 }
 let summaryRec = null, summaryFrom = null;
 function openSummary(h, from){
   summaryRec = h; summaryFrom = from || null;
   const sheet = $('#sheet'); sheet.className = 'sheet wide'; delete sheet.dataset.deck;
-  const st = cur(), {p, bullets} = summaryText(h);
+  const st = cur(), {p, bullets, groups} = summaryText(h);
   const rows = h.done.map((d,k) => { const x = S(d.id); return `<div class="srow"><div class="mini">${pic(x)}</div><div style="min-width:0"><b>${esc(x.name)}</b> <span class="sub">${catName(x.deck)}</span></div>${rateButtons('hrate', k, d.rating)}</div>`; }).join('');
   sheet.innerHTML = `<div class="sheet-in">
     <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${buddySVG(st.buddy, st.wearing, 'buddy')}
@@ -1434,6 +1445,7 @@ function openSummary(h, from){
     <div class="summary" id="sumText">
       <p style="margin:0">${esc(p)}</p>
       ${bullets.length ? `<b>Strategies the student liked:</b><ul style="margin:0;padding-left:1.3em">${bullets.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>` : ''}
+      ${groups.map(g=>`<b>${g.h} (${g.items.length}):</b><ul style="margin:0;padding-left:1.3em">${g.items.map(b=>`<li>${esc(b)}</li>`).join('')}</ul>`).join('')}
     </div>
     <div class="actions"><button class="btn primary" data-act="copysum">📋 Copy</button><span class="note" id="copyNote" aria-live="polite"></span></div>
     <div class="label">Thumbs up or down? Tap to change.</div>
@@ -1449,8 +1461,9 @@ function hrate(k, val){
   save(); const y = $('#sheet').scrollTop; openSummary(h, summaryFrom); $('#sheet').scrollTop = y;
 }
 function copySummary(){
-  const {p, bullets} = summaryText(summaryRec);
-  const text = p + (bullets.length ? '\n\nStrategies the student liked:\n' + bullets.map(b=>'• '+b).join('\n') : '');
+  const {p, bullets, groups} = summaryText(summaryRec);
+  const text = p + (bullets.length ? '\n\nStrategies the student liked:\n' + bullets.map(b=>'• '+b).join('\n') : '')
+    + groups.map(g=>`\n\n${g.h} (${g.items.length}):\n` + g.items.map(b=>'• '+b).join('\n')).join('');
   const done = () => { $('#copyNote').textContent = 'Copied!'; };
   const fallback = () => { const r = document.createRange(); r.selectNodeContents($('#sumText')); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); $('#copyNote').textContent = 'Selected. Press Ctrl+C (or ⌘+C) to copy.'; };
   try{ navigator.clipboard.writeText(text).then(done, fallback); }catch(e){ fallback(); }
