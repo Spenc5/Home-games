@@ -8,8 +8,7 @@ Open `index.html` in a web browser and share your screen. It's one file with not
 
 1. **Who's playing?** Each student makes a buddy: type the buddy's name (like "Sparky") and pick an animal (cat, dog, bunny, bear, frog, fox, panda or owl). The game uses the buddy's name, so no student names are needed. Buddies, accessories, saved cards and the card in progress are saved to your claude.ai account (when you're signed in), so you can close the game and pick up where you left off next session, even on a different computer. A small **✓ Saved** note at the top shows it worked; if it says **Saved on this computer only**, progress is kept in this browser instead. On the home screen, **Keep playing** goes back to the unfinished card, and **Make a new card** asks before replacing one that's in progress. Once a buddy is picked, it's the only one shown; tap **Switch buddy** to see the others. **＋ New buddy** sits next to it, and other buddies stay hidden while a new one is being made.
 2. **Make a card.** Choose:
-   - **Card:** Move & Stretch (animal yoga and movement), Calm & Think (breathing and thinking tools), or Mixed.
-   - **Energy:** a mix, mostly calming 🌙, or mostly waking up ⚡.
+   - **Card:** Movement (animal yoga and moving), Cognitive (thinking and self-talk), Calming (breathing and grounding), or Mixed (some of each).
    - **Size:** 3 × 3 (quick), 4 × 4, or 5 × 5 (free space in the middle).
    - **Extra free spaces:** none, 1, 2, 3 or 4. They start covered, so bingo comes faster for younger kids. They land in random spots, but never so they make a bingo on their own. (Not used on cards from Make my own card.)
    - **Token:** an animal, a shape in any color, or a nature or fun picture.
@@ -25,7 +24,7 @@ Open `index.html` in a web browser and share your screen. It's one file with not
    Covered squares fill in with the card's color, with a big token on a white circle.
 5. **Bingo!** Any row, column, diagonal or the four corners wins (four corners doesn't count on 3 × 3). The student picks **1 new accessory** for each bingo line. Covering the whole card (blackout) gets a celebration but no extra accessories. Accessories stay with the student, and they can change what their buddy wears any time with **Dress up**.
 
-There are 26 accessories: hats, glasses, things for the neck, capes and wings, things to hold, and backgrounds.
+There are 43 accessories: hats, glasses and masks, things for the neck, capes and wings, things to hold, and backgrounds. Tap the buddy (on the home screen or next to the card) to see it big.
 
 ## What I did (summary) and saved cards
 
@@ -45,24 +44,25 @@ The summary says "the student," not a name. **📋 Saved cards** on the home scr
 On the home screen, **✏️ Make my own card** lets the student build a card themselves:
 
 - Pick a size (3 × 3, 4 × 4, or 5 × 5 with a free space).
-- Tap strategies from **Move & Stretch** or **Calm & Think** to put them on the card. Tap a square on the card to take it off, or to choose which square the next one goes in.
-- Under **My own**, tap **Write my own** to add a new strategy: a name, a picture, whether it's moving or calming/thinking, whether it calms down or wakes up, and optional steps. With no steps, its card says "Show how you do it!"
-- **Fill the rest for me** fills any empty squares at random. **Play my card** starts the game with the squares where the student put them.
+- Tap strategies from **Movement**, **Cognitive** or **Calming** to put them on the card. Tap a square on the card to take it off, or to choose which square the next one goes in.
+- Under **My own**, tap **Write my own** to add a new strategy: a name, a picture (pick one, or type any emoji with the computer's emoji keyboard), its category, and optional steps. With no steps, its card says "Show how you do it!"
+- **Fill the rest for me** fills any empty squares at random. **Shuffle my card** mixes up where the strategies sit on the card. **Play my card** starts the game with the squares where the student put them.
 
 The card is saved for that student, so they can come back and play it again. Strategies students write are listed under **Strategies → Made by students**, where you can edit or delete them.
 
 ## Strategies
 
-Every strategy is tagged ⚡ **Wake up**, 🌙 **Calm down**, or both.
+Strategies are in three categories. **Strategies** on the home screen lists them all; tap **▶ Try it** to open any strategy, with its steps, read aloud and timer, without playing a card.
 
-- **Move & Stretch** includes the Forest Animals yoga poses (Porcupine, Bear, Owl, Rabbit, Frog, Snake, Chipmunk, Woodpecker in a Tree, Skunk, Raccoon), more animal poses (Flamingo, Cat and Cow, Puppy Dog, Butterfly, Turtle Shell, Lion's Breath, Crab Walk and more), and movement such as wall push-ups, jumping jacks and cross crawls.
-- **Calm & Think** includes breathing (Smell the Flower, Balloon Belly, Square Breathing, Bumble Bee Hum and more), grounding (5-4-3-2-1, Listen for 3 Sounds), and thinking tools: Size of the Problem, Name It to Tame It, End of the Rainbow (thinking about how you'll feel, or what you'll get to do, when the work is done), What's Ahead (steps still to come), Make a Plan, Kind Words to Myself and more. It also has positive self-talk and reframing strategies: The Power of Yet, Flip the Thought, Be Your Own Coach, Talk to Yourself Like a Friend, Mistakes Help Me Learn, Thought Detective, Look for the Bright Side, I Am Statements and Zoom Out.
+- **Movement** includes the Forest Animals yoga poses (Porcupine, Bear, Owl, Rabbit, Frog, Snake, Chipmunk, Woodpecker in a Tree, Skunk, Raccoon), more animal poses (Flamingo, Cat and Cow, Puppy Dog, Butterfly, Turtle Shell, Lion's Breath, Crab Walk and more), and movement such as wall push-ups, jumping jacks and cross crawls.
+- **Calming** includes breathing (Smell the Flower, Balloon Belly, Square Breathing, Bumble Bee Hum and more), grounding (5-4-3-2-1, Listen for 3 Sounds, Roots in the Ground), Spaghetti Body, Calm-Down Jar and more.
+- **Cognitive** includes thinking tools: Size of the Problem, Name It to Tame It, End of the Rainbow (thinking about how you'll feel, or what you'll get to do, when the work is done), What's Ahead (steps still to come), Make a Plan, Kind Words to Myself, Feelings Weather and more, plus positive self-talk and reframing strategies: The Power of Yet, Flip the Thought, Be Your Own Coach, Talk to Yourself Like a Friend, Mistakes Help Me Learn, Thought Detective, Look for the Bright Side, I Am Statements and Zoom Out.
 
-**Guided timers:** many strategies have a ▶ button that breathes, counts or times along with the student. Each one follows that strategy's own steps. For example, Square Breathing goes breathe in, hold, breathe out, hold, 3 times around; Listen for 3 Sounds counts down 10 quiet seconds and then says "Name 3 sounds you heard!"; poses that switch sides tell the student when to switch. The timers are in `TIMERS` in `index.html`.
+**Guided timers:** many strategies have a ▶ button that breathes, counts or times along with the student. Each one follows that strategy's own steps. For example, Square Breathing goes breathe in, hold, breathe out, hold, 3 times around; Listen for 3 Sounds counts down 10 seconds with no sound at all and then says "Name 3 sounds you heard!"; poses that switch sides tell the student when to switch. The timers are in `TIMERS` in `index.html`.
 
 **Strategies** on the home screen lets you:
 - **Star** a strategy for a student, so it's always on their card (good for IEP goals or favorites).
-- **Edit** the name, steps or wake-up/calm-down tag. Edits are saved in this browser.
+- **Edit** the name, steps or category. Edits are saved in this browser.
 
 **What's Ahead** has no steps yet, so it stays off the cards until steps are added (under Strategies, or in `STRATS`).
 
@@ -71,3 +71,5 @@ To change the strategies for everyone, edit `STRATS` near the top of the script 
 The pose pictures are original drawings. The Forest Animals pose names come from a Tools to Grow card set; their pictures are not copied here.
 
 Turn sound effects off with **Sound** at the top.
+
+Cards made before the categories changed keep working: the same squares, progress, saved cards and accessories. An older "Calm & Think" card now shows as Calming, and its thinking squares are marked with the Cognitive color.

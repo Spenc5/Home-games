@@ -9,7 +9,7 @@
   --bg:#E4EFF0; --surface:#FFFFFF; --surface-2:#F1F7F7; --ink:#1E2A38; --muted:#566676; --line:#C7D9DC;
   --gold:#E09D16; --gold-soft:#FBEBC6; --gold-ink:#3B2700;
   --blue:#2D77CC; --blue-soft:#D6E7FA; --blue-ink:#FFFFFF;
-  --move:#EC6545; --move-soft:#FCE1D9; --calm:#1A958F; --calm-soft:#D3EFED; --mixed:#7656CC; --mixed-soft:#E6DEF8;
+  --move:#EC6545; --move-soft:#FCE1D9; --calm:#1A958F; --calm-soft:#D3EFED; --cog:#B8467E; --cog-soft:#F8DDEA; --mixed:#7656CC; --mixed-soft:#E6DEF8;
   --wake:#D9661F; --rest:#5458C2; --good:#2B9A5E;
   --skin:#EFBE96; --hair:#4A2E1E; --shirt:#4C8DDF; --pants:#30507F; --shoe:#2A2A33;
   --display:"Baloo 2","Arial Rounded MT Bold","Trebuchet MS",system-ui,sans-serif;
@@ -20,7 +20,7 @@
   --bg:#0F181C; --surface:#18252B; --surface-2:#1F2F36; --ink:#E8F1F2; --muted:#9EB1B8; --line:#2D4048;
   --gold:#F2B23A; --gold-soft:#3D3115; --gold-ink:#2A1C00;
   --blue:#5DA0EE; --blue-soft:#1C3350; --blue-ink:#0B1A2C;
-  --move:#F5866A; --move-soft:#3E2620; --calm:#3CC3BB; --calm-soft:#163634; --mixed:#A48AF0; --mixed-soft:#2C2545;
+  --move:#F5866A; --move-soft:#3E2620; --calm:#3CC3BB; --calm-soft:#163634; --cog:#E58AB9; --cog-soft:#3A2030; --mixed:#A48AF0; --mixed-soft:#2C2545;
   --wake:#F59A55; --rest:#9094F2; --good:#4CC587;
   --skin:#EFBE96; --hair:#2A1A10; --shirt:#6AA6F0; --pants:#8FA9D8; --shoe:#D7DEE6;
   --shadow:0 8px 26px rgba(0,0,0,.45); color-scheme:dark }}
@@ -28,7 +28,7 @@
   --bg:#0F181C; --surface:#18252B; --surface-2:#1F2F36; --ink:#E8F1F2; --muted:#9EB1B8; --line:#2D4048;
   --gold:#F2B23A; --gold-soft:#3D3115; --gold-ink:#2A1C00;
   --blue:#5DA0EE; --blue-soft:#1C3350; --blue-ink:#0B1A2C;
-  --move:#F5866A; --move-soft:#3E2620; --calm:#3CC3BB; --calm-soft:#163634; --mixed:#A48AF0; --mixed-soft:#2C2545;
+  --move:#F5866A; --move-soft:#3E2620; --calm:#3CC3BB; --calm-soft:#163634; --cog:#E58AB9; --cog-soft:#3A2030; --mixed:#A48AF0; --mixed-soft:#2C2545;
   --wake:#F59A55; --rest:#9094F2; --good:#4CC587;
   --skin:#EFBE96; --hair:#2A1A10; --shirt:#6AA6F0; --pants:#8FA9D8; --shoe:#D7DEE6;
   --shadow:0 8px 26px rgba(0,0,0,.45); color-scheme:dark }
@@ -74,13 +74,14 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);bo
 .opt-row{display:flex;flex-wrap:wrap;gap:8px}
 .opt{padding:8px 14px;border-radius:14px;border:2px solid var(--line);background:var(--surface-2);font-weight:800;min-height:44px;display:inline-flex;align-items:center;gap:6px}
 .opt[aria-pressed="true"]{border-color:var(--ink);background:var(--ink);color:var(--surface)}
-.deck-opts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.deck-opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:900px){.deck-opts{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media (max-width:520px){.deck-opts{grid-template-columns:minmax(0,1fr)}}
 .deck-opt{border-radius:16px;padding:12px;border:3px solid transparent;text-align:left;display:grid;gap:2px;background:var(--surface-2)}
 .deck-opt b{font-family:var(--display);font-size:1.25rem;line-height:1.1}
 .deck-opt small{color:var(--muted);font-weight:700}
-.deck-opt[data-deck="move"]{background:var(--move-soft)} .deck-opt[data-deck="calm"]{background:var(--calm-soft)} .deck-opt[data-deck="mixed"]{background:var(--mixed-soft)}
-.deck-opt[aria-pressed="true"][data-deck="move"]{border-color:var(--move)} .deck-opt[aria-pressed="true"][data-deck="calm"]{border-color:var(--calm)} .deck-opt[aria-pressed="true"][data-deck="mixed"]{border-color:var(--mixed)}
+.deck-opt[data-deck="move"]{background:var(--move-soft)} .deck-opt[data-deck="calm"]{background:var(--calm-soft)} .deck-opt[data-deck="cog"]{background:var(--cog-soft)} .deck-opt[data-deck="mixed"]{background:var(--mixed-soft)}
+.deck-opt[aria-pressed="true"][data-deck="move"]{border-color:var(--move)} .deck-opt[aria-pressed="true"][data-deck="calm"]{border-color:var(--calm)} .deck-opt[aria-pressed="true"][data-deck="cog"]{border-color:var(--cog)} .deck-opt[aria-pressed="true"][data-deck="mixed"]{border-color:var(--mixed)}
 .students{display:flex;flex-wrap:wrap;gap:10px}
 .stu{display:grid;justify-items:center;gap:4px;padding:10px;border-radius:16px;border:3px solid var(--line);background:var(--surface-2);width:112px;font-weight:800}
 .stu svg{width:76px;height:84px}
@@ -123,6 +124,7 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);bo
 /* bingo card */
 .card{--deck:var(--move);--deck-soft:var(--move-soft);background:var(--surface);border-radius:24px;border:4px solid var(--deck);box-shadow:var(--shadow);overflow:hidden}
 .card[data-deck="calm"]{--deck:var(--calm);--deck-soft:var(--calm-soft)}
+.card[data-deck="cog"]{--deck:var(--cog);--deck-soft:var(--cog-soft)}
 .card[data-deck="mixed"],.card[data-deck="custom"]{--deck:var(--mixed);--deck-soft:var(--mixed-soft)}
 .card-head{background:var(--deck);color:#fff;padding:10px 18px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
 .card-head h2{font-size:clamp(1.4rem,3.4vw,2rem);letter-spacing:.02em}
@@ -142,7 +144,7 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);bo
 .cell .nm{font-weight:800;font-size:clamp(.62rem,1.35vw,.95rem);line-height:1.1;text-wrap:balance}
 .cell .tg{position:absolute;top:4px;right:6px;font-size:.8rem}
 .cell .badge{position:absolute;left:5px;top:4px;font-size:clamp(.7rem,1.6vw,1.1rem)}
-.cell[data-d="move"]{border-top:5px solid var(--move)} .cell[data-d="calm"]{border-top:5px solid var(--calm)}
+.cell[data-d="move"]{border-top:5px solid var(--move)} .cell[data-d="calm"]{border-top:5px solid var(--calm)} .cell[data-d="cog"]{border-top:5px solid var(--cog)}
 .size-5 .cell .nm{font-size:clamp(.56rem,1.1vw,.8rem)}
 .size-3 .cell .nm{font-size:clamp(.75rem,1.7vw,1.15rem)}
 .size-3 .cell .pic .emo{font-size:clamp(2rem,6vw,3.8rem)}
@@ -197,7 +199,7 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);bo
 .overlay{position:fixed;inset:0;background:rgba(10,20,28,.55);display:grid;place-items:center;z-index:50;padding:max(16px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) max(16px,env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
 .sheet{background:var(--surface);border-radius:26px;box-shadow:var(--shadow);width:min(640px,100%);max-height:100%;overflow:auto;border-top:12px solid var(--deck,var(--mixed))}
 .sheet.wide{width:min(900px,100%)}
-.sheet[data-deck="move"]{--deck:var(--move);--deck-soft:var(--move-soft)} .sheet[data-deck="calm"]{--deck:var(--calm);--deck-soft:var(--calm-soft)}
+.sheet[data-deck="move"]{--deck:var(--move);--deck-soft:var(--move-soft)} .sheet[data-deck="calm"]{--deck:var(--calm);--deck-soft:var(--calm-soft)} .sheet[data-deck="cog"]{--deck:var(--cog);--deck-soft:var(--cog-soft)}
 .sheet-in{padding:20px 22px 22px;display:grid;gap:14px}
 .strat-top{display:grid;grid-template-columns:150px minmax(0,1fr);gap:18px;align-items:center}
 @media (max-width:520px){.strat-top{grid-template-columns:minmax(0,1fr)}.strat-top .bigpic{width:150px;justify-self:center}}
@@ -207,7 +209,7 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);bo
 .bigpic .badge{position:absolute;right:8px;bottom:6px;font-size:2rem}
 .strat-name{font-size:clamp(1.8rem,5vw,2.6rem)}
 .tagpill{display:inline-flex;align-items:center;gap:6px;font-weight:800;font-size:.9rem;padding:3px 12px;border-radius:999px;color:#fff;width:max-content}
-.tagpill.up{background:var(--wake)} .tagpill.calm{background:var(--rest)} .tagpill.both{background:linear-gradient(90deg,var(--wake),var(--rest))}
+.tagpill.move{background:var(--move)} .tagpill.cog{background:var(--cog)} .tagpill.calm{background:var(--calm)} .tagpill.up{background:var(--wake)} .tagpill.both{background:linear-gradient(90deg,var(--wake),var(--rest))}
 .steps{margin:0;padding-left:1.4em;display:grid;gap:8px;font-size:1.18rem;font-weight:700}
 .steps li::marker{font-family:var(--display);font-weight:800;color:var(--deck,var(--mixed))}
 .timer{display:grid;justify-items:center;gap:10px;padding:14px;border-radius:18px;background:var(--surface-2)}
@@ -302,6 +304,10 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);bo
 .cell .badge{font-size:clamp(.6rem,11cqi,1.1rem)}
 @media (max-width:600px){.size-5 .cell .tg,.size-5 .cell .badge,.size-4 .cell .badge{display:none}.grid{gap:5px;padding:10px 8px 12px 4px;grid-template-columns:1.6rem repeat(var(--n),minmax(0,1fr))}.cell{border-radius:10px}}
 @media (prefers-reduced-motion: reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}.confetti{display:none}}
+.big-buddy{width:min(340px,80vw);height:auto;display:block;margin:0 auto}
+.buddy-btn{background:none;border:0;padding:0;cursor:zoom-in;border-radius:20px;display:block}
+.emoji-own{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.emoji-own input{width:5.5rem;font-size:1.6rem;text-align:center}
+.emoji-pick{max-height:220px;overflow:auto}
 </style>
 
 <div class="wrap">
@@ -330,15 +336,10 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);bo
         <h2 id="makeH">Make a card</h2>
         <div class="label">Card</div>
         <div class="deck-opts" id="deckOpts">
-          <button class="deck-opt" data-deck="move"><b>Move &amp; Stretch</b><small>Animal yoga and movement</small></button>
-          <button class="deck-opt" data-deck="calm"><b>Calm &amp; Think</b><small>Breathing and thinking tools</small></button>
+          <button class="deck-opt" data-deck="move"><b>Movement</b><small>Animal yoga and moving</small></button>
+          <button class="deck-opt" data-deck="cog"><b>Cognitive</b><small>Thinking and self-talk</small></button>
+          <button class="deck-opt" data-deck="calm"><b>Calming</b><small>Breathing and grounding</small></button>
           <button class="deck-opt" data-deck="mixed"><b>Mixed</b><small>Some of each</small></button>
-        </div>
-        <div class="label">Energy</div>
-        <div class="opt-row" id="energyOpts">
-          <button class="opt" data-e="mix">⚡🌙 Mix of both</button>
-          <button class="opt" data-e="calm">🌙 Mostly calming</button>
-          <button class="opt" data-e="up">⚡ Mostly waking up</button>
         </div>
         <div class="label">Size</div>
         <div class="opt-row" id="sizeOpts">
@@ -413,8 +414,9 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);bo
       <section class="panel">
         <h2>Pick your strategies</h2>
         <div class="tabs" id="bTabs">
-          <button class="opt" data-bt="move">Move &amp; Stretch</button>
-          <button class="opt" data-bt="calm">Calm &amp; Think</button>
+          <button class="opt" data-bt="move">Movement</button>
+          <button class="opt" data-bt="cog">Cognitive</button>
+          <button class="opt" data-bt="calm">Calming</button>
           <button class="opt" data-bt="mine">My own</button>
         </div>
         <div class="blist" id="bList"></div>
@@ -428,8 +430,9 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);bo
       <h2>Strategies</h2>
       <p class="note" id="stratNote" style="margin:0"></p>
       <div class="tabs" id="stratTabs">
-        <button class="opt" data-st="move">Move &amp; Stretch</button>
-        <button class="opt" data-st="calm">Calm &amp; Think</button>
+        <button class="opt" data-st="move">Movement</button>
+        <button class="opt" data-st="cog">Cognitive</button>
+        <button class="opt" data-st="calm">Calming</button>
         <button class="opt" data-st="mine">Made by students</button>
       </div>
       <div class="slist" id="slist"></div>
@@ -442,7 +445,7 @@ input,select,textarea{font:inherit;color:var(--ink);background:var(--surface);bo
 <script>
 /* ============================================================
    STRATEGIES
-   deck: move | calm      tag: up (wake up) | calm (calm down) | both
+   deck: move (Movement) | cog (Cognitive) | calm (Calming)   tag: older wake-up/calm-down marker, no longer shown
    (guided timers are in TIMERS below, matched to each strategy's steps)
    Change names and steps here, or in the game under Strategies.
    ============================================================ */
@@ -510,36 +513,36 @@ const STRATS = [
   {id:'lemon',     deck:'calm', tag:'calm', e:'🍋', name:'Lemon Squeeze', steps:['Pretend to hold a lemon in each hand.','Squeeze as hard as you can for 5.','Drop the lemons and let your hands go soft. Do it 3 times.']},
   {id:'spaghetti', deck:'calm', tag:'calm', e:'🍝', name:'Spaghetti Body', steps:['Make your whole body stiff like dry spaghetti.','Hold for 5.','Now get floppy like cooked spaghetti. Wiggle and relax.']},
   {id:'bodycheck', deck:'calm', tag:'calm', e:'🔍', name:'Body Check', steps:['Close your eyes or look down.','Notice your feet, legs, tummy, hands, shoulders and face.','Where does your body feel tight? Where does it feel calm?']},
-  {id:'sizeprob',  deck:'calm', tag:'calm', e:'📏', name:'Size of the Problem', steps:['Think of a problem, real or pretend.','Is it a tiny, medium or big problem?','Does your reaction match the size of the problem? Show a reaction that fits.']},
-  {id:'nametame',  deck:'calm', tag:'calm', e:'🏷️', name:'Name It to Tame It', steps:['Notice the feeling in your body.','Name it out loud: “I feel ___.”','Naming a feeling helps it get smaller. Take one slow breath.']},
-  {id:'rainbow',   deck:'calm', tag:'calm', e:'🌈', name:'End of the Rainbow', steps:['Think about the work you have to do.','Picture the end of the rainbow: the work is done!','How will you feel when it’s done? What will you get to do after?']},
-  {id:'ahead',     deck:'calm', tag:'calm', e:'🔭', name:'What’s Ahead', todo:true, steps:[]},
-  {id:'yet',       deck:'calm', tag:'both', e:'🌱', name:'The Power of Yet', steps:['Think of something that feels hard for you.','Say “I can’t do it…” and then add the word “yet!”','Say it all together: “I can’t do it YET, but I’m learning.”']},
-  {id:'flip',      deck:'calm', tag:'calm', e:'🔄', name:'Flip the Thought', steps:['Think of an unhelpful thought, like “I’m bad at this.”','Flip it into a helpful thought, like “This is hard, but I can keep trying.”','Say your flipped thought out loud.']},
-  {id:'coach',     deck:'calm', tag:'both', e:'📣', name:'Be Your Own Coach', steps:['Think of something you are working on.','What would a coach say to cheer you on?','Say it to yourself in a strong coach voice, like “You’ve got this!”']},
-  {id:'friendtalk',deck:'calm', tag:'calm', e:'🫶', name:'Talk to Yourself Like a Friend', steps:['Think of a time you felt upset or stuck.','What would you say to a friend who felt that way?','Now say those same kind words to yourself.']},
-  {id:'mistakes',  deck:'calm', tag:'calm', e:'🧠', name:'Mistakes Help Me Learn', steps:['Think of a mistake you made.','What did it teach you?','Say: “Mistakes help my brain grow.”']},
-  {id:'detective', deck:'calm', tag:'calm', e:'🔍', name:'Thought Detective', steps:['Think of a worried thought.','Ask: Is it really true? What clues do I have?','Think of another way to see it.']},
-  {id:'brightside',deck:'calm', tag:'both', e:'🌤️', name:'Look for the Bright Side', steps:['Think of something that didn’t go your way.','Look for one good thing about it, even a tiny one.','Say: “At least…” and finish the sentence.']},
-  {id:'iam',       deck:'calm', tag:'up',   e:'💪', name:'I Am Statements', steps:['Pick a strong word about you, like brave, kind or a good friend.','Stand tall and say: “I am ___!”','Say 3 different “I am” statements.']},
-  {id:'zoomout',   deck:'calm', tag:'calm', e:'🔭', name:'Zoom Out', steps:['Think of something that is bothering you.','Zoom out: Will this still matter tomorrow? Next week?','Say a helpful thought, like “This feels big now, but I can handle it.”']},
-  {id:'kind',      deck:'calm', tag:'calm', e:'💬', name:'Kind Words to Myself', steps:['Put your hand on your heart.','Say something kind to yourself, like “I can do hard things.”','Say it 3 times.']},
+  {id:'sizeprob',  deck:'cog' , tag:'calm', e:'📏', name:'Size of the Problem', steps:['Think of a problem, real or pretend.','Is it a tiny, medium or big problem?','Does your reaction match the size of the problem? Show a reaction that fits.']},
+  {id:'nametame',  deck:'cog' , tag:'calm', e:'🏷️', name:'Name It to Tame It', steps:['Notice the feeling in your body.','Name it out loud: “I feel ___.”','Naming a feeling helps it get smaller. Take one slow breath.']},
+  {id:'rainbow',   deck:'cog' , tag:'calm', e:'🌈', name:'End of the Rainbow', steps:['Think about the work you have to do.','Picture the end of the rainbow: the work is done!','How will you feel when it’s done? What will you get to do after?']},
+  {id:'ahead',     deck:'cog' , tag:'calm', e:'🔭', name:'What’s Ahead', todo:true, steps:[]},
+  {id:'yet',       deck:'cog' , tag:'both', e:'🌱', name:'The Power of Yet', steps:['Think of something that feels hard for you.','Say “I can’t do it…” and then add the word “yet!”','Say it all together: “I can’t do it YET, but I’m learning.”']},
+  {id:'flip',      deck:'cog' , tag:'calm', e:'🔄', name:'Flip the Thought', steps:['Think of an unhelpful thought, like “I’m bad at this.”','Flip it into a helpful thought, like “This is hard, but I can keep trying.”','Say your flipped thought out loud.']},
+  {id:'coach',     deck:'cog' , tag:'both', e:'📣', name:'Be Your Own Coach', steps:['Think of something you are working on.','What would a coach say to cheer you on?','Say it to yourself in a strong coach voice, like “You’ve got this!”']},
+  {id:'friendtalk',deck:'cog' , tag:'calm', e:'🫶', name:'Talk to Yourself Like a Friend', steps:['Think of a time you felt upset or stuck.','What would you say to a friend who felt that way?','Now say those same kind words to yourself.']},
+  {id:'mistakes',  deck:'cog' , tag:'calm', e:'🧠', name:'Mistakes Help Me Learn', steps:['Think of a mistake you made.','What did it teach you?','Say: “Mistakes help my brain grow.”']},
+  {id:'detective', deck:'cog' , tag:'calm', e:'🔍', name:'Thought Detective', steps:['Think of a worried thought.','Ask: Is it really true? What clues do I have?','Think of another way to see it.']},
+  {id:'brightside',deck:'cog' , tag:'both', e:'🌤️', name:'Look for the Bright Side', steps:['Think of something that didn’t go your way.','Look for one good thing about it, even a tiny one.','Say: “At least…” and finish the sentence.']},
+  {id:'iam',       deck:'cog' , tag:'up',   e:'💪', name:'I Am Statements', steps:['Pick a strong word about you, like brave, kind or a good friend.','Stand tall and say: “I am ___!”','Say 3 different “I am” statements.']},
+  {id:'zoomout',   deck:'cog' , tag:'calm', e:'🔭', name:'Zoom Out', steps:['Think of something that is bothering you.','Zoom out: Will this still matter tomorrow? Next week?','Say a helpful thought, like “This feels big now, but I can handle it.”']},
+  {id:'kind',      deck:'cog' , tag:'calm', e:'💬', name:'Kind Words to Myself', steps:['Put your hand on your heart.','Say something kind to yourself, like “I can do hard things.”','Say it 3 times.']},
   {id:'calmplace', deck:'calm', tag:'calm', e:'🏝️', name:'My Calm Place', steps:['Close your eyes or look down.','Picture a place where you feel calm and safe.','What do you see, hear and smell there?']},
   {id:'count10',   deck:'calm', tag:'calm', e:'🔢', name:'Slow Count to 10', steps:['Breathe slowly.','Count from 1 to 10, nice and slow.','Notice how your body feels at 10.']},
-  {id:'askbreak',  deck:'calm', tag:'calm', e:'🙋', name:'Ask for a Break', steps:['Practice what to say: “Can I take a break, please?”','Say it in a calm, friendly voice.','Where could you go for a break?']},
-  {id:'plan',      deck:'calm', tag:'calm', e:'📝', name:'Make a Plan', steps:['Think of something that is hard for you.','What is one thing you could do to help?','Say your plan: “First I will…, then I will….”']},
-  {id:'memory',    deck:'calm', tag:'calm', e:'😊', name:'Happy Memory', steps:['Think of a time you felt really happy.','Where were you? Who was with you?','Tell about it!']},
-  {id:'threegood', deck:'calm', tag:'calm', e:'🌟', name:'Three Good Things', steps:['Think about today or this week.','Name 3 good things that happened.','Tiny things count too!']},
-  {id:'draw',      deck:'calm', tag:'calm', e:'✏️', name:'Draw Your Feeling', steps:['Get a paper and crayon, or draw in the air.','Draw a shape or color that shows how you feel.','Tell about your drawing.']},
-  {id:'thermo',    deck:'calm', tag:'calm', e:'🌡️', name:'Feelings Thermometer', steps:['Show with your hand how big your feeling is: low, middle or high.','Name the feeling.','What could help it go down one step?']},
-  {id:'help',      deck:'calm', tag:'calm', e:'🤝', name:'Ask for Help', steps:['Practice what to say: “Can you help me, please?”','Who are people you can ask for help?','Name 2 helpers.']},
+  {id:'askbreak',  deck:'cog' , tag:'calm', e:'🙋', name:'Ask for a Break', steps:['Practice what to say: “Can I take a break, please?”','Say it in a calm, friendly voice.','Where could you go for a break?']},
+  {id:'plan',      deck:'cog' , tag:'calm', e:'📝', name:'Make a Plan', steps:['Think of something that is hard for you.','What is one thing you could do to help?','Say your plan: “First I will…, then I will….”']},
+  {id:'memory',    deck:'cog' , tag:'calm', e:'😊', name:'Happy Memory', steps:['Think of a time you felt really happy.','Where were you? Who was with you?','Tell about it!']},
+  {id:'threegood', deck:'cog' , tag:'calm', e:'🌟', name:'Three Good Things', steps:['Think about today or this week.','Name 3 good things that happened.','Tiny things count too!']},
+  {id:'draw',      deck:'cog' , tag:'calm', e:'✏️', name:'Draw Your Feeling', steps:['Get a paper and crayon, or draw in the air.','Draw a shape or color that shows how you feel.','Tell about your drawing.']},
+  {id:'thermo',    deck:'cog' , tag:'calm', e:'🌡️', name:'Feelings Thermometer', steps:['Show with your hand how big your feeling is: low, middle or high.','Name the feeling.','What could help it go down one step?']},
+  {id:'help',      deck:'cog' , tag:'calm', e:'🤝', name:'Ask for Help', steps:['Practice what to say: “Can you help me, please?”','Who are people you can ask for help?','Name 2 helpers.']},
   {id:'teddy',     deck:'calm', tag:'calm', e:'🧸', name:'Teddy Breathing', steps:['Lie down or sit back with a stuffed animal on your belly.','Breathe in slowly and give your teddy a ride up.','Breathe out and bring it down. Give 5 rides.']},
   {id:'hum',       deck:'calm', tag:'calm', e:'🎵', name:'Hum a Song', steps:['Pick a favorite song.','Hum it softly and slowly.','Notice how your body feels.']},
-  {id:'joke',      deck:'calm', tag:'up',   e:'😂', name:'Tell a Joke', steps:['Think of a funny joke.','Tell it!','A good laugh wakes up your brain.']},
-  {id:'abc',       deck:'calm', tag:'up',   e:'🔤', name:'Animal ABCs', steps:['Name an animal for each letter: A, B, C, D…','How far can you get?','Try for 10 letters!']},
+  {id:'joke',      deck:'cog' , tag:'up',   e:'😂', name:'Tell a Joke', steps:['Think of a funny joke.','Tell it!','A good laugh wakes up your brain.']},
+  {id:'abc',       deck:'cog' , tag:'up',   e:'🔤', name:'Animal ABCs', steps:['Name an animal for each letter: A, B, C, D…','How far can you get?','Try for 10 letters!']},
   {id:'jar',       deck:'calm', tag:'calm', e:'✨', name:'Calm-Down Jar', steps:['Pretend to shake a jar full of glitter.','Watch the glitter slowly float down.','Breathe slowly until all the glitter settles.']},
-  {id:'weather',   deck:'calm', tag:'calm', e:'🌦️', name:'Feelings Weather', steps:['If your feelings were weather, what would they be?','Sunny, cloudy, rainy, stormy or windy?','What could help your weather change?']},
-  {id:'superhero', deck:'calm', tag:'up',   e:'🦸', name:'Superhero Pose', steps:['Stand tall with your feet apart.','Put your hands on your hips and lift your chin.','Say “I am strong!” Hold for 5.']},
+  {id:'weather',   deck:'cog' , tag:'calm', e:'🌦️', name:'Feelings Weather', steps:['If your feelings were weather, what would they be?','Sunny, cloudy, rainy, stormy or windy?','What could help your weather change?']},
+  {id:'superhero', deck:'cog' , tag:'up',   e:'🦸', name:'Superhero Pose', steps:['Stand tall with your feet apart.','Put your hands on your hips and lift your chin.','Say “I am strong!” Hold for 5.']},
   {id:'colorhunt', deck:'calm', tag:'up',   e:'🎨', name:'Color Hunt', steps:['Pick a color.','Find 5 things in the room that are that color.','Point to each one.']},
 ];
 
@@ -550,7 +553,7 @@ const STRATS = [
 const BR = (n, inSay='Breathe in…', outSay='Breathe out…', end, label) => ({label: label || `▶ Breathe together (${n})`, rounds:n, end,
   phases:[{k:'in', s:4, say:inSay}, {k:'out', s:4.2, say:outSay}]});
 const HOLD = (sec, say='Hold it…', end) => ({label:`▶ Timer (${sec} seconds)`, rounds:1, end, phases:[{k:'down', s:sec, say}]});
-const COUNT = (n, say='Count with me!', end) => ({label:`▶ Count together (${n})`, rounds:1, end, phases:[{k:'up', n, say}]});
+const COUNT = (n, say='Count with me!', end, ms=1500) => ({label:`▶ Count together (${n})`, rounds:1, end, phases:[{k:'up', n, say, ms}]});
 const BOTH_SIDES = (sec, say1, sw, say2, end) => ({label:`▶ Timer (${sec} seconds each side)`, rounds:1, end,
   phases:[{k:'down', s:sec, say:say1}, {k:'say', s:2.5, say:sw}, {k:'down', s:sec, say:say2}]});
 const TIMERS = {
@@ -584,14 +587,14 @@ const TIMERS = {
   horse:     COUNT(10, 'Gallop! Knees up!'),
   monkey:    COUNT(10, 'Shake, shake, shake!', 'Freeze! 🧊'),
   elephant:  COUNT(10, 'Swing your trunk!'),
-  wallpush:  COUNT(10, 'Wall push-ups!'),
+  wallpush:  {label:'▶ Count together (10)', rounds:10, numRounds:true, phases:[{k:'say', s:2, say:'Bend your elbows and lean in…'}, {k:'say', s:2, say:'Push back out!'}]},
   chairpush: {label:'▶ Timer (hold 3, 5 times)', rounds:5, phases:[{k:'down', s:3, say:'Push up and hold…'}, {k:'say', s:2, say:'Sit down and rest'}]},
   bighug:    HOLD(5, 'Squeeze tight…', 'Let go and shake out your arms.'),
   palmpush:  {label:'▶ Timer (push 5, 3 times)', rounds:3, phases:[{k:'down', s:5, say:'Push your hands together hard…'}, {k:'say', s:2.5, say:'Relax'}]},
   jacks:     COUNT(10, 'Jumping jacks!'),
-  crosscrawl:COUNT(10, 'Hand to the other knee!'),
+  crosscrawl:COUNT(10, 'Hand to the other knee… slowly!', undefined, 2500),
   armcircles:{label:'▶ Count together (10 each way)', rounds:1, phases:[{k:'up', n:10, say:'Small circles forward!'}, {k:'say', s:2, say:'Switch!'}, {k:'up', n:10, say:'Circles backward!'}]},
-  shoulders: COUNT(5, 'Up, back and down…'),
+  shoulders: {label:'▶ Count together (5 rolls)', rounds:5, numRounds:true, phases:[{k:'say', s:2, say:'Lift your shoulders up to your ears…'}, {k:'say', s:2.5, say:'Roll them back and down…'}]},
   march:     COUNT(20, 'March, march!', 'Stand still.'),
   sky:       BR(5, 'Breathe in, reach up high…', 'Breathe out, float your arms down…'),
   seed:      {label:'▶ Grow together (3 times)', rounds:3, phases:[{k:'say', s:2.5, say:'Curl up small like a seed…'}, {k:'say', s:4, say:'Grow taller and taller…'}, {k:'say', s:3, say:'Wave your branches in the wind!'}]},
@@ -609,7 +612,7 @@ const TIMERS = {
   starbreath:{label:'▶ Breathe together (5 points)', rounds:5, phases:[{k:'in', s:4, say:'Up the point, breathe in…'}, {k:'out', s:4.2, say:'Down, breathe out…'}]},
   feather:   BR(5, 'Breathe in…', 'Blow gently on the feather…'),
   ocean:     BR(5, 'The wave rolls in… breathe in…', 'Whoosh… the wave goes out…'),
-  listen:    HOLD(10, 'Be still and listen… 👂', 'Name 3 sounds you heard!'),
+  listen:    {label:'▶ Quiet timer (10 seconds)', rounds:1, quietEnd:true, end:'Name 3 sounds you heard!', phases:[{k:'down', s:10, say:'Be still and listen… 👂', quiet:true}]},
   roots:     {label:'▶ Timer (press 5, 3 times)', rounds:3, phases:[{k:'down', s:5, say:'Press your feet into the floor…'}, {k:'say', s:2.5, say:'Relax and notice your feet'}]},
   lemon:     {label:'▶ Timer (squeeze 5, 3 times)', rounds:3, phases:[{k:'down', s:5, say:'Squeeze the lemons hard…'}, {k:'say', s:2.5, say:'Drop them! Soft hands'}]},
   spaghetti: HOLD(5, 'Stiff like dry spaghetti…', 'Now get floppy! Wiggle and relax.'),
@@ -705,6 +708,23 @@ const ACCS = [
   {id:'wand', slot:'hand', name:'Magic wand', svg:`<line x1="152" y1="168" x2="176" y2="112" stroke="#3B2B22" stroke-width="5" stroke-linecap="round"/><polygon points="${starPts(178,104,16,7)}" fill="#FFD43B" ${OL}/>`},
   {id:'icecream', slot:'hand', name:'Ice cream', svg:`<polygon points="142,146 166,146 154,184" fill="#E3A857" ${OL}/><circle cx="154" cy="122" r="11" fill="#8FE3C0" ${OL}/><circle cx="146" cy="138" r="11" fill="#FF9CC0" ${OL}/><circle cx="162" cy="138" r="11" fill="#8B5A3C" ${OL}/>`},
   {id:'lollipop', slot:'hand', name:'Lollipop', svg:`<line x1="154" y1="168" x2="166" y2="118" stroke="#F2F2F2" stroke-width="5" stroke-linecap="round"/><circle cx="168" cy="102" r="18" fill="#FF6FB5" ${OL}/><path d="M168,102 m-10,0 a10,10 0 1,1 10,10 a6,6 0 1,1 -6,-6" fill="none" stroke="#fff" stroke-width="3"/>`},
+  {id:'bunnyears', slot:'hat', name:'Bunny ears', svg:`<path d="M62,58 Q100,40 138,58" fill="none" stroke="#F2A7C3" stroke-width="7" stroke-linecap="round"/><ellipse cx="78" cy="20" rx="10" ry="30" transform="rotate(-14 78 20)" fill="#FFFFFF" ${OL}/><ellipse cx="78" cy="22" rx="4.5" ry="20" transform="rotate(-14 78 22)" fill="#F7B6CF"/><ellipse cx="122" cy="20" rx="10" ry="30" transform="rotate(14 122 20)" fill="#FFFFFF" ${OL}/><ellipse cx="122" cy="22" rx="4.5" ry="20" transform="rotate(14 122 22)" fill="#F7B6CF"/>`},
+  {id:'pirate', slot:'hat', name:'Pirate hat', svg:`<path d="M48,56 Q100,-6 152,56 Q100,44 48,56Z" fill="#2B2B33" ${OL}/><circle cx="100" cy="34" r="8" fill="#FFFFFF"/><path d="M95,44 L105,46 M95,46 L105,44" stroke="#FFFFFF" stroke-width="3"/><path d="M56,52 Q100,40 144,52" fill="none" stroke="#F5C518" stroke-width="3"/>`},
+  {id:'chef', slot:'hat', name:'Chef hat', svg:`<rect x="72" y="36" width="56" height="20" rx="3" fill="#FFFFFF" ${OL}/><circle cx="80" cy="26" r="16" fill="#FFFFFF" ${OL}/><circle cx="120" cy="26" r="16" fill="#FFFFFF" ${OL}/><circle cx="100" cy="20" r="16" fill="#FFFFFF" ${OL}/><rect x="73" y="34" width="54" height="8" fill="#FFFFFF"/>`},
+  {id:'hairbow', slot:'hat', name:'Big bow', svg:`<path d="M100,40 L70,22 L72,58Z" fill="#FF6FB5" ${OL}/><path d="M100,40 L130,22 L128,58Z" fill="#FF6FB5" ${OL}/><circle cx="100" cy="40" r="8" fill="#E0559A" ${OL}/>`},
+  {id:'headphones', slot:'hat', name:'Headphones', svg:`<path d="M56,86 Q56,26 100,26 Q144,26 144,86" fill="none" stroke="#2F7AD0" stroke-width="8" stroke-linecap="round"/><rect x="44" y="74" width="20" height="30" rx="8" fill="#2F7AD0" ${OL}/><rect x="136" y="74" width="20" height="30" rx="8" fill="#2F7AD0" ${OL}/>`},
+  {id:'heromask', slot:'face', name:'Hero mask', svg:`<path d="M60,78 Q100,66 140,78 Q142,96 122,96 Q108,96 100,88 Q92,96 78,96 Q58,96 60,78Z" fill="#E8463A" ${OL}/><ellipse cx="84" cy="84" rx="8" ry="6" fill="#FFFFFF"/><ellipse cx="116" cy="84" rx="8" ry="6" fill="#FFFFFF"/><circle cx="84" cy="84" r="3.5" fill="#222"/><circle cx="116" cy="84" r="3.5" fill="#222"/>`},
+  {id:'mustache', slot:'face', name:'Silly mustache', svg:`<path d="M100,108 Q88,100 76,106 Q68,112 62,106 Q66,120 82,116 Q94,114 100,110 Q106,114 118,116 Q134,120 138,106 Q132,112 124,106 Q112,100 100,108Z" fill="#4A3426" ${OL}/>`},
+  {id:'lei', slot:'neck', name:'Flower lei', svg:[0,1,2,3,4,5,6,7].map(i=>{const x=68+i*9.2,y=126+Math.sin(i/7*Math.PI)*16,c=['#FF6FB5','#F5C518','#F08A24','#9B7BF0'][i%4];return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="7" fill="${c}" ${OL}/><circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="2.5" fill="#FFF7D6"/>`}).join('')},
+  {id:'tie', slot:'neck', name:'Necktie', svg:`<polygon points="92,124 108,124 104,134 96,134" fill="#2F7AD0" ${OL}/><polygon points="96,134 104,134 110,170 100,180 90,170" fill="#2F7AD0" ${OL}/><path d="M93,150 L108,142 M92,162 L109,154" stroke="#F5C518" stroke-width="3"/>`},
+  {id:'dragonwings', slot:'back', name:'Dragon wings', svg:`<path d="M70,140 L18,92 L30,118 L10,120 L30,138 L14,152 L68,158Z" fill="#2FA35A" ${OL}/><path d="M130,140 L182,92 L170,118 L190,120 L170,138 L186,152 L132,158Z" fill="#2FA35A" ${OL}/>`},
+  {id:'rainbowcape', slot:'back', name:'Rainbow cape', svg:`<defs><linearGradient id="rbcape" x1="0" x2="1"><stop offset="0" stop-color="#E8463A"/><stop offset=".2" stop-color="#F08A24"/><stop offset=".4" stop-color="#F5C518"/><stop offset=".6" stop-color="#2FA35A"/><stop offset=".8" stop-color="#2F7AD0"/><stop offset="1" stop-color="#8A56D0"/></linearGradient></defs><path d="M66,126 L34,212 Q100,224 166,212 L134,126Z" fill="url(#rbcape)" ${OL}/>`},
+  {id:'trophy', slot:'hand', name:'Trophy', svg:`<path d="M152,112 L184,112 L180,140 Q168,152 156,140Z" fill="#F5C518" ${OL}/><path d="M152,118 Q140,118 144,128 Q148,134 156,134 M184,118 Q196,118 192,128 Q188,134 180,134" fill="none" stroke="#3B2B22" stroke-width="3"/><rect x="163" y="146" width="10" height="14" fill="#F5C518" ${OL}/><rect x="154" y="158" width="28" height="10" rx="2" fill="#8A5A2B" ${OL}/>`},
+  {id:'sunflower', slot:'hand', name:'Sunflower', svg:`<line x1="156" y1="176" x2="170" y2="110" stroke="#2FA35A" stroke-width="5" stroke-linecap="round"/>`+Array.from({length:10},(_,k)=>{const a=k*36*Math.PI/180;return `<ellipse cx="${(172+Math.cos(a)*15).toFixed(1)}" cy="${(98+Math.sin(a)*15).toFixed(1)}" rx="8" ry="4.5" transform="rotate(${k*36} ${(172+Math.cos(a)*15).toFixed(1)} ${(98+Math.sin(a)*15).toFixed(1)})" fill="#F5C518" stroke="#3B2B22" stroke-width="2"/>`}).join('')+`<circle cx="172" cy="98" r="10" fill="#8A5A2B" ${OL}/>`},
+  {id:'book', slot:'hand', name:'Favorite book', svg:`<rect x="144" y="128" width="40" height="48" rx="4" fill="#8A56D0" ${OL}/><rect x="150" y="128" width="5" height="48" fill="#6A3FB0"/><polygon points="${starPts(169,150,9,4)}" fill="#F5C518"/>`},
+  {id:'spacebg', slot:'bg', name:'Outer space', svg:`<rect width="200" height="220" fill="#141A3A"/>`+[[20,24],[60,14],[150,20],[184,60],[14,90],[188,140],[30,170],[176,196],[110,12]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="2" fill="#FFF"/>`).join('')+`<circle cx="166" cy="36" r="16" fill="#F08A24"/><ellipse cx="166" cy="36" rx="26" ry="6" fill="none" stroke="#F5C518" stroke-width="3"/><circle cx="28" cy="40" r="10" fill="#4FB3E8"/>`},
+  {id:'oceanbg', slot:'bg', name:'Under the sea', svg:`<rect width="200" height="220" fill="#7FD0EE"/><rect y="186" width="200" height="34" fill="#F3D9A0"/><path d="M18,196 Q12,170 20,150 Q28,170 22,196Z M182,196 Q176,160 186,140 Q192,170 186,196Z" fill="#2FA35A"/>`+[[30,40,5],[40,60,3],[172,50,6],[160,80,3]].map(([x,y,r])=>`<circle cx="${x}" cy="${y}" r="${r}" fill="none" stroke="#FFFFFF" stroke-width="2"/>`).join('')},
+  {id:'snowbg', slot:'bg', name:'Snowy day', svg:`<rect width="200" height="220" fill="#D9ECFA"/><path d="M0,190 Q60,170 110,188 Q160,170 200,186 L200,220 L0,220Z" fill="#FFFFFF"/>`+[[20,30],[50,60],[160,24],[184,80],[14,120],[186,140],[34,90],[170,110],[120,14]].map(([x,y])=>`<circle cx="${x}" cy="${y}" r="3.5" fill="#FFFFFF"/>`).join('')},
   {id:'rainbowbg', slot:'bg', name:'Rainbow', svg:`<rect width="200" height="220" fill="#E3F3FF"/>`+['#E8463A','#F08A24','#F5C518','#2FA35A','#2F7AD0','#8A56D0'].map((c,i)=>`<path d="M${10+i*12},220 A${90-i*12},${90-i*12} 0 0 1 ${190-i*12},220" fill="none" stroke="${c}" stroke-width="12"/>`).join('')},
   {id:'nightbg', slot:'bg', name:'Starry night', svg:`<rect width="200" height="220" fill="#1F2A5C"/><circle cx="164" cy="34" r="16" fill="#FFF1B5"/><circle cx="172" cy="28" r="14" fill="#1F2A5C"/>`+[[24,30],[56,16],[40,64],[150,80],[178,110],[20,120],[30,180],[176,170]].map(([x,y])=>`<polygon points="${starPts(x,y,5,2)}" fill="#FFF1B5"/>`).join('')},
   {id:'beachbg', slot:'bg', name:'Beach', svg:`<rect width="200" height="220" fill="#BFE6FF"/><circle cx="34" cy="34" r="18" fill="#FFD43B"/><rect y="150" width="200" height="70" fill="#F3D9A0"/><path d="M0,150 Q25,140 50,150 T100,150 T150,150 T200,150 L200,158 L0,158Z" fill="#5BC0EB"/>`},
@@ -781,7 +801,20 @@ async function cloudInit(){
 const cur = () => store.students[store.cur] || null;
 store.custom = store.custom || [];
 const S = id => { const b = STRATS.find(s=>s.id===id) || store.custom.find(s=>s.id===id); if(!b) return {id, deck:'calm', tag:'calm', e:'❓', name:'(deleted)', steps:[]}; const e = store.edits[id]; return e ? {...b, ...e} : b; };
-const EMOJIS = ['🐶','🐱','🐻','🐸','🦁','🐢','🦋','🐝','🐬','🦄','🌈','⭐','☀️','🌙','🌸','🌳','🌊','🎈','⚽','🏀','🎵','🎨','📚','🧸','🍎','💧','❤️','💪','🙌','👣','😊','😌','🤔','💭','🚀','🏠','🎮','🛝'];
+const EMOJIS = [
+  // feelings and faces
+  '😊','😌','😀','😂','🥰','😎','🤩','🥳','🤔','😮‍💨','😴','😢','😠','😬','🤗','🫶','❤️','💭','💬',
+  // body and people
+  '💪','🙌','👏','👍','✋','🙏','👣','👂','👀','🧠','🫁','🦸','🧘','🤸','🏃','💃','🕺',
+  // animals
+  '🐶','🐱','🐻','🐼','🐨','🐯','🦁','🐸','🐢','🐍','🦎','🦖','🐙','🐬','🐳','🦈','🐠','🦋','🐝','🐞','🐌','🦉','🐧','🦆','🦅','🦄','🐴','🐘','🦒','🐒','🐰','🦊','🐿️','🦔','🐑','🐮','🐷',
+  // nature and weather
+  '🌈','⭐','🌟','✨','☀️','🌤️','☁️','🌧️','⛈️','❄️','🌙','🌸','🌻','🌷','🍀','🌱','🌳','🍂','🌊','🔥','💧','🪨','🌍',
+  // food
+  '🍎','🍓','🍌','🍉','🍋','🥕','🍪','🧁','🍩','🍕','🍿','🧃','🥤','🍵','🧊',
+  // things and play
+  '🎈','🎁','🧸','🪀','🪁','⚽','🏀','🏈','⚾','🎾','🛝','🚲','🛹','🎮','🧩','🎲','🎨','🖍️','✏️','📚','📖','🎵','🎧','🎤','🥁','🎸','🎹','🏠','🛏️','🛁','🚀','✈️','🚗','🚂','⏰','🔔','💡','🧲','🔮','🫧','🧘‍♀️'
+];
 
 /* ============================================================
    HELPERS
@@ -790,7 +823,9 @@ const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const shuffle = a => { a=[...a]; for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1)); [a[i],a[j]]=[a[j],a[i]]} return a; };
 const TAG = {up:['⚡','Wake up'], calm:['🌙','Calm down'], both:['⚡🌙','Wake up or calm down']};
-const DECKNAME = {move:'Move & Stretch', calm:'Calm & Think', mixed:'Mixed', custom:'My Own'};
+const DECKNAME = {move:'Movement', cog:'Cognitive', calm:'Calming', mixed:'Mixed', custom:'My Own'};
+const CAT = {move:'Movement', cog:'Cognitive', calm:'Calming'};
+const catName = d => CAT[d] || 'Calming';
 
 function fig(id){
   const P = POSE[id]; if(!P) return '';
@@ -931,7 +966,7 @@ function renderHome(){
   // while making or renaming a buddy, hide the other buddies
   $('#studentList').hidden = formOpen; $('#stuManage').hidden = formOpen;
   $('#whoH').textContent = formOpen ? (stuEditing ? 'Edit buddy' : 'New buddy') : picked ? 'Your buddy' : 'Who’s playing? Pick your buddy';
-  if(picked){ const s = cur(); $('#studentList').innerHTML = `<button class="stu" aria-pressed="true" data-act="dressup" aria-label="${esc(s.name)}. Dress up">${buddySVG(s.buddy, s.wearing)}<span class="stu-name">${esc(s.name)}</span></button><button class="stu add" data-act="switchbuddy"><span>⇄</span>Switch buddy</button><button class="stu add" data-act="addstu"><span>＋</span>New buddy</button>`; }
+  if(picked){ const s = cur(); $('#studentList').innerHTML = `<button class="stu" aria-pressed="true" data-act="bigbuddy" aria-label="${esc(s.name)}. See bigger">${buddySVG(s.buddy, s.wearing)}<span class="stu-name">${esc(s.name)}</span></button><button class="stu add" data-act="switchbuddy"><span>⇄</span>Switch buddy</button><button class="stu add" data-act="addstu"><span>＋</span>New buddy</button>`; }
   else $('#studentList').innerHTML = list.map(s => `<button class="stu" data-stu="${s.id}" aria-pressed="${s.id===store.cur}">${buddySVG(s.buddy, s.wearing)}<span class="stu-name">${esc(s.name)}</span></button>`).join('')
     + `<button class="stu add" data-act="addstu"><span>＋</span>New buddy</button>`;
   const st = cur();
@@ -941,7 +976,6 @@ function renderHome(){
   // setup options
   const su = store.setup;
   document.querySelectorAll('#deckOpts .deck-opt').forEach(b => b.setAttribute('aria-pressed', b.dataset.deck===su.deck));
-  document.querySelectorAll('#energyOpts .opt').forEach(b => b.setAttribute('aria-pressed', b.dataset.e===su.energy));
   document.querySelectorAll('#sizeOpts .opt').forEach(b => b.setAttribute('aria-pressed', +b.dataset.s===su.size));
   document.querySelectorAll('#freeOpts .opt').forEach(b => b.setAttribute('aria-pressed', +b.dataset.fr===(su.free||0)));
   document.querySelectorAll('#tokTabs .opt').forEach(b => b.setAttribute('aria-pressed', b.dataset.tab===su.tab));
@@ -999,9 +1033,10 @@ function deal(){
   const need = count - starred.length;
   let picked;
   if(su.deck==='mixed'){
-    const k1 = Math.ceil(need/2);
-    picked = pickFrom(rest.filter(s=>s.deck==='move'), k1, su.energy).concat(pickFrom(rest.filter(s=>s.deck==='calm'), need-k1, su.energy));
-  } else picked = pickFrom(rest, need, su.energy);
+    const k1 = Math.ceil(need/3), k2 = Math.ceil((need-k1)/2);
+    picked = pickFrom(rest.filter(s=>s.deck==='move'), k1).concat(pickFrom(rest.filter(s=>s.deck==='cog'), k2), pickFrom(rest.filter(s=>s.deck==='calm'), need-k1-k2));
+    if(picked.length<need){ const have = new Set(picked); picked = picked.concat(shuffle(rest.filter(s=>!have.has(s))).slice(0, need-picked.length)); }
+  } else picked = pickFrom(rest, need);
   const ids = shuffle(starred.concat(picked)).map(s=>s.id);
   const cells = ids.map(id => ({id, covered:false}));
   if(free) cells.splice(12, 0, {id:'free', covered:true, free:true});
@@ -1052,7 +1087,7 @@ function renderGame(){
   const st = cur(), g = st.game, n = g.size;
   const card = $('#card'); card.dataset.deck = g.deck; card.className = 'card size-'+n;
   $('#cardTitle').textContent = g.deck==='custom' ? `${st.name}’s Own Card` : DECKNAME[g.deck];
-  $('#cardSub').textContent = g.deck==='custom' ? `✏️ Made by ${st.name}` : ({mix:'⚡🌙 Wake up + calm down', calm:'🌙 Mostly calming', up:'⚡ Mostly waking up'}[g.energy] || '');
+  $('#cardSub').textContent = g.deck==='custom' ? `✏️ Made by ${st.name}` : g.deck==='mixed' ? 'Movement, cognitive and calming' : '';
   const grid = $('#grid'); grid.style.setProperty('--n', n);
   let h = `<span class="hd blank"></span>`;
   for(let c=1;c<=n;c++) h += `<span class="hd col" data-col="${c}">${c}</span>`;
@@ -1062,8 +1097,8 @@ function renderGame(){
       const i = (r-1)*n + (c-1), cell = g.cells[i];
       if(cell.free){ h += `<button class="cell covered free" data-i="${i}" aria-label="Free space"><span class="pic"></span><span class="nm">Free: Calm Body</span><span class="token">${tokenHTML({k:'shape',v:'star',c:'#E5B800'})}</span></button>`; continue; }
       const s = S(cell.id);
-      h += `<button class="cell ${cell.covered?'covered':''}" data-i="${i}" ${g.deck==='mixed'||g.deck==='custom'?`data-d="${s.deck}"`:''} aria-label="Row ${r} column ${c}: ${esc(s.name)}${cell.covered?', covered':''}">
-        <span class="pic">${pic(s)}</span><span class="nm${s.name.length>22?' long':''}">${esc(s.name)}</span><span class="tg" title="${TAG[s.tag][1]}">${TAG[s.tag][0]}</span>
+      h += `<button class="cell ${cell.covered?'covered':''}" data-i="${i}" ${g.deck==='mixed'||g.deck==='custom'||s.deck!==g.deck?`data-d="${s.deck}"`:''} aria-label="Row ${r} column ${c}: ${esc(s.name)}${cell.covered?', covered':''}">
+        <span class="pic">${pic(s)}</span><span class="nm${s.name.length>22?' long':''}">${esc(s.name)}</span>
         ${cell.covered?`<span class="token">${tokenHTML(g.token)}</span>`:''}</button>`;
     }
   }
@@ -1089,7 +1124,7 @@ function markWins(){
 }
 function renderBuddy(){
   const st = cur(), g = st.game;
-  $('#buddyPanel').innerHTML = `${buddySVG(st.buddy, st.wearing, 'buddy')}
+  $('#buddyPanel').innerHTML = `<button class="buddy-btn" data-act="bigbuddy" aria-label="See ${esc(st.name)} bigger">${buddySVG(st.buddy, st.wearing, 'buddy')}</button>
     <b>${esc(st.name)} the ${BUDDIES[st.buddy].name}</b>
     <span class="meta">${(st.earned||[]).length} of ${ACCS.length} accessories · ${st.bingos||0} bingos</span>
     ${g && g.pending ? `<button class="btn go prize" data-act="closet-earn">🎁 Pick ${g.pending>1?g.pending+' prizes':'a prize'}!</button>` : `<button class="btn" data-act="dressup">Dress up</button>`}`;
@@ -1191,7 +1226,7 @@ function openStrat(i, subId){
   const t = timerFor(s), tLabel = t ? t.label : '';
   sheet.innerHTML = `<div class="sheet-in">
     <div class="strat-top"><div class="bigpic">${pic(s)}</div>
-      <div style="display:grid;gap:8px"><span class="tagpill ${s.tag}">${TAG[s.tag][0]} ${TAG[s.tag][1]}</span><h2 class="strat-name" id="sTitle">${esc(s.name)}</h2></div></div>
+      <div style="display:grid;gap:8px"><span class="tagpill ${s.deck}">${catName(s.deck)}</span><h2 class="strat-name" id="sTitle">${esc(s.name)}</h2></div></div>
     <ol class="steps">${(s.steps.length ? s.steps : ['Show how you do it!']).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
     ${t ? `<div class="timer" id="timer"><button class="btn" data-act="timer">${tLabel}</button></div>` : ''}
     <div class="actions">
@@ -1209,6 +1244,32 @@ function openStrat(i, subId){
   sheet._strat = s;
   openOverlay(sheet.querySelector('.did') || sheet.querySelector('[data-act="close"]'));
 }
+/* Try a strategy from the Strategies list, without a game */
+function openSample(id){
+  const s = S(id), t = timerFor(s);
+  const sheet = $('#sheet'); sheet.className = 'sheet'; sheet.dataset.deck = s.deck;
+  sheet.innerHTML = `<div class="sheet-in">
+    <div class="strat-top"><div class="bigpic">${pic(s)}</div>
+      <div style="display:grid;gap:8px"><span class="tagpill ${s.deck}">${catName(s.deck)}</span><h2 class="strat-name" id="sTitle">${esc(s.name)}</h2></div></div>
+    <ol class="steps">${(s.steps.length ? s.steps : ['Show how you do it!']).map(x=>`<li>${esc(x)}</li>`).join('')}</ol>
+    ${t ? `<div class="timer" id="timer"><button class="btn" data-act="timer">${t.label}</button></div>` : ''}
+    <div class="actions"><button class="btn" data-act="read">🔊 Read aloud</button><button class="btn go" data-act="close">Close</button></div></div>`;
+  sheet.setAttribute('aria-labelledby','sTitle');
+  sheet._strat = s;
+  openOverlay(sheet.querySelector('[data-act="close"]'));
+}
+/* See the buddy big */
+function openBigBuddy(){
+  const st = cur(); if(!st) return;
+  const sheet = $('#sheet'); sheet.className = 'sheet'; delete sheet.dataset.deck;
+  sheet.innerHTML = `<div class="sheet-in" style="justify-items:center;text-align:center">
+    ${buddySVG(st.buddy, st.wearing, 'big-buddy')}
+    <h2 id="bbTitle" style="font-size:2rem">${esc(st.name)} the ${BUDDIES[st.buddy].name}</h2>
+    <span class="note">${(st.earned||[]).length} of ${ACCS.length} accessories · ${st.bingos||0} bingos</span>
+    <div class="actions" style="justify-content:center"><button class="btn primary" data-act="dressup">Dress up</button><button class="btn go" data-act="close">Close</button></div></div>`;
+  sheet.setAttribute('aria-labelledby','bbTitle');
+  openOverlay(sheet.querySelector('[data-act="close"]'));
+}
 function openOverlay(focusEl){ $('#overlay').hidden = false; document.body.style.overflow='hidden'; setTimeout(()=>focusEl && focusEl.focus(), 30); }
 function closeOverlay(){ $('#overlay').hidden = true; document.body.style.overflow=''; timerRun++; try{speechSynthesis.cancel()}catch(e){} }
 const wait = ms => new Promise(r => setTimeout(r, ms));
@@ -1221,26 +1282,27 @@ async function runTimer(){
   const ball = $('#ball'), tnum = $('#tnum'), tsay = $('#tsay'), tround = $('#tround');
   await wait(800);
   for(let r=1; r<=t.rounds; r++){
-    tround.textContent = t.rounds>1 ? `${r} of ${t.rounds}` : '';
+    tround.textContent = t.rounds>1 && !t.numRounds ? `${r} of ${t.rounds}` : '';
+    if(t.numRounds){ tnum.hidden = false; tnum.textContent = r; SFX.tick(); }
     for(const ph of t.phases){
       if(!alive()) return;
       tsay.textContent = ph.say;
       if(ph.k==='in' || ph.k==='out' || ph.k==='bhold'){
-        tnum.hidden = true;
+        if(!t.numRounds) tnum.hidden = true;
         if(ball){ ball.style.transitionDuration = ph.s+'s'; if(ph.k==='in') ball.classList.add('in'); if(ph.k==='out') ball.classList.remove('in'); }
         if(ph.k!=='bhold') tone(ph.k==='in'?392:294, .5, 'sine', .08);
         await wait(ph.s*1000);
       } else if(ph.k==='down'){
         tnum.hidden = false;
-        for(let k=ph.s; k>0; k--){ if(!alive()) return; tnum.textContent = k; SFX.tick(); await wait(1000); }
+        for(let k=ph.s; k>0; k--){ if(!alive()) return; tnum.textContent = k; if(!ph.quiet) SFX.tick(); await wait(1000); }
       } else if(ph.k==='up'){
         tnum.hidden = false;
-        for(let k=1; k<=ph.n; k++){ if(!alive()) return; tnum.textContent = k; SFX.tick(); await wait(1500); }
-      } else { tnum.hidden = true; await wait(ph.s*1000); }
+        for(let k=1; k<=ph.n; k++){ if(!alive()) return; tnum.textContent = k; SFX.tick(); await wait(ph.ms||1500); }
+      } else { if(!t.numRounds) tnum.hidden = true; await wait(ph.s*1000); }
     }
   }
   if(!alive()) return;
-  SFX.chime(); box.innerHTML = `<div class="tsay">${t.end ? esc(t.end)+' ' : ''}Great job! 🎉</div><button class="btn small" data-act="timer">Do it again</button>`;
+  if(!t.quietEnd) SFX.chime(); box.innerHTML = `<div class="tsay">${t.end ? esc(t.end)+' ' : ''}Great job! 🎉</div><button class="btn small" data-act="timer">Do it again</button>`;
 }
 /* ---------- THUMBS UP / DOWN ---------- */
 function rateButtons(kind, i, cur, extra=''){
@@ -1319,7 +1381,7 @@ function openSummary(h, from){
   summaryRec = h; summaryFrom = from || null;
   const sheet = $('#sheet'); sheet.className = 'sheet wide'; delete sheet.dataset.deck;
   const st = cur(), {p, bullets} = summaryText(h);
-  const rows = h.done.map((d,k) => { const x = S(d.id); return `<div class="srow"><div class="mini">${pic(x)}</div><div style="min-width:0"><b>${esc(x.name)}</b> <span class="sub">${TAG[x.tag][0]} ${TAG[x.tag][1]}</span></div>${rateButtons('hrate', k, d.rating)}</div>`; }).join('');
+  const rows = h.done.map((d,k) => { const x = S(d.id); return `<div class="srow"><div class="mini">${pic(x)}</div><div style="min-width:0"><b>${esc(x.name)}</b> <span class="sub">${catName(x.deck)}</span></div>${rateButtons('hrate', k, d.rating)}</div>`; }).join('');
   sheet.innerHTML = `<div class="sheet-in">
     <div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">${buddySVG(st.buddy, st.wearing, 'buddy')}
       <div style="display:grid;gap:4px;flex:1;min-width:200px"><h2 id="sumTitle" style="font-size:2rem">${h.live ? (h.scope==='today' ? 'What I did today' : 'What I did so far') : 'What I did'}</h2><span class="note">${esc(h.title)} · ${fmtDate(h.date)}${h.live ? ' · card in progress' : ''}</span></div></div>
@@ -1469,17 +1531,17 @@ function renderStrats(){
   const st = cur();
   $('#stratNote').textContent = st ? `Tap ☆ to star a strategy for ${st.name}. Starred strategies always go on their card. Tap Edit to change the words for everyone.` : 'Choose a buddy on the home screen to star their favorites. Tap Edit to change the words.';
   document.querySelectorAll('#stratTabs .opt').forEach(b => b.setAttribute('aria-pressed', b.dataset.st===stratTab));
-  const listSrc = stratTab==='mine' ? store.custom : STRATS.filter(s=>s.deck===stratTab);
+  const listSrc = stratTab==='mine' ? store.custom : STRATS.filter(s=>S(s.id).deck===stratTab);
   if(stratTab==='mine' && !listSrc.length){ $('#slist').innerHTML = `<p class="note">Nothing yet. Strategies students write on “Make my own card” show up here.</p>`; return; }
   $('#slist').innerHTML = listSrc.map(b => {
     const s = S(b.id), on = st && (st.stars||[]).includes(s.id);
     return `<div class="srow"><div class="mini">${pic(s)}</div>
-      <div style="min-width:0"><b>${esc(s.name)}</b> <span class="sub">${TAG[s.tag][0]} ${TAG[s.tag][1]}${store.edits[s.id]?' · edited':''}${b.by!==undefined?` · by ${esc((store.students[b.by]||{}).name||'a buddy')}`:''}</span><div class="sub">${s.steps.length ? esc(s.steps[0]) : b.by!==undefined ? 'No steps (the card says “Show how you do it!”)' : '<b style="color:var(--wake)">Needs steps. Tap Edit to add them. It won’t go on cards until then.</b>'}</div></div>
-      <div class="actions" style="gap:4px"><button class="star" data-star="${s.id}" aria-pressed="${!!on}" ${st?'':'disabled'} aria-label="Star ${esc(s.name)}">${on?'★':'☆'}</button><button class="btn small" data-edit="${s.id}">Edit</button>${b.by!==undefined?`<button class="btn small" data-delcustom="${s.id}">Delete</button>`:''}</div>
+      <div style="min-width:0"><b>${esc(s.name)}</b> <span class="sub">${catName(s.deck)}${store.edits[s.id]?' · edited':''}${b.by!==undefined?` · by ${esc((store.students[b.by]||{}).name||'a buddy')}`:''}</span><div class="sub">${s.steps.length ? esc(s.steps[0]) : b.by!==undefined ? 'No steps (the card says “Show how you do it!”)' : '<b style="color:var(--wake)">Needs steps. Tap Edit to add them. It won’t go on cards until then.</b>'}</div></div>
+      <div class="actions" style="gap:4px"><button class="btn small" data-sample="${s.id}">▶ Try it</button><button class="star" data-star="${s.id}" aria-pressed="${!!on}" ${st?'':'disabled'} aria-label="Star ${esc(s.name)}">${on?'★':'☆'}</button><button class="btn small" data-edit="${s.id}">Edit</button>${b.by!==undefined?`<button class="btn small" data-delcustom="${s.id}">Delete</button>`:''}</div>
       ${editing===s.id ? `<form class="edit-form" data-form="${s.id}">
         <label class="label" for="eName">Name</label><input id="eName" value="${esc(s.name)}">
         <label class="label" for="eSteps">Steps (one per line)</label><textarea id="eSteps" rows="4">${esc(s.steps.join('\n'))}</textarea>
-        <label class="label" for="eTag">Type</label><select id="eTag">${Object.keys(TAG).map(k=>`<option value="${k}" ${k===s.tag?'selected':''}>${TAG[k][0]} ${TAG[k][1]}</option>`).join('')}</select>
+        <label class="label" for="eTag">Category</label><select id="eTag">${Object.keys(CAT).map(k=>`<option value="${k}" ${k===s.deck?'selected':''}>${CAT[k]}</option>`).join('')}</select>
         <div class="actions"><button class="btn primary" type="submit">Save</button><button class="btn" type="button" data-cancel>Cancel</button>${store.edits[s.id]?`<button class="btn" type="button" data-reset="${s.id}">Reset to original</button>`:''}</div></form>` : ''}
     </div>`;
   }).join('');
@@ -1523,7 +1585,7 @@ function renderBuild(){
   grid.innerHTML = h;
   // library
   const onCard = new Set(mc.ids);
-  const src = bTab==='mine' ? store.custom.filter(x=>x.by===st.id) : STRATS.filter(x=>x.deck===bTab);
+  const src = bTab==='mine' ? store.custom.filter(x=>x.by===st.id) : STRATS.filter(x=>S(x.id).deck===bTab);
   let L = bTab==='mine' ? `<button class="bitem write" data-act="writeown"><span>✏️</span>Write my own</button>` : '';
   L += src.map(b => S(b.id)).filter(s => s.steps.length || b_isCustom(s.id)).map(s =>
     `<button class="bitem" data-bpick="${s.id}" aria-pressed="${onCard.has(s.id)}">${onCard.has(s.id)?'<span class="chk" aria-hidden="true">✓</span>':''}<span class="mini">${pic(s)}</span>${esc(s.name)}</button>`).join('');
@@ -1531,6 +1593,7 @@ function renderBuild(){
   $('#bList').innerHTML = L;
   $('#bActions').innerHTML = `<button class="btn go big" data-act="playown" ${empty?'disabled':''}>▶ Play my card!</button>
     ${empty?`<button class="btn" data-act="fillrest">🎲 Fill the rest for me</button>`:''}
+    ${mc.ids.filter(x=>x && x!=='free').length>1?`<button class="btn" data-act="shuffleown">🔀 Shuffle my card</button>`:''}
     <button class="btn" data-act="clearown">Clear</button>`;
   if(!$('#bMsg').dataset.keep) $('#bMsg').innerHTML = empty ? `<span>Tap a strategy to put it on your card. Tap a square on your card to take it off. Can’t find one? Tap <b>My own</b> to write your own.</span>` : `<span>Your card is full! Press <b>Play my card</b>.</span>`;
   delete $('#bMsg').dataset.keep;
@@ -1554,10 +1617,9 @@ function openWriteOwn(){
     <input id="wName" maxlength="40" autocomplete="off" placeholder="Example: Squeeze my stress ball">
     <div class="label">Pick a picture</div>
     <div class="emoji-pick" id="wEmoji">${EMOJIS.map(e=>`<button type="button" data-wemoji="${e}" aria-pressed="${e===newEmoji}">${e}</button>`).join('')}</div>
+    <div class="emoji-own"><label class="label" for="wEmojiOwn" style="margin:0">Or type any emoji:</label><input id="wEmojiOwn" maxlength="16" autocomplete="off" aria-describedby="wEmojiHint"><span class="note" id="wEmojiHint">Emoji keyboard: Windows key + . (period) · Mac: Control + Command + Space · on a tablet, the 😀 key</span></div>
     <div class="label">What kind is it?</div>
-    <div class="opt-row" id="wDeck"><button type="button" class="opt" data-wdeck="move" aria-pressed="false">🏃 Moving my body</button><button type="button" class="opt" data-wdeck="calm" aria-pressed="true">💭 Calming or thinking</button></div>
-    <div class="label">What does it do?</div>
-    <div class="opt-row" id="wTag"><button type="button" class="opt" data-wtag="calm" aria-pressed="true">🌙 Calm down</button><button type="button" class="opt" data-wtag="up" aria-pressed="false">⚡ Wake up</button><button type="button" class="opt" data-wtag="both" aria-pressed="false">⚡🌙 Both</button></div>
+    <div class="opt-row" id="wDeck"><button type="button" class="opt" data-wdeck="move" aria-pressed="false">Movement</button><button type="button" class="opt" data-wdeck="cog" aria-pressed="false">Cognitive</button><button type="button" class="opt" data-wdeck="calm" aria-pressed="true">Calming</button></div>
     <label class="label" for="wSteps">How do you do it? (optional, one step per line)</label>
     <textarea id="wSteps" rows="3"></textarea>
     <div class="actions"><button class="btn go" type="submit">Add to my card</button><button class="btn" type="button" data-act="close">Cancel</button></div>
@@ -1583,6 +1645,9 @@ document.addEventListener('click', e => {
   if(act==='delno'){ confirmDel = false; renderHome(); return; }
   if(act==='delyes'){ const id = store.cur; delete store.students[id]; store.order = store.order.filter(x=>x!==id); store.cur = null; showAllBuddies = true; confirmDel=false; save(); renderHome(); renderTop(); return; }
   if(act==='dressup'){ if(cur()) openCloset('dress'); return; }
+  if(act==='bigbuddy'){ openBigBuddy(); return; }
+  if(b.dataset.sample){ openSample(b.dataset.sample); return; }
+  if(act==='shuffleown'){ const mc = myCard(); const slots = mc.ids.map((x,i)=>i).filter(i=>mc.ids[i]!=='free'); const vals = shuffle(slots.map(i=>mc.ids[i])); slots.forEach((i,k)=>mc.ids[i]=vals[k]); bSel = null; SFX.plop(); save(); renderBuild(); return; }
   if(act==='start'){ if(!cur()){ openStuForm(false); return; } const g0 = cur().game;
     if(g0 && !gameDone(g0) && g0.cells.some(c=>c.covered && !c.free)){ $('#startActions').innerHTML = `<div class="confirm">You have a card in progress. Start over with a new one? <button class="btn small" data-act="start-yes">New card</button><button class="btn small go" data-act="resume">Keep playing</button></div>`; return; }
     deal(); show('game'); return; }
@@ -1627,7 +1692,6 @@ document.addEventListener('click', e => {
   if(act==='switchbuddy'){ showAllBuddies = true; confirmDel=false; renderHome(); return; }
   if(b.dataset.buddy){ stuBuddy = b.dataset.buddy; renderBuddyPick(); return; }
   if(b.dataset.deck && b.closest('#deckOpts')){ store.setup.deck = b.dataset.deck; save(); renderHome(); return; }
-  if(b.dataset.e){ store.setup.energy = b.dataset.e; save(); renderHome(); return; }
   if(b.dataset.s){ store.setup.size = +b.dataset.s; save(); renderHome(); return; }
   if(b.dataset.fr!==undefined){ store.setup.free = +b.dataset.fr; save(); renderHome(); return; }
   if(b.dataset.tab){ store.setup.tab = b.dataset.tab; save(); renderHome(); return; }
@@ -1639,13 +1703,20 @@ document.addEventListener('click', e => {
   if(b.dataset.bt){ bTab = b.dataset.bt; renderBuild(); return; }
   if(b.dataset.bpick){ placeOnCard(b.dataset.bpick); return; }
   if(b.dataset.bslot!==undefined){ const i = +b.dataset.bslot, mc = myCard(); if(mc.ids[i]){ mc.ids[i] = null; save(); } bSel = i; renderBuild(); return; }
-  if(b.dataset.wemoji){ newEmoji = b.dataset.wemoji; pressOne('#wEmoji', b); return; }
-  if(b.dataset.wdeck || b.dataset.wtag){ pressOne(b.dataset.wdeck ? '#wDeck' : '#wTag', b); return; }
+  if(b.dataset.wemoji){ newEmoji = b.dataset.wemoji; pressOne('#wEmoji', b); const o = $('#wEmojiOwn'); if(o) o.value=''; return; }
+  if(b.dataset.wdeck){ pressOne('#wDeck', b); return; }
   if(b.dataset.delcustom){ const id = b.dataset.delcustom; store.custom = store.custom.filter(x=>x.id!==id); Object.values(store.students).forEach(st => { if(st.myCard) st.myCard.ids = st.myCard.ids.map(x => x===id ? null : x); }); save(); renderStrats(); return; }
   if(b.dataset.star){ const st = cur(); st.stars = st.stars||[]; const id=b.dataset.star; st.stars = st.stars.includes(id) ? st.stars.filter(x=>x!==id) : st.stars.concat(id); save(); renderStrats(); return; }
   if(b.dataset.edit){ editing = editing===b.dataset.edit ? null : b.dataset.edit; renderStrats(); const f=$('#eName'); f&&f.focus(); return; }
   if(b.hasAttribute('data-cancel')){ editing=null; renderStrats(); return; }
   if(b.dataset.reset){ delete store.edits[b.dataset.reset]; editing=null; save(); renderStrats(); return; }
+});
+document.addEventListener('input', e => {
+  if(e.target.id!=='wEmojiOwn') return;
+  const v = e.target.value.trim(); if(!v) return;
+  let first = v;
+  try{ first = [...new Intl.Segmenter(undefined,{granularity:'grapheme'}).segment(v)][0].segment; }catch(_){ first = [...v][0]; }
+  if(/[^\x00-\x7F]/.test(first)){ newEmoji = first; document.querySelectorAll('#wEmoji button').forEach(x=>x.setAttribute('aria-pressed','false')); }
 });
 document.addEventListener('submit', e => {
   if(e.target.id==='ownForm'){
@@ -1653,7 +1724,6 @@ document.addEventListener('submit', e => {
     const name = $('#wName').value.trim(); if(!name){ $('#wName').focus(); return; }
     const st = cur(), item = {id:'u'+Date.now().toString(36), by:st.id, name, e:newEmoji,
       deck:document.querySelector('#wDeck [aria-pressed="true"]').dataset.wdeck,
-      tag:document.querySelector('#wTag [aria-pressed="true"]').dataset.wtag,
       steps:$('#wSteps').value.split('\n').map(x=>x.trim()).filter(Boolean)};
     store.custom.push(item); save(); closeOverlay(); bTab = 'mine'; placeOnCard(item.id); return;
   }
@@ -1661,7 +1731,7 @@ document.addEventListener('submit', e => {
   const id = f.dataset.form, name = $('#eName').value.trim(), steps = $('#eSteps').value.split('\n').map(x=>x.trim()).filter(Boolean);
   if(!name || (!steps.length && !store.custom.find(x=>x.id===id))){ $('#eSteps').focus(); return; }
   const cu = store.custom.find(x=>x.id===id);
-  if(cu){ cu.name = name; cu.steps = steps; cu.tag = $('#eTag').value; } else store.edits[id] = {name, steps, tag:$('#eTag').value};
+  if(cu){ cu.name = name; cu.steps = steps; cu.deck = $('#eTag').value; } else store.edits[id] = {name, steps, deck:$('#eTag').value};
   editing=null; save(); renderStrats();
 });
 document.addEventListener('keydown', e => {
